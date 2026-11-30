@@ -23,12 +23,12 @@
           <?php if($this->session->flashdata('success')): ?>
             <div class="alert alert-success alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
+              <?php echo html_escape($this->session->flashdata('success')); ?>
             </div>
           <?php elseif($this->session->flashdata('error')): ?>
             <div class="alert alert-error alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
+              <?php echo html_escape($this->session->flashdata('error')); ?>
             </div>
           <?php endif; ?>
           
@@ -62,11 +62,11 @@
                   <?php if($user_data): ?>                  
                     <?php foreach ($user_data as $k => $v): ?>
                       <tr>
-                        <td><?php echo $v['user_info']['username']; ?></td>
-                        <td><?php echo $v['user_info']['email']; ?></td>
-                        <td><?php echo $v['user_info']['firstname'] .' '. $v['user_info']['lastname']; ?></td>
-                        <td><?php echo $v['user_info']['phone']; ?></td>
-                        <td><?php echo $v['user_group']['group_name']; ?></td>
+                        <td><?php echo html_escape($v['user_info']['username']); ?></td>
+                        <td><?php echo html_escape($v['user_info']['email']); ?></td>
+                        <td><?php echo html_escape($v['user_info']['firstname'] .' '. $v['user_info']['lastname']); ?></td>
+                        <td><?php echo html_escape($v['user_info']['phone']); ?></td>
+                        <td><?php echo html_escape($v['user_group']['group_name']); ?></td>
 
                         <?php if(in_array('updateUser', $user_permission) || in_array('deleteUser', $user_permission)): ?>
 

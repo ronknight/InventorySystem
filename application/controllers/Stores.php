@@ -33,6 +33,8 @@ class Stores extends Admin_Controller
 	*/
 	public function fetchStoresDataById($id) 
 	{
+		$this->require_permission('viewStore', TRUE);
+
 		if($id) {
 			$data = $this->model_stores->getStoresData($id);
 			echo json_encode($data);
@@ -46,6 +48,8 @@ class Stores extends Admin_Controller
 	*/
 	public function fetchStoresData()
 	{
+		$this->require_permission('viewStore', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_stores->getStoresData();
@@ -66,7 +70,7 @@ class Stores extends Admin_Controller
 			$status = ($value['active'] == 1) ? '<span class="label label-success">Active</span>' : '<span class="label label-warning">Inactive</span>';
 
 			$result['data'][$key] = array(
-				$value['name'],
+				html_escape($value['name']),
 				$status,
 				$buttons
 			);

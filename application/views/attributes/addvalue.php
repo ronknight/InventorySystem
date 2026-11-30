@@ -23,7 +23,7 @@
 
         <div class="box">
           <div class="box-body">
-            <h4>Attribute name: <?php echo $attribute_data['name']; ?></h4>
+            <h4>Attribute name: <?php echo html_escape($attribute_data['name']); ?></h4>
           </div>
         </div>
 
@@ -32,12 +32,12 @@
         <?php if($this->session->flashdata('success')): ?>
           <div class="alert alert-success alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
+            <?php echo html_escape($this->session->flashdata('success')); ?>
           </div>
         <?php elseif($this->session->flashdata('error')): ?>
           <div class="alert alert-error alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
+            <?php echo html_escape($this->session->flashdata('error')); ?>
           </div>
         <?php endif; ?>
 
@@ -99,7 +99,7 @@
         </div>
 
         <div class="modal-footer">
-          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo $attribute_data['id']; ?>">
+          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo html_escape($attribute_data['id']); ?>">
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
@@ -132,7 +132,7 @@
         </div>
 
         <div class="modal-footer">
-          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo $attribute_data['id']; ?>">
+          <input type="hidden" name="attribute_parent_id" id="attribute_parent_id" value="<?php echo html_escape($attribute_data['id']); ?>">
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
@@ -182,7 +182,7 @@ $(document).ready(function() {
 
   // initialize the datatable 
   manageTable = $('#manageTable').DataTable({
-    'ajax': base_url+'attributes/fetchAttributeValueData/'+<?php echo $attribute_data['id']; ?>,
+    'ajax': base_url+'attributes/fetchAttributeValueData/'+<?php echo html_escape($attribute_data['id']); ?>,
     'order': []
   });
 

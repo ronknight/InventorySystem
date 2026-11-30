@@ -29,19 +29,19 @@
               <table class="table table-bordered table-condensed table-hovered">
                 <tr>
                   <th>Username</th>
-                  <td><?php echo $user_data['username']; ?></td>
+                  <td><?php echo html_escape($user_data['username']); ?></td>
                 </tr>
                 <tr>
                   <th>Email</th>
-                  <td><?php echo $user_data['email']; ?></td>
+                  <td><?php echo html_escape($user_data['email']); ?></td>
                 </tr>
                 <tr>
                   <th>First Name</th>
-                  <td><?php echo $user_data['firstname']; ?></td>
+                  <td><?php echo html_escape($user_data['firstname']); ?></td>
                 </tr>
                 <tr>
                   <th>Last Name</th>
-                  <td><?php echo $user_data['lastname']; ?></td>
+                  <td><?php echo html_escape($user_data['lastname']); ?></td>
                 </tr>
                 <tr>
                   <th>Gender</th>
@@ -49,11 +49,11 @@
                 </tr>
                 <tr>
                   <th>Phone</th>
-                  <td><?php echo $user_data['phone']; ?></td>
+                  <td><?php echo html_escape($user_data['phone']); ?></td>
                 </tr>
                 <tr>
                   <th>Group</th>
-                  <td><span class="label label-info"><?php echo $user_group['group_name']; ?></span></td>
+                  <td><span class="label label-info"><?php echo html_escape($user_group['group_name']); ?></span></td>
                 </tr>
               </table>
             </div>

@@ -36,6 +36,8 @@ class Category extends Admin_Controller
 	*/
 	public function fetchCategoryDataById($id) 
 	{
+		$this->require_permission('viewCategory', TRUE);
+
 		if($id) {
 			$data = $this->model_category->getCategoryData($id);
 			echo json_encode($data);
@@ -50,6 +52,8 @@ class Category extends Admin_Controller
 	*/
 	public function fetchCategoryData()
 	{
+		$this->require_permission('viewCategory', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_category->getCategoryData();
@@ -71,7 +75,7 @@ class Category extends Admin_Controller
 			$status = ($value['active'] == 1) ? '<span class="label label-success">Active</span>' : '<span class="label label-warning">Inactive</span>';
 
 			$result['data'][$key] = array(
-				$value['name'],
+				html_escape($value['name']),
 				$status,
 				$buttons
 			);

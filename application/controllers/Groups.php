@@ -83,6 +83,11 @@ class Groups extends Admin_Controller
 		}
 
 		if($id) {
+			// the built-in administrator group can only be changed by an administrator
+			if((int) $id === 1 && !$this->is_super_admin()) {
+				redirect('groups/', 'refresh');
+			}
+
 
 			$this->form_validation->set_rules('group_name', 'Group name', 'required');
 
@@ -126,6 +131,11 @@ class Groups extends Admin_Controller
 		}
 
 		if($id) {
+			// the built-in administrator group can only be changed by an administrator
+			if((int) $id === 1 && !$this->is_super_admin()) {
+				redirect('groups/', 'refresh');
+			}
+
 			if($this->input->post('confirm')) {
 
 				$check = $this->model_groups->existInUserGroup($id);

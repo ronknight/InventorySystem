@@ -26,9 +26,52 @@ class Admin_Controller extends MY_Controller
 			$this->load->model('model_groups');
 			$group_data = $this->model_groups->getUserGroupByUserId($user_id);
 			
-			$this->data['user_permission'] = unserialize($group_data['permission']);
-			$this->permission = unserialize($group_data['permission']);
+			// allowed_classes => false stops a tampered value from creating PHP objects.
+			$permission = isset($group_data['permission'])
+				? @unserialize($group_data['permission'], array('allowed_classes' => false))
+				: array();
+			$permission = is_array($permission) ? array_values(array_filter($permission, 'is_string')) : array();
+
+			$this->data['user_permission'] = $permission;
+			$this->permission = $permission;
 		}
+	}
+
+	/*
+		Stops the request unless the signed-in user has the given permission.
+		Pages are redirected to the dashboard; AJAX/JSON endpoints get a 403.
+	*/
+	protected function require_permission($permission, $json = FALSE)
+	{
+		if(in_array($permission, (array) $this->permission, TRUE)) {
+			return;
+		}
+
+		if($json) {
+			$this->output
+				->set_status_header(403)
+				->set_content_type('application/json')
+				->set_output(json_encode(array('success' => false, 'messages' => 'You do not have permission to do that.')))
+				->_display();
+			exit;
+		}
+
+		redirect('dashboard', 'refresh');
+	}
+
+	/*
+		Returns TRUE when the signed-in user belongs to the built-in administrator group (id 1).
+	*/
+	protected function is_super_admin()
+	{
+		$user_id = $this->session->userdata('id');
+		if(!$user_id) {
+			return FALSE;
+		}
+
+		$this->load->model('model_groups');
+		$group = $this->model_groups->getUserGroupByUserId($user_id);
+		return isset($group['group_id']) && (int) $group['group_id'] === 1;
 	}
 
 	public function logged_in()

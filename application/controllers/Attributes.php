@@ -32,6 +32,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function fetchAttributeDataById($id) 
 	{
+		$this->require_permission('viewAttribute', TRUE);
+
 		if($id) {
 			$data = $this->model_attributes->getAttributeData($id);
 			echo json_encode($data);
@@ -43,6 +45,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function fetchAttributeData()
 	{
+		$this->require_permission('viewAttribute', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_attributes->getAttributeData();
@@ -60,7 +64,7 @@ class Attributes extends Admin_Controller
 			$status = ($value['active'] == 1) ? '<span class="label label-success">Active</span>' : '<span class="label label-warning">Inactive</span>';
 
 			$result['data'][$key] = array(
-				$value['name'],
+				html_escape($value['name']),
 				$count_attribute_value,
 				$status,
 				$buttons
@@ -198,6 +202,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function addvalue($attribute_id = null)
 	{
+		$this->require_permission('viewAttribute', FALSE);
+
 		if(!$attribute_id) {
 			redirect('dashboard', 'refersh');
 		}
@@ -213,6 +219,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function fetchAttributeValueData($attribute_parent_id)
 	{
+		$this->require_permission('viewAttribute', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_attributes->getAttributeValueData($attribute_parent_id);
@@ -226,7 +234,7 @@ class Attributes extends Admin_Controller
 			';
 
 			$result['data'][$key] = array(
-				$value['value'],
+				html_escape($value['value']),
 				$buttons
 			);
 		} // /foreach
@@ -239,6 +247,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function fetchAttributeValueById($id) 
 	{
+		$this->require_permission('viewAttribute', TRUE);
+
 		if($id) {
 			$data = $this->model_attributes->getAttributeValueById($id);
 			echo json_encode($data);
@@ -250,6 +260,8 @@ class Attributes extends Admin_Controller
 	*/ 
 	public function createValue()
 	{
+		$this->require_permission('createAttribute', TRUE);
+
 		$response = array();
 
 		$this->form_validation->set_rules('attribute_value_name', 'Attribute value', 'trim|required');
@@ -289,6 +301,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function updateValue($id)
 	{
+		$this->require_permission('updateAttribute', TRUE);
+
 
 		$response = array();
 
@@ -334,6 +348,8 @@ class Attributes extends Admin_Controller
 	*/
 	public function removeValue()
 	{
+		$this->require_permission('deleteAttribute', TRUE);
+
 
 		$attribute_value_id = $this->input->post('attribute_value_id');
 

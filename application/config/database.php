@@ -75,10 +75,10 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '',
-	'database' => 'stock',
+	'hostname' => getenv('DB_HOSTNAME') !== false ? getenv('DB_HOSTNAME') : 'localhost',
+	'username' => getenv('DB_USERNAME') !== false ? getenv('DB_USERNAME') : 'root',
+	'password' => getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '',
+	'database' => getenv('DB_DATABASE') !== false ? getenv('DB_DATABASE') : 'stock',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,

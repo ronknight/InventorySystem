@@ -25,12 +25,12 @@
         <?php if($this->session->flashdata('success')): ?>
           <div class="alert alert-success alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
+            <?php echo html_escape($this->session->flashdata('success')); ?>
           </div>
         <?php elseif($this->session->flashdata('error')): ?>
           <div class="alert alert-error alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
+            <?php echo html_escape($this->session->flashdata('error')); ?>
           </div>
         <?php endif; ?>
 
@@ -95,7 +95,7 @@
                         <select class="form-control select_group product" data-row-id="row_1" id="product_1" name="product[]" style="width:100%;" onchange="getProductData(1)" required>
                             <option value=""></option>
                             <?php foreach ($products as $k => $v): ?>
-                              <option value="<?php echo $v['id'] ?>"><?php echo $v['name'] ?></option>
+                              <option value="<?php echo html_escape($v['id']); ?>"><?php echo html_escape($v['name']); ?></option>
                             <?php endforeach ?>
                           </select>
                         </td>
@@ -126,7 +126,7 @@
                   </div>
                   <?php if($is_service_enabled == true): ?>
                   <div class="form-group">
-                    <label for="service_charge" class="col-sm-5 control-label">S-Charge <?php echo $company_data['service_charge_value'] ?> %</label>
+                    <label for="service_charge" class="col-sm-5 control-label">S-Charge <?php echo html_escape($company_data['service_charge_value']); ?> %</label>
                     <div class="col-sm-7">
                       <input type="text" class="form-control" id="service_charge" name="service_charge" disabled autocomplete="off">
                       <input type="hidden" class="form-control" id="service_charge_value" name="service_charge_value" autocomplete="off">
@@ -135,7 +135,7 @@
                   <?php endif; ?>
                   <?php if($is_vat_enabled == true): ?>
                   <div class="form-group">
-                    <label for="vat_charge" class="col-sm-5 control-label">Vat <?php echo $company_data['vat_charge_value'] ?> %</label>
+                    <label for="vat_charge" class="col-sm-5 control-label">Vat <?php echo html_escape($company_data['vat_charge_value']); ?> %</label>
                     <div class="col-sm-7">
                       <input type="text" class="form-control" id="vat_charge" name="vat_charge" disabled autocomplete="off">
                       <input type="hidden" class="form-control" id="vat_charge_value" name="vat_charge_value" autocomplete="off">
@@ -161,8 +161,8 @@
               <!-- /.box-body -->
 
               <div class="box-footer">
-                <input type="hidden" name="service_charge_rate" value="<?php echo $company_data['service_charge_value'] ?>" autocomplete="off">
-                <input type="hidden" name="vat_charge_rate" value="<?php echo $company_data['vat_charge_value'] ?>" autocomplete="off">
+                <input type="hidden" name="service_charge_rate" value="<?php echo html_escape($company_data['service_charge_value']); ?>" autocomplete="off">
+                <input type="hidden" name="vat_charge_rate" value="<?php echo html_escape($company_data['vat_charge_value']); ?>" autocomplete="off">
                 <button type="submit" class="btn btn-primary">Create Order</button>
                 <a href="<?php echo base_url('orders/') ?>" class="btn btn-warning">Back</a>
               </div>
@@ -214,7 +214,7 @@
                     '<select class="form-control select_group product" data-row-id="'+row_id+'" id="product_'+row_id+'" name="product[]" style="width:100%;" onchange="getProductData('+row_id+')">'+
                         '<option value=""></option>';
                         $.each(response, function(index, value) {
-                          html += '<option value="'+value.id+'">'+value.name+'</option>';             
+                          html += $('<option>').attr('value', value.id).text(value.name).prop('outerHTML');             
                         });
                         
                       html += '</select>'+
@@ -297,8 +297,8 @@
 
   // calculate the total amount of the order
   function subAmount() {
-    var service_charge = <?php echo ($company_data['service_charge_value'] > 0) ? $company_data['service_charge_value']:0; ?>;
-    var vat_charge = <?php echo ($company_data['vat_charge_value'] > 0) ? $company_data['vat_charge_value']:0; ?>;
+    var service_charge = <?php echo ($company_data['service_charge_value'] > 0) ? (float) $company_data['service_charge_value'] : 0; ?>;
+    var vat_charge = <?php echo ($company_data['vat_charge_value'] > 0) ? (float) $company_data['vat_charge_value'] : 0; ?>;
 
     var tableProductLength = $("#product_info_table tbody tr").length;
     var totalSubAmount = 0;

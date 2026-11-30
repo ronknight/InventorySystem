@@ -25,12 +25,12 @@
         <?php if($this->session->flashdata('success')): ?>
           <div class="alert alert-success alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
+            <?php echo html_escape($this->session->flashdata('success')); ?>
           </div>
         <?php elseif($this->session->flashdata('error')): ?>
           <div class="alert alert-error alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
+            <?php echo html_escape($this->session->flashdata('error')); ?>
           </div>
         <?php endif; ?>
 
@@ -61,29 +61,29 @@
 
                 <div class="form-group">
                   <label for="product_name">Product name</label>
-                  <input type="text" class="form-control" id="product_name" name="product_name" placeholder="Enter product name" value="<?php echo $product_data['name']; ?>"  autocomplete="off"/>
+                  <input type="text" class="form-control" id="product_name" name="product_name" placeholder="Enter product name" value="<?php echo html_escape($product_data['name']); ?>"  autocomplete="off"/>
                 </div>
 
                 <div class="form-group">
                   <label for="sku">SKU</label>
-                  <input type="text" class="form-control" id="sku" name="sku" placeholder="Enter sku" value="<?php echo $product_data['sku']; ?>" autocomplete="off" />
+                  <input type="text" class="form-control" id="sku" name="sku" placeholder="Enter sku" value="<?php echo html_escape($product_data['sku']); ?>" autocomplete="off" />
                 </div>
 
                 <div class="form-group">
                   <label for="price">Price</label>
-                  <input type="text" class="form-control" id="price" name="price" placeholder="Enter price" value="<?php echo $product_data['price']; ?>" autocomplete="off" />
+                  <input type="text" class="form-control" id="price" name="price" placeholder="Enter price" value="<?php echo html_escape($product_data['price']); ?>" autocomplete="off" />
                 </div>
 
                 <div class="form-group">
                   <label for="qty">Qty</label>
-                  <input type="text" class="form-control" id="qty" name="qty" placeholder="Enter Qty" value="<?php echo $product_data['qty']; ?>" autocomplete="off" />
+                  <input type="text" class="form-control" id="qty" name="qty" placeholder="Enter Qty" value="<?php echo html_escape($product_data['qty']); ?>" autocomplete="off" />
                 </div>
 
                 <div class="form-group">
                   <label for="description">Description</label>
                   <textarea type="text" class="form-control" id="description" name="description" placeholder="Enter 
                   description" autocomplete="off">
-                    <?php echo $product_data['description']; ?>
+                    <?php echo html_escape($product_data['description']); ?>
                   </textarea>
                 </div>
 
@@ -91,10 +91,10 @@
                 <?php if($attributes): ?>
                   <?php foreach ($attributes as $k => $v): ?>
                     <div class="form-group">
-                      <label for="groups"><?php echo $v['attribute_data']['name'] ?></label>
+                      <label for="groups"><?php echo html_escape($v['attribute_data']['name']); ?></label>
                       <select class="form-control select_group" id="attributes_value_id" name="attributes_value_id[]" multiple="multiple">
                         <?php foreach ($v['attribute_value'] as $k2 => $v2): ?>
-                          <option value="<?php echo $v2['id'] ?>" <?php if(in_array($v2['id'], $attribute_id)) { echo "selected"; } ?>><?php echo $v2['value'] ?></option>
+                          <option value="<?php echo html_escape($v2['id']); ?>" <?php if(in_array($v2['id'], $attribute_id)) { echo "selected"; } ?>><?php echo html_escape($v2['value']); ?></option>
                         <?php endforeach ?>
                       </select>
                     </div>    
@@ -106,7 +106,7 @@
                   <?php $brand_data = json_decode($product_data['brand_id']); ?>
                   <select class="form-control select_group" id="brands" name="brands[]" multiple="multiple">
                     <?php foreach ($brands as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>" <?php if(in_array($v['id'], $brand_data)) { echo 'selected="selected"'; } ?>><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>" <?php if(in_array($v['id'], $brand_data)) { echo 'selected="selected"'; } ?>><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>
@@ -116,7 +116,7 @@
                   <?php $category_data = json_decode($product_data['category_id']); ?>
                   <select class="form-control select_group" id="category" name="category[]" multiple="multiple">
                     <?php foreach ($category as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>" <?php if(in_array($v['id'], $category_data)) { echo 'selected="selected"'; } ?>><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>" <?php if(in_array($v['id'], $category_data)) { echo 'selected="selected"'; } ?>><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>
@@ -125,7 +125,7 @@
                   <label for="store">Store</label>
                   <select class="form-control select_group" id="store" name="store">
                     <?php foreach ($stores as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>" <?php if($product_data['store_id'] == $v['id']) { echo "selected='selected'"; } ?> ><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>" <?php if($product_data['store_id'] == $v['id']) { echo "selected='selected'"; } ?> ><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>

@@ -46,13 +46,15 @@ class Users extends Admin_Controller
 
 		$this->form_validation->set_rules('groups', 'Group', 'required');
 		$this->form_validation->set_rules('username', 'Username', 'trim|required|min_length[5]|max_length[12]|is_unique[users.username]');
-		$this->form_validation->set_rules('email', 'Email', 'trim|required|is_unique[users.email]');
+		$this->form_validation->set_rules('email', 'Email', 'trim|required|valid_email|is_unique[users.email]');
 		$this->form_validation->set_rules('password', 'Password', 'trim|required|min_length[8]');
 		$this->form_validation->set_rules('cpassword', 'Confirm password', 'trim|required|matches[password]');
 		$this->form_validation->set_rules('fname', 'First name', 'trim|required');
 
         if ($this->form_validation->run() == TRUE) {
             // true case
+            $this->guard_admin_account(null, $this->input->post('groups'));
+
             $password = $this->password_hash($this->input->post('password'));
         	$data = array(
         		'username' => $this->input->post('username'),
@@ -85,6 +87,22 @@ class Users extends Admin_Controller
 		
 	}
 
+	/*
+		Only members of the built-in administrator group may touch the main admin
+		account (id 1) or put anyone into the administrator group (id 1).
+	*/
+	private function guard_admin_account($user_id = null, $group_id = null)
+	{
+		if($this->is_super_admin()) {
+			return;
+		}
+
+		if(((int) $user_id === 1) || ((int) $group_id === 1)) {
+			$this->session->set_flashdata('error', 'Only an administrator can change administrator accounts.');
+			redirect('users/', 'refresh');
+		}
+	}
+
 	public function password_hash($pass = '')
 	{
 		if($pass) {
@@ -100,9 +118,11 @@ class Users extends Admin_Controller
 		}
 
 		if($id) {
+			$this->guard_admin_account($id, $this->input->post('groups'));
+
 			$this->form_validation->set_rules('groups', 'Group', 'required');
 			$this->form_validation->set_rules('username', 'Username', 'trim|required|min_length[5]|max_length[12]');
-			$this->form_validation->set_rules('email', 'Email', 'trim|required');
+			$this->form_validation->set_rules('email', 'Email', 'trim|required|valid_email');
 			$this->form_validation->set_rules('fname', 'First name', 'trim|required');
 
 
@@ -195,6 +215,8 @@ class Users extends Admin_Controller
 		}
 
 		if($id) {
+			$this->guard_admin_account($id);
+
 			if($this->input->post('confirm')) {
 					$delete = $this->model_users->delete($id);
 					if($delete == true) {
@@ -241,7 +263,7 @@ class Users extends Admin_Controller
 
 		if($id) {
 			$this->form_validation->set_rules('username', 'Username', 'trim|required|min_length[5]|max_length[12]');
-			$this->form_validation->set_rules('email', 'Email', 'trim|required');
+			$this->form_validation->set_rules('email', 'Email', 'trim|required|valid_email');
 			$this->form_validation->set_rules('fname', 'First name', 'trim|required');
 
 
@@ -285,7 +307,8 @@ class Users extends Admin_Controller
 			        		'gender' => $this->input->post('gender'),
 			        	);
 
-			        	$update = $this->model_users->edit($data, $id, $this->input->post('groups'));
+			        	// a user can't change their own group from the settings page
+			        	$update = $this->model_users->edit($data, $id);
 			        	if($update == true) {
 			        		$this->session->set_flashdata('success', 'Successfully updated');
 			        		redirect('users/setting/', 'refresh');

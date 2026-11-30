@@ -37,6 +37,8 @@ class Brands extends Admin_Controller
 	*/
 	public function fetchBrandData()
 	{
+		$this->require_permission('viewBrand', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_brands->getBrandData();
@@ -57,7 +59,7 @@ class Brands extends Admin_Controller
 			$status = ($value['active'] == 1) ? '<span class="label label-success">Active</span>' : '<span class="label label-warning">Inactive</span>';
 
 			$result['data'][$key] = array(
-				$value['name'],
+				html_escape($value['name']),
 				$status,
 				$buttons
 			);
@@ -74,6 +76,8 @@ class Brands extends Admin_Controller
 	*/
 	public function fetchBrandDataById($id)
 	{
+		$this->require_permission('viewBrand', TRUE);
+
 		if($id) {
 			$data = $this->model_brands->getBrandData($id);
 			echo json_encode($data);
