@@ -33,55 +33,141 @@ class Model_orders extends CI_Model
 		return $query->result_array();
 	}
 
+	/*
+		Builds the order lines from the posted products and quantities.
+		Prices come from the products table, never from the browser, so a
+		customer total can't be changed by editing hidden form fields.
+		$keep_rates maps product_id => rate for lines already on the order,
+		so editing an old order keeps the price it was sold at.
+		Returns FALSE when any line is invalid.
+	*/
+	private function build_items($keep_rates = array())
+	{
+		$this->load->model('model_products');
+
+		$products = (array) $this->input->post('product');
+		$qtys = (array) $this->input->post('qty');
+
+		$items = array();
+		foreach (array_values($products) as $x => $product_id) {
+			$product_id = trim((string) $product_id);
+			$qty = isset($qtys[$x]) ? trim((string) $qtys[$x]) : '';
+
+			if(!ctype_digit($product_id) || !ctype_digit($qty) || (int) $qty < 1) {
+				return false;
+			}
+
+			$product_data = $this->model_products->getProductData((int) $product_id);
+			if(empty($product_data)) {
+				return false;
+			}
+
+			$rate = array_key_exists((int) $product_id, $keep_rates)
+				? (float) $keep_rates[(int) $product_id]
+				: (float) $product_data['price'];
+			$amount = round($rate * (int) $qty, 2);
+
+			$items[] = array(
+				'product_id' => (int) $product_id,
+				'qty' => (int) $qty,
+				'rate' => $rate,
+				'amount' => sprintf('%.2f', $amount),
+			);
+		}
+
+		return $items ? $items : false;
+	}
+
+	/*
+		Works out the order totals on the server from the order lines,
+		the company's current charge rates and the posted discount.
+		Returns FALSE when the discount is not a valid non-negative number.
+	*/
+	private function calculate_totals($items)
+	{
+		$this->load->model('model_company');
+		$company = $this->model_company->getCompanyData(1);
+		$service_rate = (isset($company['service_charge_value']) && $company['service_charge_value'] > 0) ? (float) $company['service_charge_value'] : 0;
+		$vat_rate = (isset($company['vat_charge_value']) && $company['vat_charge_value'] > 0) ? (float) $company['vat_charge_value'] : 0;
+
+		$gross = 0;
+		foreach ($items as $item) {
+			$gross += (float) $item['amount'];
+		}
+		$gross = round($gross, 2);
+
+		$service = round(($gross / 100) * $service_rate, 2);
+		$vat = round(($gross / 100) * $vat_rate, 2);
+
+		$discount = trim((string) $this->input->post('discount'));
+		if($discount === '') {
+			$discount = 0;
+		}
+		elseif(!is_numeric($discount) || (float) $discount < 0) {
+			return false;
+		}
+		$discount = round((float) $discount, 2);
+
+		$total = round($gross + $service + $vat, 2);
+		if($discount > $total) {
+			$discount = $total;
+		}
+
+		return array(
+			'gross_amount' => sprintf('%.2f', $gross),
+			'service_charge_rate' => $service_rate,
+			'service_charge' => ($service > 0) ? sprintf('%.2f', $service) : 0,
+			'vat_charge_rate' => $vat_rate,
+			'vat_charge' => ($vat > 0) ? sprintf('%.2f', $vat) : 0,
+			'net_amount' => sprintf('%.2f', round($total - $discount, 2)),
+			'discount' => $discount,
+		);
+	}
+
 	public function create()
 	{
+		$items = $this->build_items();
+		if($items === false) {
+			return false;
+		}
+
+		$totals = $this->calculate_totals($items);
+		if($totals === false) {
+			return false;
+		}
+
 		$user_id = $this->session->userdata('id');
 		$bill_no = 'BILPR-'.strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 4));
-    	$data = array(
+    	$data = array_merge(array(
     		'bill_no' => $bill_no,
     		'customer_name' => $this->input->post('customer_name'),
     		'customer_address' => $this->input->post('customer_address'),
     		'customer_phone' => $this->input->post('customer_phone'),
     		'date_time' => strtotime(date('Y-m-d h:i:s a')),
-    		'gross_amount' => $this->input->post('gross_amount_value'),
-    		'service_charge_rate' => $this->input->post('service_charge_rate'),
-    		'service_charge' => ($this->input->post('service_charge_value') > 0) ?$this->input->post('service_charge_value'):0,
-    		'vat_charge_rate' => $this->input->post('vat_charge_rate'),
-    		'vat_charge' => ($this->input->post('vat_charge_value') > 0) ? $this->input->post('vat_charge_value') : 0,
-    		'net_amount' => $this->input->post('net_amount_value'),
-    		'discount' => $this->input->post('discount'),
     		'paid_status' => 2,
     		'user_id' => $user_id
-    	);
-
-		$insert = $this->db->insert('orders', $data);
-		$order_id = $this->db->insert_id();
+    	), $totals);
 
 		$this->load->model('model_products');
 
-		$count_product = count($this->input->post('product'));
-    	for($x = 0; $x < $count_product; $x++) {
-    		$items = array(
-    			'order_id' => $order_id,
-    			'product_id' => $this->input->post('product')[$x],
-    			'qty' => $this->input->post('qty')[$x],
-    			'rate' => $this->input->post('rate_value')[$x],
-    			'amount' => $this->input->post('amount_value')[$x],
-    		);
+		$this->db->trans_start();
 
-    		$this->db->insert('orders_item', $items);
+		$this->db->insert('orders', $data);
+		$order_id = $this->db->insert_id();
 
-    		// now decrease the stock FROM `the` product
-    		$product_data = $this->model_products->getProductData($this->input->post('product')[$x]);
-    		$qty = (int) $product_data['qty'] - (int) $this->input->post('qty')[$x];
+    	foreach ($items as $item) {
+    		$item['order_id'] = $order_id;
+    		$this->db->insert('orders_item', $item);
 
-    		$update_product = array('qty' => $qty);
-
-
-    		$this->model_products->update($update_product, $this->input->post('product')[$x]);
+    		// now decrease the stock of the product
+    		$product_data = $this->model_products->getProductData($item['product_id']);
+    		$qty = (int) $product_data['qty'] - (int) $item['qty'];
+    		$this->model_products->update(array('qty' => $qty), $item['product_id']);
     	}
 
-		return ($order_id) ? $order_id : false;
+		$this->db->trans_complete();
+
+		return ($order_id && $this->db->trans_status()) ? $order_id : false;
 	}
 
 	public function countOrderItem($order_id)
@@ -95,70 +181,80 @@ class Model_orders extends CI_Model
 
 	public function update($id)
 	{
-		if($id) {
-			$user_id = $this->session->userdata('id');
-			// fetch the order data 
-
-			$data = array(
-				'customer_name' => $this->input->post('customer_name'),
-	    		'customer_address' => $this->input->post('customer_address'),
-	    		'customer_phone' => $this->input->post('customer_phone'),
-	    		'gross_amount' => $this->input->post('gross_amount_value'),
-	    		'service_charge_rate' => $this->input->post('service_charge_rate'),
-	    		'service_charge' => ($this->input->post('service_charge_value') > 0) ? $this->input->post('service_charge_value'):0,
-	    		'vat_charge_rate' => $this->input->post('vat_charge_rate'),
-	    		'vat_charge' => ($this->input->post('vat_charge_value') > 0) ? $this->input->post('vat_charge_value') : 0,
-	    		'net_amount' => $this->input->post('net_amount_value'),
-	    		'discount' => $this->input->post('discount'),
-	    		'paid_status' => $this->input->post('paid_status'),
-	    		'user_id' => $user_id
-	    	);
-
-			$this->db->where('id', $id);
-			$update = $this->db->update('orders', $data);
-
-			// now the order item 
-			// first we will replace the product qty to original and subtract the qty again
-			$this->load->model('model_products');
-			$get_order_item = $this->getOrdersItemData($id);
-			foreach ($get_order_item as $k => $v) {
-				$product_id = $v['product_id'];
-				$qty = $v['qty'];
-				// get the product 
-				$product_data = $this->model_products->getProductData($product_id);
-				$update_qty = $qty + $product_data['qty'];
-				$update_product_data = array('qty' => $update_qty);
-				
-				// update the product qty
-				$this->model_products->update($update_product_data, $product_id);
-			}
-
-			// now remove the order item data 
-			$this->db->where('order_id', $id);
-			$this->db->delete('orders_item');
-
-			// now decrease the product qty
-			$count_product = count($this->input->post('product'));
-	    	for($x = 0; $x < $count_product; $x++) {
-	    		$items = array(
-	    			'order_id' => $id,
-	    			'product_id' => $this->input->post('product')[$x],
-	    			'qty' => $this->input->post('qty')[$x],
-	    			'rate' => $this->input->post('rate_value')[$x],
-	    			'amount' => $this->input->post('amount_value')[$x],
-	    		);
-	    		$this->db->insert('orders_item', $items);
-
-	    		// now decrease the stock FROM `the` product
-	    		$product_data = $this->model_products->getProductData($this->input->post('product')[$x]);
-	    		$qty = (int) $product_data['qty'] - (int) $this->input->post('qty')[$x];
-
-	    		$update_product = array('qty' => $qty);
-	    		$this->model_products->update($update_product, $this->input->post('product')[$x]);
-	    	}
-
-			return true;
+		if(!$id) {
+			return false;
 		}
+
+		$existing = $this->getOrdersData($id);
+		if(empty($existing)) {
+			return false;
+		}
+
+		// lines already on the order keep the price they were sold at
+		$get_order_item = $this->getOrdersItemData($id);
+		$keep_rates = array();
+		foreach ($get_order_item as $v) {
+			$keep_rates[(int) $v['product_id']] = $v['rate'];
+		}
+
+		$items = $this->build_items($keep_rates);
+		if($items === false) {
+			return false;
+		}
+
+		$totals = $this->calculate_totals($items);
+		if($totals === false) {
+			return false;
+		}
+
+		$paid_status = (int) $this->input->post('paid_status');
+		if($paid_status !== 1 && $paid_status !== 2) {
+			$paid_status = (int) $existing['paid_status'];
+		}
+
+		$user_id = $this->session->userdata('id');
+		$data = array_merge(array(
+			'customer_name' => $this->input->post('customer_name'),
+    		'customer_address' => $this->input->post('customer_address'),
+    		'customer_phone' => $this->input->post('customer_phone'),
+    		'paid_status' => $paid_status,
+    		'user_id' => $user_id
+    	), $totals);
+
+		$this->load->model('model_products');
+
+		$this->db->trans_start();
+
+		$this->db->where('id', $id);
+		$this->db->update('orders', $data);
+
+		// first put the old quantities back into stock
+		foreach ($get_order_item as $k => $v) {
+			$product_data = $this->model_products->getProductData($v['product_id']);
+			if(empty($product_data)) {
+				continue;
+			}
+			$update_qty = (int) $v['qty'] + (int) $product_data['qty'];
+			$this->model_products->update(array('qty' => $update_qty), $v['product_id']);
+		}
+
+		// now remove the order item data
+		$this->db->where('order_id', $id);
+		$this->db->delete('orders_item');
+
+		// then add the new lines and take their quantities out of stock
+    	foreach ($items as $item) {
+    		$item['order_id'] = $id;
+    		$this->db->insert('orders_item', $item);
+
+    		$product_data = $this->model_products->getProductData($item['product_id']);
+    		$qty = (int) $product_data['qty'] - (int) $item['qty'];
+    		$this->model_products->update(array('qty' => $qty), $item['product_id']);
+    	}
+
+		$this->db->trans_complete();
+
+		return $this->db->trans_status() ? true : false;
 	}
 
 

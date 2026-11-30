@@ -73,10 +73,12 @@
 email: [﻿admin@admin.com](mailto:admin@admin.com)
 password: password
 
+Change this password right after your first login (Setting page). Anyone who has read this README knows the default.
+
 database name: stock
 
 # Requirements
-PHP version 5.6 or newer is recommended.
+PHP 7.4 or newer is required (PHP 8.x recommended).
 
 ```
 It should work on 5.3.7 as well, but we strongly advise you NOT to run
@@ -95,6 +97,18 @@ You can choose to install any of the following Application Server: LAMP, MAMP, X
 4. Import stock.sql to your stock database.
 5. Turn On Apache and MySQL on your Application Server Control Panel.
 6. Your system show be found on [﻿http://localhost/InventorySystem/](http://localhost/InventorySystem/) 
+
+# Security settings for a real server
+The app reads these server environment variables (set them in Apache with `SetEnv`, or in your hosting panel). Without them it falls back to the local XAMPP defaults.
+
+| Variable | What it is |
+|---|---|
+| `CI_ENV` | Leave unset (or `production`) on a live server. Set `development` locally to see PHP errors. |
+| `CI_BASE_URL` | Full site URL, e.g. `https://inventory.example.com/` |
+| `CI_ENCRYPTION_KEY` | A random 32+ character secret |
+| `DB_HOSTNAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE` | Database connection. Don't use `root` with an empty password on a live server. |
+
+Run the site over HTTPS; the session cookie is then marked Secure automatically.
 
 # Resources
 Original Sourcecode from CodeFolder - [﻿https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/)

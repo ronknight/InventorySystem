@@ -36,6 +36,8 @@ class Orders extends Admin_Controller
 	*/
 	public function fetchOrdersData()
 	{
+		$this->require_permission('viewOrder', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_orders->getOrdersData();
@@ -71,12 +73,12 @@ class Orders extends Admin_Controller
 			}
 
 			$result['data'][$key] = array(
-				$value['bill_no'],
-				$value['customer_name'],
-				$value['customer_phone'],
+				html_escape($value['bill_no']),
+				html_escape($value['customer_name']),
+				html_escape($value['customer_phone']),
 				$date_time,
 				$count_total_item,
-				$value['net_amount'],
+				html_escape($value['net_amount']),
 				$paid_status,
 				$buttons
 			);
@@ -134,6 +136,10 @@ class Orders extends Admin_Controller
 	*/
 	public function getProductValueById()
 	{
+		if(!in_array('createOrder', $this->permission, TRUE) && !in_array('updateOrder', $this->permission, TRUE)) {
+			$this->require_permission('createOrder', TRUE);
+		}
+
 		$product_id = $this->input->post('product_id');
 		if($product_id) {
 			$product_data = $this->model_products->getProductData($product_id);
@@ -148,6 +154,10 @@ class Orders extends Admin_Controller
 	*/
 	public function getTableProductRow()
 	{
+		if(!in_array('createOrder', $this->permission, TRUE) && !in_array('updateOrder', $this->permission, TRUE)) {
+			$this->require_permission('createOrder', TRUE);
+		}
+
 		$products = $this->model_products->getActiveProductData();
 		echo json_encode($products);
 	}
@@ -283,8 +293,8 @@ class Orders extends Admin_Controller
 			    <div class="row">
 			      <div class="col-xs-12">
 			        <h2 class="page-header">
-			          '.$company_info['company_name'].'
-			          <small class="pull-right">Date: '.$order_date.'</small>
+			          '.html_escape($company_info['company_name']).'
+			          <small class="pull-right">Date: '.html_escape($order_date).'</small>
 			        </h2>
 			      </div>
 			      <!-- /.col -->
@@ -294,10 +304,10 @@ class Orders extends Admin_Controller
 			      
 			      <div class="col-sm-4 invoice-col">
 			        
-			        <b>Bill ID:</b> '.$order_data['bill_no'].'<br>
-			        <b>Name:</b> '.$order_data['customer_name'].'<br>
-			        <b>Address:</b> '.$order_data['customer_address'].' <br />
-			        <b>Phone:</b> '.$order_data['customer_phone'].'
+			        <b>Bill ID:</b> '.html_escape($order_data['bill_no']).'<br>
+			        <b>Name:</b> '.html_escape($order_data['customer_name']).'<br>
+			        <b>Address:</b> '.html_escape($order_data['customer_address']).' <br />
+			        <b>Phone:</b> '.html_escape($order_data['customer_phone']).'
 			      </div>
 			      <!-- /.col -->
 			    </div>
@@ -322,10 +332,10 @@ class Orders extends Admin_Controller
 			          	$product_data = $this->model_products->getProductData($v['product_id']); 
 			          	
 			          	$html .= '<tr>
-				            <td>'.$product_data['name'].'</td>
-				            <td>'.$v['rate'].'</td>
-				            <td>'.$v['qty'].'</td>
-				            <td>'.$v['amount'].'</td>
+				            <td>'.html_escape($product_data['name']).'</td>
+				            <td>'.html_escape($v['rate']).'</td>
+				            <td>'.html_escape($v['qty']).'</td>
+				            <td>'.html_escape($v['amount']).'</td>
 			          	</tr>';
 			          }
 			          
@@ -344,35 +354,35 @@ class Orders extends Admin_Controller
 			          <table class="table">
 			            <tr>
 			              <th style="width:50%">Gross Amount:</th>
-			              <td>'.$order_data['gross_amount'].'</td>
+			              <td>'.html_escape($order_data['gross_amount']).'</td>
 			            </tr>';
 
 			            if($order_data['service_charge'] > 0) {
 			            	$html .= '<tr>
-				              <th>Service Charge ('.$order_data['service_charge_rate'].'%)</th>
-				              <td>'.$order_data['service_charge'].'</td>
+				              <th>Service Charge ('.html_escape($order_data['service_charge_rate']).'%)</th>
+				              <td>'.html_escape($order_data['service_charge']).'</td>
 				            </tr>';
 			            }
 
 			            if($order_data['vat_charge'] > 0) {
 			            	$html .= '<tr>
-				              <th>Vat Charge ('.$order_data['vat_charge_rate'].'%)</th>
-				              <td>'.$order_data['vat_charge'].'</td>
+				              <th>Vat Charge ('.html_escape($order_data['vat_charge_rate']).'%)</th>
+				              <td>'.html_escape($order_data['vat_charge']).'</td>
 				            </tr>';
 			            }
 			            
 			            
 			            $html .=' <tr>
 			              <th>Discount:</th>
-			              <td>'.$order_data['discount'].'</td>
+			              <td>'.html_escape($order_data['discount']).'</td>
 			            </tr>
 			            <tr>
 			              <th>Net Amount:</th>
-			              <td>'.$order_data['net_amount'].'</td>
+			              <td>'.html_escape($order_data['net_amount']).'</td>
 			            </tr>
 			            <tr>
 			              <th>Paid Status:</th>
-			              <td>'.$paid_status.'</td>
+			              <td>'.html_escape($paid_status).'</td>
 			            </tr>
 			          </table>
 			        </div>

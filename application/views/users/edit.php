@@ -23,12 +23,12 @@
           <?php if($this->session->flashdata('success')): ?>
             <div class="alert alert-success alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
+              <?php echo html_escape($this->session->flashdata('success')); ?>
             </div>
           <?php elseif($this->session->flashdata('error')): ?>
             <div class="alert alert-error alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
+              <?php echo html_escape($this->session->flashdata('error')); ?>
             </div>
           <?php endif; ?>
 
@@ -46,34 +46,34 @@
                   <select class="form-control" id="groups" name="groups">
                     <option value="">Select Groups</option>
                     <?php foreach ($group_data as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>" <?php if($user_group['id'] == $v['id']) { echo 'selected'; } ?> ><?php echo $v['group_name'] ?></option> 
+                      <option value="<?php echo html_escape($v['id']); ?>" <?php if($user_group['id'] == $v['id']) { echo 'selected'; } ?> ><?php echo html_escape($v['group_name']); ?></option> 
                     <?php endforeach ?>
                   </select>
                 </div>
 
                 <div class="form-group">
                   <label for="username">Username</label>
-                  <input type="text" class="form-control" id="username" name="username" placeholder="Username" value="<?php echo $user_data['username'] ?>" autocomplete="off">
+                  <input type="text" class="form-control" id="username" name="username" placeholder="Username" value="<?php echo html_escape($user_data['username']); ?>" autocomplete="off">
                 </div>
 
                 <div class="form-group">
                   <label for="email">Email</label>
-                  <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="<?php echo $user_data['email'] ?>" autocomplete="off">
+                  <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="<?php echo html_escape($user_data['email']); ?>" autocomplete="off">
                 </div>                
 
                 <div class="form-group">
                   <label for="fname">First name</label>
-                  <input type="text" class="form-control" id="fname" name="fname" placeholder="First name" value="<?php echo $user_data['firstname'] ?>" autocomplete="off">
+                  <input type="text" class="form-control" id="fname" name="fname" placeholder="First name" value="<?php echo html_escape($user_data['firstname']); ?>" autocomplete="off">
                 </div>
 
                 <div class="form-group">
                   <label for="lname">Last name</label>
-                  <input type="text" class="form-control" id="lname" name="lname" placeholder="Last name" value="<?php echo $user_data['lastname'] ?>" autocomplete="off">
+                  <input type="text" class="form-control" id="lname" name="lname" placeholder="Last name" value="<?php echo html_escape($user_data['lastname']); ?>" autocomplete="off">
                 </div>
 
                 <div class="form-group">
                   <label for="phone">Phone</label>
-                  <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone" value="<?php echo $user_data['phone'] ?>" autocomplete="off">
+                  <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone" value="<?php echo html_escape($user_data['phone']); ?>" autocomplete="off">
                 </div>
 
                 <div class="form-group">

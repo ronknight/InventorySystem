@@ -40,6 +40,8 @@ class Auth extends Admin_Controller
 				        'logged_in' => TRUE
 					);
 
+					// New session id on login prevents session fixation.
+					$this->session->sess_regenerate(TRUE);
 					$this->session->set_userdata($logged_in_sess);
            			redirect('dashboard', 'refresh');
            		}
@@ -49,7 +51,8 @@ class Auth extends Admin_Controller
            		}
            	}
            	else {
-           		$this->data['errors'] = 'Email does not exists';
+           		// Same message as a wrong password, so the form can't be used to find valid emails.
+           		$this->data['errors'] = 'Incorrect username/password combination';
 
            		$this->load->view('login', $this->data);
            	}	

@@ -25,12 +25,12 @@
         <?php if($this->session->flashdata('success')): ?>
           <div class="alert alert-success alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('success'); ?>
+            <?php echo html_escape($this->session->flashdata('success')); ?>
           </div>
         <?php elseif($this->session->flashdata('error')): ?>
           <div class="alert alert-error alert-dismissible" role="alert">
             <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <?php echo $this->session->flashdata('error'); ?>
+            <?php echo html_escape($this->session->flashdata('error')); ?>
           </div>
         <?php endif; ?>
 
@@ -85,10 +85,10 @@
                 <?php if($attributes): ?>
                   <?php foreach ($attributes as $k => $v): ?>
                     <div class="form-group">
-                      <label for="groups"><?php echo $v['attribute_data']['name'] ?></label>
+                      <label for="groups"><?php echo html_escape($v['attribute_data']['name']); ?></label>
                       <select class="form-control select_group" id="attributes_value_id" name="attributes_value_id[]" multiple="multiple">
                         <?php foreach ($v['attribute_value'] as $k2 => $v2): ?>
-                          <option value="<?php echo $v2['id'] ?>"><?php echo $v2['value'] ?></option>
+                          <option value="<?php echo html_escape($v2['id']); ?>"><?php echo html_escape($v2['value']); ?></option>
                         <?php endforeach ?>
                       </select>
                     </div>    
@@ -99,7 +99,7 @@
                   <label for="brands">Brands</label>
                   <select class="form-control select_group" id="brands" name="brands[]" multiple="multiple">
                     <?php foreach ($brands as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>"><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>"><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>
@@ -108,7 +108,7 @@
                   <label for="category">Category</label>
                   <select class="form-control select_group" id="category" name="category[]" multiple="multiple">
                     <?php foreach ($category as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>"><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>"><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>
@@ -117,7 +117,7 @@
                   <label for="store">Store</label>
                   <select class="form-control select_group" id="store" name="store">
                     <?php foreach ($stores as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>"><?php echo $v['name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>"><?php echo html_escape($v['name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>

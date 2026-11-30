@@ -23,12 +23,12 @@
           <?php if($this->session->flashdata('success')): ?>
             <div class="alert alert-success alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
+              <?php echo html_escape($this->session->flashdata('success')); ?>
             </div>
           <?php elseif($this->session->flashdata('error')): ?>
             <div class="alert alert-error alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
+              <?php echo html_escape($this->session->flashdata('error')); ?>
             </div>
           <?php endif; ?>
 
@@ -46,7 +46,7 @@
                   <select class="form-control" id="groups" name="groups">
                     <option value="">Select Groups</option>
                     <?php foreach ($group_data as $k => $v): ?>
-                      <option value="<?php echo $v['id'] ?>"><?php echo $v['group_name'] ?></option>
+                      <option value="<?php echo html_escape($v['id']); ?>"><?php echo html_escape($v['group_name']); ?></option>
                     <?php endforeach ?>
                   </select>
                 </div>

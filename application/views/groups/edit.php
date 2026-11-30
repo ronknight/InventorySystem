@@ -24,12 +24,12 @@
           <?php if($this->session->flashdata('success')): ?>
             <div class="alert alert-success alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
+              <?php echo html_escape($this->session->flashdata('success')); ?>
             </div>
           <?php elseif($this->session->flashdata('error')): ?>
             <div class="alert alert-error alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
+              <?php echo html_escape($this->session->flashdata('error')); ?>
             </div>
           <?php endif; ?>
 
@@ -44,7 +44,7 @@
 
                 <div class="form-group">
                   <label for="group_name">Group Name</label>
-                  <input type="text" class="form-control" id="group_name" name="group_name" placeholder="Enter group name" value="<?php echo $group_data['group_name']; ?>">
+                  <input type="text" class="form-control" id="group_name" name="group_name" placeholder="Enter group name" value="<?php echo html_escape($group_data['group_name']); ?>">
                 </div>
                 <div class="form-group">
                   <label for="permission">Permission</label>

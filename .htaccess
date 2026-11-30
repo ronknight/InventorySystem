@@ -1,5 +1,28 @@
+Options -Indexes
+
+# Block files that should never be downloaded from the web root:
+# the database dump, Composer/npm manifests, docs, editor and OS files.
+<FilesMatch "(?i)(\.(sql|md|lock|json|yml|yaml|eraserdiagram|log|dist|bak|swp)|^\.DS_Store|^\.env.*|^composer\.(json|lock)|^package(-lock)?\.json)$">
+    <IfModule authz_core_module>
+        Require all denied
+    </IfModule>
+    <IfModule !authz_core_module>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block hidden folders such as .git, .github, .vscode and .eraser.
+RedirectMatch 404 /\.(git|github|vscode|eraser)(/|$)
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 RewriteEngine on
 RewriteCond $1 !^(index\.php|resources|robots\.txt)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php/$1 [L,QSA]     
+RewriteRule ^(.*)$ index.php/$1 [L,QSA]

@@ -40,12 +40,12 @@
           <?php if($this->session->flashdata('success')): ?>
             <div class="alert alert-success alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('success'); ?>
+              <?php echo html_escape($this->session->flashdata('success')); ?>
             </div>
           <?php elseif($this->session->flashdata('error')): ?>
             <div class="alert alert-error alert-dismissible" role="alert">
               <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              <?php echo $this->session->flashdata('error'); ?>
+              <?php echo html_escape($this->session->flashdata('error')); ?>
             </div>
           <?php endif; ?>
 
@@ -121,7 +121,7 @@
       $("#reportNav").addClass('active');
     }); 
 
-    var report_data = <?php echo '[' . implode(',', $results) . ']'; ?>;
+    var report_data = <?php echo json_encode(array_map('floatval', array_values($results))); ?>;
     
 
     $(function () {

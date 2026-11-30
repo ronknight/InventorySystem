@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title><?php echo $page_title; ?></title>
+  <title><?php echo html_escape($page_title); ?></title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.7 -->  
+  <!-- Bootstrap 3.4.1 -->  
   <link rel="stylesheet" href="<?php echo base_url('assets/bower_components/bootstrap/dist/css/bootstrap.min.css') ?>">
   <!-- Font Awesome -->  
   <link rel="stylesheet" href="<?php echo base_url('assets/bower_components/font-awesome/css/font-awesome.min.css') ?>">
@@ -35,26 +35,54 @@
   <!-- icheck -->
   <!-- iCheck for checkboxes and radio inputs -->
   <link rel="stylesheet" href="<?php echo base_url('assets/plugins/iCheck/all.css') ?>">
-
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-  <![endif]-->
+  <!-- IE8 shims from the retired oss.maxcdn.com CDN were removed: that domain is no longer maintained. -->
 
   <!-- Google Font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
 
   <!-- jQuery 3 -->
   <script src="<?php echo base_url('assets/bower_components/jquery/dist/jquery.min.js') ?>"></script>
-  <!-- jQuery UI 1.11.4 -->
+  <!-- CSRF protection: add the token to every POST form and jQuery POST request -->
+  <meta name="csrf-token-name" content="<?php echo html_escape($this->security->get_csrf_token_name()); ?>">
+  <meta name="csrf-token-hash" content="<?php echo html_escape($this->security->get_csrf_hash()); ?>">
+  <script>
+    (function ($) {
+      var csrfName = $('meta[name="csrf-token-name"]').attr('content');
+      var csrfHash = $('meta[name="csrf-token-hash"]').attr('content');
+      if (!csrfName || !csrfHash) { return; }
+
+      $.ajaxPrefilter(function (options) {
+        if ((options.type || '').toUpperCase() !== 'POST') { return; }
+        if (window.FormData && options.data instanceof FormData) {
+          if (!options.data.has(csrfName)) { options.data.append(csrfName, csrfHash); }
+          return;
+        }
+        if (options.data && typeof options.data === 'object') {
+          options.data = $.param(options.data);
+        }
+        var data = options.data || '';
+        if (data.indexOf(encodeURIComponent(csrfName) + '=') === -1) {
+          options.data = data + (data ? '&' : '') + encodeURIComponent(csrfName) + '=' + encodeURIComponent(csrfHash);
+        }
+      });
+
+      $(function () {
+        $('form').each(function () {
+          var method = (this.getAttribute('method') || '').toLowerCase();
+          if (method === 'post' && !$(this).find('input[name="' + csrfName + '"]').length) {
+            $('<input type="hidden">').attr('name', csrfName).val(csrfHash).appendTo(this);
+          }
+        });
+      });
+    })(jQuery);
+  </script>
+  <!-- jQuery UI 1.13.3 -->
   <script src="<?php echo base_url('assets/bower_components/jquery-ui/jquery-ui.min.js') ?>"></script>
   <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
   <script>
     $.widget.bridge('uibutton', $.ui.button);
   </script>
-  <!-- Bootstrap 3.3.7 -->
+  <!-- Bootstrap 3.4.1 -->
   <script src="<?php echo base_url('assets/bower_components/bootstrap/dist/js/bootstrap.min.js') ?>"></script>
   <!-- Morris.js charts -->
   <script src="<?php echo base_url('assets/bower_components/raphael/raphael.min.js') ?>"></script>

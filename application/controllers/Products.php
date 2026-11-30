@@ -4,6 +4,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Products extends Admin_Controller 
 {
+	private $upload_error = '';
+
 	public function __construct()
 	{
 		parent::__construct();
@@ -37,6 +39,8 @@ class Products extends Admin_Controller
     */
 	public function fetchProductData()
 	{
+		$this->require_permission('viewProduct', TRUE);
+
 		$result = array('data' => array());
 
 		$data = $this->model_products->getProductData();
@@ -55,7 +59,7 @@ class Products extends Admin_Controller
             }
 			
 
-			$img = '<img src="'.base_url($value['image']).'" alt="'.$value['name'].'" class="img-circle" width="50" height="50" />';
+			$img = '<img src="'.html_escape(base_url($value['image'])).'" alt="'.html_escape($value['name']).'" class="img-circle" width="50" height="50" />';
 
             $availability = ($value['availability'] == 1) ? '<span class="label label-success">Active</span>' : '<span class="label label-warning">Inactive</span>';
 
@@ -69,11 +73,11 @@ class Products extends Admin_Controller
 
 			$result['data'][$key] = array(
 				$img,
-				$value['sku'],
-				$value['name'],
-				$value['price'],
-                $value['qty'] . ' ' . $qty_status,
-                $store_data['name'],
+				html_escape($value['sku']),
+				html_escape($value['name']),
+				html_escape($value['price']),
+                html_escape($value['qty']) . ' ' . $qty_status,
+                html_escape($store_data['name']),
 				$availability,
 				$buttons
 			);
@@ -103,7 +107,14 @@ class Products extends Admin_Controller
 	
         if ($this->form_validation->run() == TRUE) {
             // true case
-        	$upload_image = $this->upload_image();
+        	$upload_image = '';
+        	if(!empty($_FILES['product_image']['name'])) {
+        		$upload_image = $this->upload_image();
+        		if($upload_image === false) {
+        			$this->session->set_flashdata('error', $this->upload_error);
+        			redirect('products/create', 'refresh');
+        		}
+        	}
 
         	$data = array(
         		'name' => $this->input->post('product_name'),
@@ -162,27 +173,31 @@ class Products extends Admin_Controller
     	// assets/images/product_image
         $config['upload_path'] = 'assets/images/product_image';
         $config['file_name'] =  uniqid();
-        $config['allowed_types'] = 'gif|jpg|png';
+        $config['allowed_types'] = 'gif|jpg|jpeg|png';
+        $config['file_ext_tolower'] = TRUE;
+        $config['detect_mime'] = TRUE;
         $config['max_size'] = '1000';
-
-        // $config['max_width']  = '1024';s
-        // $config['max_height']  = '768';
 
         $this->load->library('upload', $config);
         if ( ! $this->upload->do_upload('product_image'))
         {
-            $error = $this->upload->display_errors();
-            return $error;
+            $this->upload_error = strip_tags($this->upload->display_errors('', ''));
+            return false;
         }
-        else
+
+        // Build the path from the name the upload library actually saved,
+        // not from the name the browser sent.
+        $saved = $this->upload->data();
+
+        // Only keep files that really are images.
+        if (empty($saved['is_image']) || @getimagesize($saved['full_path']) === false)
         {
-            $data = array('upload_data' => $this->upload->data());
-            $type = explode('.', $_FILES['product_image']['name']);
-            $type = $type[count($type) - 1];
-            
-            $path = $config['upload_path'].'/'.$config['file_name'].'.'.$type;
-            return ($data == true) ? $path : false;            
+            @unlink($saved['full_path']);
+            $this->upload_error = 'The uploaded file is not a valid image.';
+            return false;
         }
+
+        return $config['upload_path'].'/'.$saved['file_name'];
     }
 
     /*
@@ -224,11 +239,14 @@ class Products extends Admin_Controller
             );
 
             
-            if($_FILES['product_image']['size'] > 0) {
+            if(!empty($_FILES['product_image']['size'])) {
                 $upload_image = $this->upload_image();
-                $upload_image = array('image' => $upload_image);
-                
-                $this->model_products->update($upload_image, $product_id);
+                if($upload_image === false) {
+                    $this->session->set_flashdata('error', $this->upload_error);
+                    redirect('products/update/'.$product_id, 'refresh');
+                }
+
+                $this->model_products->update(array('image' => $upload_image), $product_id);
             }
 
             $update = $this->model_products->update($data, $product_id);
