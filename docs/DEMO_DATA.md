@@ -37,3 +37,20 @@ Determinism: Faker is seeded (`$faker->seed(2026)`), so every run produces the s
 You write a CI4 **seeder** (`php spark db:seed DemoSeeder`): read a CSV subset of Online Retail II, map it to the `stock` tables, and fill users, brands and stores with Faker (built into CI4) using a fixed seed. Because the .NET API and every cloud stage use the same `stock` database, this one seeder feeds everything.
 
 Where the files go in the PHP app: `app/Database/Seeds/DemoSeeder.php`, `app/Database/Seeds/data/*.csv` (committed, with `NOTICE.md`). Converting the 43.5 MB xlsx to the small CSV subset is a one-off step: open it in Excel/Numbers and filter, or ask for a short script.
+
+## How to run it (done in Stage 02)
+The CSV subset is already committed, so most people only need step 2.
+
+1. **Rebuild the CSVs (only if you change the rules).** Download `online_retail_II.xlsx` from the UCI page into `data/raw/` (gitignored), then:
+   ```
+   pip install openpyxl
+   python tools/extract_online_retail.py data/raw/online_retail_II.xlsx app/Database/Seeds/data
+   ```
+   Output: 500 products, 2,000 orders (about 26,000 lines) and the 2011 returns, about 0.8 MB.
+2. **Seed.** `php spark db:seed DemoSeeder`
+   - It refuses to run if `products` or `orders` already has rows, and changes nothing.
+   - To replace them, set `DEMO_SEED_RESET=true` first (PowerShell: `$env:DEMO_SEED_RESET='true'`; bash: `DEMO_SEED_RESET=true php spark db:seed DemoSeeder`). This **empties** `orders_item`, `orders`, `products`, `brands`, `categories` and `stores`. The company row, your groups and the admin user are kept.
+   - Back up first: `mysqldump -u root stock > stock-backup.sql`.
+3. **Look.** Orders are dated 2011, so pick **2011** on the Reports page. December 2011 orders are unpaid on purpose.
+
+Demo logins (`staff`, `viewer`) are listed in `app/Database/Seeds/data/NOTICE.md`.

@@ -30,3 +30,5 @@ writable/debugbar/*
 !writable/debugbar/index.html
 
 public/assets
+# Demo data source (download yourself, see docs/DEMO_DATA.md)
+/data/raw/
