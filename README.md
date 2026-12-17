@@ -27,6 +27,11 @@
 
 ---
 
+# Modernization plan (2026–2027)
+This app is being upgraded to CodeIgniter 4 and rebuilt in ASP.NET Core, in small hands-on stages, with deployments to Azure, Google Cloud and AWS free tiers and AI features. Start with [PRD.md](PRD.md) and [docs/ROADMAP.md](docs/ROADMAP.md). Decisions are in [docs/adr/](docs/adr/), specs and diagrams in [openspec/](openspec/).
+
+---
+
 # Screenshots
 ![Login Page](https://github.com/ronknight/InventorySystem/blob/master/assets/images/screenshots/login.PNG "")
 
