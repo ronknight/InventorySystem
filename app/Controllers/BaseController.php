@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Model_groups;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
@@ -30,6 +31,13 @@ abstract class BaseController extends Controller
     // protected $session;
 
     /**
+     * The signed-in user's permission keys (e.g. 'viewBrand'), loaded on every request
+     * so a change to a group applies at once. Empty when signed out.
+     * Same as CI3 Admin_Controller's $this->permission.
+     */
+    protected array $permissions = [];
+
+    /**
      * @param CLIRequest|IncomingRequest $request
      *
      * @return void
@@ -46,5 +54,21 @@ abstract class BaseController extends Controller
 
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
+
+        $userId = session()->get('id');
+        if (session()->get('logged_in') && $userId) {
+            $this->permissions = (new Model_groups())->getUserPermissions((int) $userId);
+        }
+    }
+
+    /**
+     * Renders a page inside layouts/main with the data every page needs (CI3 render_template()).
+     * The view itself must call $this->extend('layouts/main').
+     */
+    protected function render(string $view, array $data = []): string
+    {
+        $data['user_permission'] = $this->permissions;
+
+        return view($view, $data);
     }
 }

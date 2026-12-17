@@ -17,14 +17,15 @@ graph TD
 ```mermaid
 graph TD
     Browser["Browser<br/>same AdminLTE pages"] --> Public["public/index.php<br/>(web root)"]
-    Public --> Filters{"Filters<br/>csrf → auth → permission"}
+    Public --> Routes["app/Config/Routes.php<br/>explicit routes only;<br/>each route names its filters"]
+    Routes --> Filters{"Filters<br/>csrf → auth → permission:key"}
     Filters -->|"not signed in"| Login["redirect /auth/login"]
     Filters -->|"no permission"| Dash["redirect /dashboard<br/>(JSON 403 for AJAX)"]
-    Filters -->|ok| Routes["app/Config/Routes.php<br/>explicit routes only"]
-    Routes --> Ctrl["App\\Controllers\\*<br/>return responses"]
+    Filters -->|ok| Base["BaseController::initController<br/>loads the user's permission keys<br/>(Model_groups, every request)"]
+    Base --> Ctrl["App\\Controllers\\*<br/>return responses"]
     Ctrl --> Models["App\\Models\\*<br/>query builder"]
     Models --> DB[("MySQL `stock`<br/>unchanged")]
-    Ctrl --> Views["app/Views/*<br/>layout + sections"]
+    Ctrl -->|"render(): adds user_permission"| Views["app/Views/*<br/>layouts/main + sections;<br/>sidebar shows allowed menus"]
     Ctrl --> Files["public/assets/images/product_image/"]
 ```
 
