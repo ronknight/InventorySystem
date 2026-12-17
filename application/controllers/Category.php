@@ -40,7 +40,7 @@ class Category extends Admin_Controller
 
 		if($id) {
 			$data = $this->model_category->getCategoryData($id);
-			echo json_encode($data);
+			$this->json_response($data);
 		}
 
 		return false;
@@ -81,7 +81,7 @@ class Category extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}
 
 	/*
@@ -125,7 +125,7 @@ class Category extends Admin_Controller
         	}
         }
 
-        echo json_encode($response);
+        $this->json_response($response);
 	}
 
 	/*
@@ -176,7 +176,7 @@ class Category extends Admin_Controller
     		$response['messages'] = 'Error please refresh the page again!!';
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 	/*
@@ -208,7 +208,7 @@ class Category extends Admin_Controller
 			$response['messages'] = "Refersh the page again!!";
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 }

@@ -36,7 +36,7 @@ class Attributes extends Admin_Controller
 
 		if($id) {
 			$data = $this->model_attributes->getAttributeData($id);
-			echo json_encode($data);
+			$this->json_response($data);
 		}
 	}
 
@@ -71,7 +71,7 @@ class Attributes extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}
 
 	/* 
@@ -113,7 +113,7 @@ class Attributes extends Admin_Controller
         	}
         }
 
-        echo json_encode($response);
+        $this->json_response($response);
 	}
 
 	/* 
@@ -161,7 +161,7 @@ class Attributes extends Admin_Controller
     		$response['messages'] = 'Error please refresh the page again!!';
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 	/* 
@@ -192,7 +192,7 @@ class Attributes extends Admin_Controller
 			$response['messages'] = "Refersh the page again!!";
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 	/* ATTRIBUTE VALUE SECTION */
@@ -239,7 +239,7 @@ class Attributes extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}
 
 	/* 
@@ -251,7 +251,7 @@ class Attributes extends Admin_Controller
 
 		if($id) {
 			$data = $this->model_attributes->getAttributeValueById($id);
-			echo json_encode($data);
+			$this->json_response($data);
 		}
 	}
 
@@ -293,7 +293,7 @@ class Attributes extends Admin_Controller
         	}
         }
 
-        echo json_encode($response);
+        $this->json_response($response);
 	}
 
 	/* 
@@ -340,7 +340,7 @@ class Attributes extends Admin_Controller
     		$response['messages'] = 'Error please refresh the page again!!';
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 	/* 
@@ -370,7 +370,7 @@ class Attributes extends Admin_Controller
 			$response['messages'] = "Refersh the page again!!";
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 }
