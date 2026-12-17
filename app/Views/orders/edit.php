@@ -48,10 +48,11 @@
                 <?php echo validation_list_errors(); ?>
 
                 <div class="form-group">
-                  <label for="date" class="col-sm-12 control-label">Date: <?php echo date('Y-m-d') ?></label>
+                  <?php /* The order's own date and time (CI3 showed the current time here). */ ?>
+                  <label class="col-sm-12 control-label">Date: <?= esc(date('Y-m-d', (int) $order_data['order']['date_time'])) ?></label>
                 </div>
                 <div class="form-group">
-                  <label for="time" class="col-sm-12 control-label">Date: <?php echo date('h:i a') ?></label>
+                  <label class="col-sm-12 control-label">Time: <?= esc(date('h:i a', (int) $order_data['order']['date_time'])) ?></label>
                 </div>
 
                 <div class="col-md-4 col-xs-12 pull pull-left">
