@@ -11,3 +11,4 @@
 - Agents plan: shared read-only `IInventoryTools`, stretch stage 13c (local stock agent), restock and order-entry agents, agent cost traps; ADR for one shared tool set.
 - Stage 01 (CI4 port): CodeIgniter 4.7 starter next to CI3 (`app/`, `public/`, `writable/`), `.env` config, global CSRF, AdminLTE layout and Dashboard.
 - Stage 01 (CI4 port): login and logout, `AuthFilter`, `PermissionFilter` (`permission:<key>` on a route; redirect, or 403 JSON for AJAX), sidebar driven by the user's group; ADR for loading permissions on every request.
+- Stage 01 (CI4 port): Brands screen (list, add, edit, remove) with one `permission:` filter per route; the pattern for Category, Stores and Attributes. Fixed on the way: AJAX URLs no longer depend on a trailing slash, and the edit button needs `updateBrand` instead of `viewBrand`.
