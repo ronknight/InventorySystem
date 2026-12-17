@@ -90,7 +90,7 @@ class Model_orders
             $items[] = [
                 'product_id' => (int) $productId,
                 'qty'        => (int) $qty,
-                'rate'       => $rate,
+                'rate'       => sprintf('%.2f', $rate),
                 'amount'     => sprintf('%.2f', round($rate * (int) $qty, 2)),
             ];
         }

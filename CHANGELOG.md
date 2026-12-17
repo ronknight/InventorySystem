@@ -15,7 +15,7 @@
 - Stage 01 (CI4 port): Category, Stores and Attributes (with the values sub-page) on the Brands pattern; shared `can()` and `fieldErrors()` in `BaseController`. Fixed on the way: Attributes buttons and modals now follow the user's permissions (CI3 showed them to everyone), the Action column is only sent when its header is shown (no DataTables column warning for view-only users), labels point at their inputs, and a new attribute value must belong to an existing attribute.
 - Stage 02 (CI4 port): Groups (permission grid built from one list; posted keys filtered against it), Users with profile and setting (unique username and email, admin account protected, no self-delete), Company settings.
 - Stage 02 (CI4 port): Products with image upload (image type, size and content checked, random file name).
-- Stage 02 (CI4 port): Orders with a printable invoice view; line prices come from the database, stock changes and order rows commit in one transaction, discount capped at the total. `PermissionFilter` accepts several keys (any of them).
+- Stage 02 (CI4 port): Orders with a printable invoice view; line prices come from the database, stock changes and order rows commit in one transaction, discount capped at the total. `PermissionFilter` accepts several keys (any of them). Line rates are stored with two decimals, like the amounts.
 - Stage 02 (CI4 port): Reports (paid totals per month; only offered years accepted); Dashboard counts through the models.
 - Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
 ### Removed
