@@ -63,6 +63,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('printDiv/(:num)', 'Orders::printDiv/$1', ['filter' => 'permission:viewOrder']);
     });
 
+    // The year picker posts back to the same page.
+    $routes->match(['GET', 'POST'], 'reports', 'Reports::index', ['filter' => 'permission:viewReports']);
+
     $routes->group('category', static function ($routes) {
         $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);
         $routes->get('fetchCategoryData', 'Category::fetchCategoryData', ['filter' => 'permission:viewCategory']);
