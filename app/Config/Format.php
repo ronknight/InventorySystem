@@ -57,7 +57,10 @@ class Format extends BaseConfig
      * @var array<string, int>
      */
     public array $formatterOptions = [
-        'application/json' => JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES,
+        // JSON_HEX_* encodes < > & ' " so a stored value (e.g. a store name) can't
+        // break out into markup if a response is ever shown as HTML (same as PR #69 for CI3).
+        'application/json' => JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+            | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT,
         'application/xml'  => 0,
         'text/xml'         => 0,
     ];

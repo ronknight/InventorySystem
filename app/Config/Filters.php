@@ -82,7 +82,8 @@ class Filters extends BaseFilters
         ],
         'after' => [
             // 'honeypot',
-            // 'secureheaders',
+            // X-Content-Type-Options: nosniff and friends on every response (PR #69).
+            'secureheaders',
         ],
     ];
 
