@@ -59,6 +59,7 @@ class Model_reports
             }
         }
 
-        return $totals;
+        // Round so the chart data has no float noise (60143.039999999964).
+        return array_map(static fn (float $t) => round($t, 2), $totals);
     }
 }
