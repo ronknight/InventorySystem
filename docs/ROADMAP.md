@@ -29,14 +29,14 @@
 | 10 | Permission policies from group keys | Authorization policies and handlers |
 | 11 | Error handling, logging, health checks, config | Middleware, `ILogger`, options pattern, 12-factor config |
 | 12 | GitHub Actions CI (build + test) | CI |
-| 13 | Dockerfile + Compose; **local AI**: semantic product search with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md)) | Containers, embeddings, provider abstraction |
+| 13 | Dockerfile + Compose; **local AI**: semantic product search with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md)). If time: **13c local stock agent** over read-only `IInventoryTools` | Containers, embeddings, provider abstraction, function calling |
 
 ## Week 4 (Jan 7–13): three clouds with AI, MCP, practice (longer evenings)
 | # | Stage | Topics |
 |---|---|---|
 | 14 | **Azure**: App Service F1 + MySQL B1ms + Azure OpenAI embeddings + **Azure AI Search Free** hybrid search | PaaS, managed DB, vector search, keyless CD |
 | 15 | **Google Cloud**: Cloud Run + **"Ask the inventory" RAG** with the Gemini free tier | RAG, grounding, serverless containers |
-| 16 | **AWS**: Lambda + Function URL + **restock agent** with Bedrock tool use | Agents, tool calling, IAM |
+| 16 | **AWS**: Lambda + Function URL + **restock agent** with Bedrock tool use, reusing `IInventoryTools` + `SuggestReorderQty` | Agents, tool calling, IAM |
 | 17 | **MCP server** exposing the same read-only tools | MCP, tool design |
 | 18 | Review and demo | Explain each ADR, walk through the architecture, clouds and AI end to end |
 
@@ -45,6 +45,7 @@
 ## After Jan 13
 - Locations + stock movement ledger, then the other [GAP_ANALYSIS.md](GAP_ANALYSIS.md) features
 - MVC pages
+- Order-entry assistant: free text becomes a draft order that a person confirms ([AI_CLOUD.md](AI_CLOUD.md#agents))
 - More cloud (Azure Container Apps, AWS RDS on credits, Open Food Facts barcodes)
 
 **If a stage slips:** the CI4 port may take a third day. After that, merge Stages 08 and 11 into one evening, then move Stage 17 (MCP) past Jan 13. Stages 03–16 and 18 are the core.

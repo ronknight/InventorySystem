@@ -8,3 +8,4 @@
 - OpenSpec changes for Stage 01 (CI4 port, day 1), 03 (.NET setup) and 04 (EF Core products).
 - ADRs: CI4 in place, staged learning, API and MCP before MVC, shared MySQL schema, new features in .NET only, four-week timeline, multi-cloud free-tier deployment.
 - AI on the clouds plan (`docs/AI_CLOUD.md`) and ADR for Microsoft.Extensions.AI provider abstraction.
+- Agents plan: shared read-only `IInventoryTools`, stretch stage 13c (local stock agent), restock and order-entry agents, agent cost traps; ADR for one shared tool set.

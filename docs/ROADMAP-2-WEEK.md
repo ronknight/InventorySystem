@@ -25,11 +25,12 @@ A condensed version of [ROADMAP.md](ROADMAP.md). Stage numbers match the full pl
 ## Stretch (one line each, after the core)
 - **11:** error handling, logging and health checks; options pattern for config
 - **13b:** semantic product search locally with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md))
-- **14:** Azure: App Service F1 + MySQL B1ms + Azure AI Search Free ([CLOUD.md](CLOUD.md))
+- **13c:** local stock agent: read-only `IInventoryTools` in `Core` + `POST /api/agent/ask` using `IChatClient` function calling on Ollama ([AI_CLOUD.md](AI_CLOUD.md#agents))
+- **14:** Azure: App Service F1 + MySQL B1ms + Azure AI Search Free ([CLOUD.md](CLOUD.md)); the 13c agent on Azure OpenAI, optionally one Foundry prompt agent over the OpenAPI spec
 - **15:** Google Cloud: Cloud Run + Gemini RAG over the catalog
-- **16:** AWS: Lambda + Bedrock restock agent (watch for Bedrock costs)
-- **17:** MCP server over the same read-only tools
-- **After Jan 13:** stock ledger, other [GAP_ANALYSIS.md](GAP_ANALYSIS.md) features, MVC pages
+- **16:** AWS: Lambda + Bedrock restock agent reusing `IInventoryTools` + a tested `SuggestReorderQty` (watch for Bedrock costs)
+- **17:** MCP server over the same `IInventoryTools`
+- **After Jan 13:** stock ledger, other [GAP_ANALYSIS.md](GAP_ANALYSIS.md) features, MVC pages, order-entry assistant (draft, then a person confirms)
 
 **Cloud accounts (Stage 00):** create the AWS, Google Cloud and Azure accounts with budget alerts before any cloud stretch stage. About 15 minutes each.
 

@@ -17,8 +17,10 @@ graph LR
     S05 --> S06
     S08 --> S09
     S13 --> S14
+    S13 -.-> S13c["13c Local stock agent (stretch)"]
+    S13c -.-> S16
     S00["00 Anytime: 3 cloud accounts + budget alerts"] -.-> S14
-    Later["After Jan 13: stock ledger, gap-analysis features, MVC pages"]
+    Later["After Jan 13: stock ledger, gap-analysis features, MVC pages, order-entry assistant"]
     S18 -.-> Later
 ```
 
