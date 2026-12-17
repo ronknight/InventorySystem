@@ -51,6 +51,18 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->post('remove', 'Products::remove', ['filter' => 'permission:deleteProduct']);
     });
 
+    $routes->group('orders', static function ($routes) {
+        $routes->get('/', 'Orders::index', ['filter' => 'permission:viewOrder']);
+        $routes->get('fetchOrdersData', 'Orders::fetchOrdersData', ['filter' => 'permission:viewOrder']);
+        $routes->match(['GET', 'POST'], 'create', 'Orders::create', ['filter' => 'permission:createOrder']);
+        $routes->match(['GET', 'POST'], 'update/(:num)', 'Orders::update/$1', ['filter' => 'permission:updateOrder']);
+        // Used by the create and edit forms, so either permission is enough.
+        $routes->post('getProductValueById', 'Orders::getProductValueById', ['filter' => 'permission:createOrder,updateOrder']);
+        $routes->post('getTableProductRow', 'Orders::getTableProductRow', ['filter' => 'permission:createOrder,updateOrder']);
+        $routes->post('remove', 'Orders::remove', ['filter' => 'permission:deleteOrder']);
+        $routes->get('printDiv/(:num)', 'Orders::printDiv/$1', ['filter' => 'permission:viewOrder']);
+    });
+
     $routes->group('category', static function ($routes) {
         $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);
         $routes->get('fetchCategoryData', 'Category::fetchCategoryData', ['filter' => 'permission:viewCategory']);
