@@ -28,3 +28,5 @@ writable/uploads/*
 !writable/uploads/index.html
 writable/debugbar/*
 !writable/debugbar/index.html
+
+public/assets
