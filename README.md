@@ -83,25 +83,10 @@ Change this password right after your first login (Setting page). Anyone who has
 database name: stock
 
 # Requirements
-PHP 7.4 or newer is required (PHP 8.x recommended).
+PHP 8.2 or newer with `intl`, `mbstring` and `mysqli`, Composer, and MySQL or MariaDB (XAMPP works). The app is CodeIgniter 4.7; the CodeIgniter 3 version was removed in Stage 02 (it is in git history).
 
-```
-It should work on 5.3.7 as well, but we strongly advise you NOT to run
-such old versions of PHP, because of potential security and performance
-issues, as well as missing features.
-```
-Application Server
-
-```
-You can choose to install any of the following Application Server: LAMP, MAMP, XAMMP.
-```
 # Installation
-1. Clone or download files. Add them to your Root folder if you are using XAMMP the location is "C:\xampp\htdocs\InventorySystem".
-2. Open PhpMyAdmin from your local Application Server.
-3. Create new database and name it as "stock"
-4. Import stock.sql to your stock database.
-5. Turn On Apache and MySQL on your Application Server Control Panel.
-6. Your system show be found on [﻿http://localhost/InventorySystem/](http://localhost/InventorySystem/) 
+See "Run the CodeIgniter 4 version (Windows)" below. With XAMPP's Apache instead of `php spark serve`, clone into `C:\xampp\htdocs\InventorySystem`, set `app.baseURL = 'http://localhost/InventorySystem/'` in `.env`, and open that URL: the root `.htaccess` forwards requests into `public/`.
 
 # Run the CodeIgniter 4 version (Windows)
 The CI4 app lives in `app/` with `public/` as the web root. These steps match the setup used during the port.

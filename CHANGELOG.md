@@ -18,3 +18,5 @@
 - Stage 02 (CI4 port): Orders with a printable invoice view; line prices come from the database, stock changes and order rows commit in one transaction, discount capped at the total. `PermissionFilter` accepts several keys (any of them).
 - Stage 02 (CI4 port): Reports (paid totals per month; only offered years accepted); Dashboard counts through the models.
 - Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
+### Removed
+- Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.

@@ -8,7 +8,7 @@
 - [x] Task 6: Reports (and Dashboard counts through the models)
 - [x] Task 7: Demo data seeder
 - [ ] Task 8: Write-path checks, compare with CI3, docs
-- [ ] Task 9: Remove CI3 (own commit)
+- [x] Task 9: Remove CI3 (own commit)
 
 ## Tasks
 
