@@ -1,6 +1,6 @@
 # Roadmap: 4 weeks (Dec 17, 2026 → Jan 13, 2027)
 
-18 stages. Ron writes the code; each stage has an OpenSpec change folder in `openspec/changes/stage-NN-*` and ends with a push and a review. Specs are written one or two stages ahead.
+18 stages (a two-week version is in [ROADMAP-2-WEEK.md](ROADMAP-2-WEEK.md)). Ron writes the code; each stage has an OpenSpec change folder in `openspec/changes/stage-NN-*` and ends with a push and a review. Specs are written one or two stages ahead.
 
 **Owner's choices (Dec 16):** CI4 port first, done in two days; then .NET; week 4 pairs each cloud with an AI service. See ADR `20261216-four-week-timeline.md`.
 
