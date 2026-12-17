@@ -43,6 +43,14 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
 
     $routes->match(['GET', 'POST'], 'company', 'Company::index', ['filter' => 'permission:updateCompany']);
 
+    $routes->group('products', static function ($routes) {
+        $routes->get('/', 'Products::index', ['filter' => 'permission:viewProduct']);
+        $routes->get('fetchProductData', 'Products::fetchProductData', ['filter' => 'permission:viewProduct']);
+        $routes->match(['GET', 'POST'], 'create', 'Products::create', ['filter' => 'permission:createProduct']);
+        $routes->match(['GET', 'POST'], 'update/(:num)', 'Products::update/$1', ['filter' => 'permission:updateProduct']);
+        $routes->post('remove', 'Products::remove', ['filter' => 'permission:deleteProduct']);
+    });
+
     $routes->group('category', static function ($routes) {
         $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);
         $routes->get('fetchCategoryData', 'Category::fetchCategoryData', ['filter' => 'permission:viewCategory']);
