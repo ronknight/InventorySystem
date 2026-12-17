@@ -101,6 +101,31 @@ abstract class BaseController extends Controller
     }
 
     /**
+     * The rule that stops privilege escalation: you can only hand out (or manage
+     * someone who holds) permissions you hold yourself. Administrators can grant anything.
+     */
+    protected function canGrant(array $keys): bool
+    {
+        return $this->isSuperAdmin() || array_diff($keys, $this->permissions) === [];
+    }
+
+    /** The permission keys of one group ([] when the group doesn't exist). */
+    protected function groupPermissions(int $groupId): array
+    {
+        $group = (new Model_groups())->getGroupData($groupId);
+
+        return $group ? Model_groups::decodePermissions($group['permission']) : [];
+    }
+
+    /** The signed-in user's group id, or 0. */
+    protected function ownGroupId(): int
+    {
+        $group = (new Model_groups())->getUserGroupByUserId((int) session()->get('id'));
+
+        return (int) ($group['group_id'] ?? 0);
+    }
+
+    /**
      * Validation errors in the shape the CI3 page scripts expect after $this->validate() fails:
      * one entry per field, '<p class="text-danger">…</p>' or '' when the field is fine
      * (CI3: form_error($key) with set_error_delimiters).

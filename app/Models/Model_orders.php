@@ -18,6 +18,9 @@ namespace App\Models;
  */
 class Model_orders
 {
+    /** Why the last buildItems/create/update failed, for the flash message ('' when it didn't say). */
+    public string $error = '';
+
     protected $db;
 
     public function __construct()
@@ -63,6 +66,8 @@ class Model_orders
      * Builds the order lines from the posted product ids and quantities.
      * $keepRates maps product_id => rate for lines already on the order.
      * Returns NULL when any line is invalid (bad id or qty, unknown product) or there are none.
+     * New lines need an existing, active product. Lines already on the order keep
+     * their product and rate even if the product was deleted or made inactive since.
      */
     public function buildItems(array $productIds, array $qtys, array $keepRates = []): ?array
     {
@@ -78,14 +83,17 @@ class Model_orders
                 return null;
             }
 
-            $product = $products->getProductData((int) $productId);
-            if (! $product) {
-                return null;
-            }
+            if (array_key_exists((int) $productId, $keepRates)) {
+                $rate = (float) $keepRates[(int) $productId];
+            } else {
+                $product = $products->getProductData((int) $productId);
+                if (! $product || (int) $product['availability'] !== 1) {
+                    $this->error = 'One of the products no longer exists or is not available.';
 
-            $rate = array_key_exists((int) $productId, $keepRates)
-                ? (float) $keepRates[(int) $productId]
-                : (float) $product['price'];
+                    return null;
+                }
+                $rate = (float) $product['price'];
+            }
 
             $items[] = [
                 'product_id' => (int) $productId,
@@ -141,7 +149,7 @@ class Model_orders
      */
     public function create(array $order, array $items, array $totals): int
     {
-        $this->db->transStart();
+        $this->db->transBegin();
 
         $this->db->table('orders')->insert($order + $totals + [
             'bill_no'   => $this->newBillNo(),
@@ -151,12 +159,21 @@ class Model_orders
 
         foreach ($items as $item) {
             $this->db->table('orders_item')->insert($item + ['order_id' => $orderId]);
-            $this->changeStock($item['product_id'], -$item['qty']);
+            if (! $this->changeStock($item['product_id'], -$item['qty'])) {
+                $this->db->transRollback();
+
+                return 0;
+            }
         }
 
-        $this->db->transComplete();
+        if (! $orderId || $this->db->transStatus() === false) {
+            $this->db->transRollback();
 
-        return ($orderId && $this->db->transStatus()) ? $orderId : 0;
+            return 0;
+        }
+        $this->db->transCommit();
+
+        return $orderId;
     }
 
     /**
@@ -167,7 +184,7 @@ class Model_orders
     {
         $oldItems = $this->getOrdersItemData($id);
 
-        $this->db->transStart();
+        $this->db->transBegin();
 
         $this->db->table('orders')->where('id', $id)->update($order + $totals);
 
@@ -178,12 +195,21 @@ class Model_orders
 
         foreach ($items as $item) {
             $this->db->table('orders_item')->insert($item + ['order_id' => $id]);
-            $this->changeStock($item['product_id'], -$item['qty']);
+            if (! $this->changeStock($item['product_id'], -$item['qty'])) {
+                $this->db->transRollback();
+
+                return false;
+            }
         }
 
-        $this->db->transComplete();
+        if ($this->db->transStatus() === false) {
+            $this->db->transRollback();
 
-        return $this->db->transStatus();
+            return false;
+        }
+        $this->db->transCommit();
+
+        return true;
     }
 
     /**
@@ -218,14 +244,30 @@ class Model_orders
 
     /**
      * Adds $delta to a product's stock in one statement (products.qty is a varchar in the schema;
-     * MySQL converts it). A product that no longer exists is skipped, as in CI3.
+     * MySQL converts it). Taking stock out only succeeds when there is enough, so stock never
+     * goes below zero. A product that no longer exists is skipped, as in CI3.
+     * Returns FALSE (and sets $error) when there isn't enough stock.
      */
-    private function changeStock(int $productId, int $delta): void
+    private function changeStock(int $productId, int $delta): bool
     {
-        $this->db->table('products')
+        $builder = $this->db->table('products')
             ->set('qty', 'CAST(qty AS SIGNED) + ' . $delta, false)
-            ->where('id', $productId)
-            ->update();
+            ->where('id', $productId);
+        if ($delta < 0) {
+            $builder->where('CAST(qty AS SIGNED) >=', -$delta, false);
+        }
+        $builder->update();
+
+        if ($delta < 0 && $this->db->affectedRows() === 0) {
+            $product = $this->db->table('products')->select('name, qty')->where('id', $productId)->get()->getRowArray();
+            if ($product) {
+                $this->error = sprintf('Not enough stock for "%s" (%d left).', $product['name'], (int) $product['qty']);
+
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

@@ -3,11 +3,13 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
+// The home page is the dashboard (CI4's welcome page showed the version and environment).
+$routes->addRedirect('/', 'dashboard');
 
 // Public routes: no auth filter
 $routes->match(['GET', 'POST'], 'auth/login', 'Auth::login');
-$routes->get('auth/logout', 'Auth::logout');
+// POST with a CSRF token, so another site can't sign you out with a link or an image.
+$routes->post('auth/logout', 'Auth::logout');
 
 // Signed-in routes
 $routes->group('', ['filter' => 'auth'], static function ($routes) {

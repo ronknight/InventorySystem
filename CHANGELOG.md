@@ -5,6 +5,15 @@
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
 
+### Security
+- Privilege escalation closed: a user can no longer edit their own group, edit a group or user that has permissions they lack, or grant permissions they don't hold (before, anyone with `updateGroup` or `updateUser` could give themselves every permission).
+- Logout is a POST with a CSRF token; login attempts are throttled (10 a minute per IP), and an unknown email takes as long to reject as a wrong password; `/` redirects to the dashboard instead of showing the CodeIgniter welcome page with the version.
+
+### Fixed
+- Orders: stock can no longer go negative ("Not enough stock for …"); new lines must use an active product; an order whose product was later deleted or made inactive can still be edited and marked paid; editing keeps who created the order.
+- Users: an administrator can edit members of the Administrator group (the group was missing from the dropdown).
+- The order edit page showed today's date and time instead of the order's; the second "Date:" label is now "Time:". The login page's "Remember Me" checkbox, which did nothing, was removed.
+
 ### Added
 - README rewritten: what's new, features, run it locally, contributing, roadmap, and licence and credits. `CONTRIBUTING.md` for this project (replaces CodeIgniter's own guide), `SECURITY.md`, and `THIRD_PARTY_NOTICES.md` crediting the original CodersFolder app, CodeIgniter, AdminLTE, every bundled library, the UCI demo data and AI-assisted work.
 - Roadmaps and PRD show Stages 01–02 as done.

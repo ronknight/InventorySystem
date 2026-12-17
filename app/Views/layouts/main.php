@@ -306,7 +306,10 @@ $company_data    = $company_data ?? [];
 
         <?php endif; ?>
         <!-- user permission info -->
-        <li><a href="<?php echo base_url('auth/logout') ?>"><i class="glyphicon glyphicon-log-out"></i> <span>Logout</span></a></li>
+        <li>
+          <form id="logout-form" action="<?= base_url('auth/logout') ?>" method="post" style="display:none"><?= csrf_field() ?></form>
+          <a href="#" onclick="document.getElementById('logout-form').submit(); return false;"><i class="glyphicon glyphicon-log-out"></i> <span>Logout</span></a>
+        </li>
 
       </ul>
     </section>

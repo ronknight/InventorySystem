@@ -96,7 +96,7 @@ class Orders extends BaseController
         $totals = $items ? $this->orders->calculateTotals($items, $this->request->getPost('discount'), $company) : null;
 
         if (! $items || ! $totals) {
-            session()->setFlashdata('error', 'Please check the products, quantities and discount.');
+            session()->setFlashdata('error', $this->orders->error ?: 'Please check the products, quantities and discount.');
 
             return $this->render('orders/create', $this->formData('Add Order'));
         }
@@ -107,9 +107,9 @@ class Orders extends BaseController
         ], $items, $totals);
 
         if (! $orderId) {
-            session()->setFlashdata('error', 'Error occurred!!');
+            session()->setFlashdata('error', $this->orders->error ?: 'Error occurred!!');
 
-            return redirect()->to('orders/create');
+            return $this->render('orders/create', $this->formData('Add Order'));
         }
 
         session()->setFlashdata('success', 'Successfully created');
@@ -141,25 +141,50 @@ class Orders extends BaseController
                     $paid = (int) $order['paid_status'];
                 }
 
+                // user_id stays the person who created the order.
                 $ok = $this->orders->update($id, $this->customerFields() + [
                     'paid_status' => $paid,
-                    'user_id'     => (int) session()->get('id'),
                 ], $items, $totals);
 
-                session()->setFlashdata($ok ? 'success' : 'error', $ok ? 'Successfully updated' : 'Error occurred!!');
+                session()->setFlashdata($ok ? 'success' : 'error', $ok ? 'Successfully updated' : ($this->orders->error ?: 'Error occurred!!'));
 
                 return redirect()->to('orders/update/' . $id);
             }
 
-            session()->setFlashdata('error', 'Please check the products, quantities and discount.');
+            session()->setFlashdata('error', $this->orders->error ?: 'Please check the products, quantities and discount.');
         }
 
-        return $this->render('orders/edit', $this->formData('Update Order') + [
+        $orderItems = $this->orders->getOrdersItemData($id);
+        $data       = $this->formData('Update Order');
+        $data['products'] = $this->withOrderProducts($data['products'], $orderItems);
+
+        return $this->render('orders/edit', $data + [
             'order_data' => [
                 'order'      => $order,
-                'order_item' => $this->orders->getOrdersItemData($id),
+                'order_item' => $orderItems,
             ],
         ]);
+    }
+
+    /**
+     * The edit form's product list: the active products plus any product already on
+     * this order that has since been made inactive or deleted, so its line still shows
+     * and the order can be saved.
+     */
+    private function withOrderProducts(array $products, array $orderItems): array
+    {
+        $listed = array_column($products, null, 'id');
+        $model  = new Model_products();
+        foreach ($orderItems as $item) {
+            $pid = (int) $item['product_id'];
+            if (isset($listed[$pid])) {
+                continue;
+            }
+            $product      = $model->getProductData($pid);
+            $listed[$pid] = $product ?: ['id' => $pid, 'name' => '(deleted product)', 'price' => $item['rate']];
+        }
+
+        return array_values($listed);
     }
 
     /**
