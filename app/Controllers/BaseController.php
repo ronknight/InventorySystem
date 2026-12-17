@@ -71,4 +71,29 @@ abstract class BaseController extends Controller
 
         return view($view, $data);
     }
+
+    /**
+     * TRUE when the signed-in user has this permission key (CI3: in_array($key, $this->permission)).
+     */
+    protected function can(string $permission): bool
+    {
+        return in_array($permission, $this->permissions, true);
+    }
+
+    /**
+     * Validation errors in the shape the CI3 page scripts expect after $this->validate() fails:
+     * one entry per field, '<p class="text-danger">…</p>' or '' when the field is fine
+     * (CI3: form_error($key) with set_error_delimiters).
+     */
+    protected function fieldErrors(array $rules): array
+    {
+        $messages = [];
+
+        foreach (array_keys($rules) as $field) {
+            $error            = $this->validator->getError($field);
+            $messages[$field] = $error === '' ? '' : '<p class="text-danger">' . esc($error) . '</p>';
+        }
+
+        return $messages;
+    }
 }

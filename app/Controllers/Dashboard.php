@@ -22,7 +22,7 @@ class Dashboard extends BaseController
             'total_products'    => $db->table('products')->countAllResults(),
             'total_paid_orders' => $db->table('orders')->where('paid_status', 1)->countAllResults(),
             'total_users'       => $db->table('users')->countAllResults(),
-            'total_stores'      => $db->table('stores')->where('active', 1)->countAllResults(),
+            'total_stores'      => (new \App\Models\Model_stores())->countTotalStores(),
             // CI3 rule: user id 1 is the admin.
             'is_admin'          => (int) session()->get('id') === 1,
             // TODO day 2: Model_company->getCompanyData(1).

@@ -22,4 +22,39 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->post('update/(:num)', 'Brands::update/$1', ['filter' => 'permission:updateBrand']);
         $routes->post('remove', 'Brands::remove', ['filter' => 'permission:deleteBrand']);
     });
+
+    $routes->group('category', static function ($routes) {
+        $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);
+        $routes->get('fetchCategoryData', 'Category::fetchCategoryData', ['filter' => 'permission:viewCategory']);
+        $routes->post('fetchCategoryDataById/(:num)', 'Category::fetchCategoryDataById/$1', ['filter' => 'permission:viewCategory']);
+        $routes->post('create', 'Category::create', ['filter' => 'permission:createCategory']);
+        $routes->post('update/(:num)', 'Category::update/$1', ['filter' => 'permission:updateCategory']);
+        $routes->post('remove', 'Category::remove', ['filter' => 'permission:deleteCategory']);
+    });
+
+    $routes->group('stores', static function ($routes) {
+        $routes->get('/', 'Stores::index', ['filter' => 'permission:viewStore']);
+        $routes->get('fetchStoresData', 'Stores::fetchStoresData', ['filter' => 'permission:viewStore']);
+        $routes->post('fetchStoresDataById/(:num)', 'Stores::fetchStoresDataById/$1', ['filter' => 'permission:viewStore']);
+        $routes->post('create', 'Stores::create', ['filter' => 'permission:createStore']);
+        $routes->post('update/(:num)', 'Stores::update/$1', ['filter' => 'permission:updateStore']);
+        $routes->post('remove', 'Stores::remove', ['filter' => 'permission:deleteStore']);
+    });
+
+    $routes->group('attributes', static function ($routes) {
+        $routes->get('/', 'Attributes::index', ['filter' => 'permission:viewAttribute']);
+        $routes->get('fetchAttributeData', 'Attributes::fetchAttributeData', ['filter' => 'permission:viewAttribute']);
+        $routes->post('fetchAttributeDataById/(:num)', 'Attributes::fetchAttributeDataById/$1', ['filter' => 'permission:viewAttribute']);
+        $routes->post('create', 'Attributes::create', ['filter' => 'permission:createAttribute']);
+        $routes->post('update/(:num)', 'Attributes::update/$1', ['filter' => 'permission:updateAttribute']);
+        $routes->post('remove', 'Attributes::remove', ['filter' => 'permission:deleteAttribute']);
+
+        // Values sub-page
+        $routes->get('addvalue/(:num)', 'Attributes::addvalue/$1', ['filter' => 'permission:viewAttribute']);
+        $routes->get('fetchAttributeValueData/(:num)', 'Attributes::fetchAttributeValueData/$1', ['filter' => 'permission:viewAttribute']);
+        $routes->post('fetchAttributeValueById/(:num)', 'Attributes::fetchAttributeValueById/$1', ['filter' => 'permission:viewAttribute']);
+        $routes->post('createValue', 'Attributes::createValue', ['filter' => 'permission:createAttribute']);
+        $routes->post('updateValue/(:num)', 'Attributes::updateValue/$1', ['filter' => 'permission:updateAttribute']);
+        $routes->post('removeValue', 'Attributes::removeValue', ['filter' => 'permission:deleteAttribute']);
+    });
 });

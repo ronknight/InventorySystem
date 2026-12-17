@@ -35,16 +35,18 @@ class Brands extends BaseController
     public function fetchBrandData()
     {
         $result = ['data' => []];
+        // Same rule as the <th>Action</th> in the view, so the column counts always match.
+        $showActions = $this->can('updateBrand') || $this->can('deleteBrand');
 
         foreach ($this->brands->getBrandData() as $brand) {
             $id      = (int) $brand['id'];
             $buttons = '';
 
-            if (in_array('updateBrand', $this->permissions, true)) {
+            if ($this->can('updateBrand')) {
                 $buttons .= '<button type="button" class="btn btn-default" onclick="editBrand(' . $id . ')" data-toggle="modal" data-target="#editBrandModal"><i class="fa fa-pencil"></i></button>';
             }
 
-            if (in_array('deleteBrand', $this->permissions, true)) {
+            if ($this->can('deleteBrand')) {
                 $buttons .= ' <button type="button" class="btn btn-default" onclick="removeBrand(' . $id . ')" data-toggle="modal" data-target="#removeBrandModal"><i class="fa fa-trash"></i></button>';
             }
 
@@ -52,7 +54,11 @@ class Brands extends BaseController
                 ? '<span class="label label-success">Active</span>'
                 : '<span class="label label-warning">Inactive</span>';
 
-            $result['data'][] = [esc($brand['name']), $status, $buttons];
+            $cells = [esc($brand['name']), $status];
+            if ($showActions) {
+                $cells[] = $buttons;
+            }
+            $result['data'][] = $cells;
         }
 
         return $this->response->setJSON($result);
@@ -128,22 +134,5 @@ class Brands extends BaseController
         return $this->response->setJSON($this->brands->remove($brandId)
             ? ['success' => true, 'messages' => 'Successfully removed']
             : ['success' => false, 'messages' => 'Error in the database while removing the brand information']);
-    }
-
-    /**
-     * Validation errors in the shape the CI3 page script expects:
-     * one entry per field, '<p class="text-danger">…</p>' or '' when the field is fine
-     * (CI3: form_error($key) with set_error_delimiters).
-     */
-    private function fieldErrors(array $rules): array
-    {
-        $messages = [];
-
-        foreach (array_keys($rules) as $field) {
-            $error            = $this->validator->getError($field);
-            $messages[$field] = $error === '' ? '' : '<p class="text-danger">' . esc($error) . '</p>';
-        }
-
-        return $messages;
     }
 }
