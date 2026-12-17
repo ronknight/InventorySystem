@@ -1,12 +1,12 @@
 ## Completion Status
 
-- [ ] Task 1: Toolchain and database
-- [ ] Task 2: CI4 starter next to CI3
-- [ ] Task 3: Config: `.env`, `indexPage`, CSRF, assets link
-- [ ] Task 4: Layout and Dashboard
-- [ ] Task 5: Login and the two filters
-- [ ] Task 6: Brands end to end (the pattern)
-- [ ] Task 7: Categories, Stores, Attributes on your own
+- [x] Task 1: Toolchain and database
+- [x] Task 2: CI4 starter next to CI3
+- [x] Task 3: Config: `.env`, `indexPage`, CSRF, assets link
+- [x] Task 4: Layout and Dashboard
+- [x] Task 5: Login and the two filters
+- [x] Task 6: Brands end to end (the pattern)
+- [x] Task 7: Categories, Stores, Attributes on your own
 - [ ] Task 8: Compare with CI3, docs, push
 
 ## Tasks

@@ -103,6 +103,29 @@ You can choose to install any of the following Application Server: LAMP, MAMP, X
 5. Turn On Apache and MySQL on your Application Server Control Panel.
 6. Your system show be found on [﻿http://localhost/InventorySystem/](http://localhost/InventorySystem/) 
 
+# Run the CodeIgniter 4 version (Windows)
+The CI4 app lives in `app/` with `public/` as the web root. These steps match the setup used during the port.
+
+1. **PHP 8.2+ and Composer.** `winget install PHP.PHP.8.4`, then in `php.ini` enable `intl`, `mbstring`, `mysqli`, `fileinfo`, `openssl`, `curl` and `zip`. Install Composer from https://getcomposer.org. Check with `php -v` and `php -m`.
+2. **MySQL.** Start MySQL from the XAMPP Control Panel. Create the `stock` database in phpMyAdmin and import `stock.sql`.
+3. **Install.** In the repo folder: `composer install`, then `copy env .env` and set:
+   ```
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
+   database.default.hostname = localhost
+   database.default.database = stock
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   ```
+4. **Assets.** `public/assets` must point at the root `assets/` folder. In PowerShell: `New-Item -ItemType Junction -Path public\assets -Target assets`.
+5. **Run.** `php spark serve`, then open http://localhost:8080 and sign in with the credential above.
+6. **Demo data (optional).** `php spark db:seed DemoSeeder` loads 500 products and 2,000 orders from 2011 into an empty database. It stops without changing anything if you already have products or orders. See [docs/DEMO_DATA.md](docs/DEMO_DATA.md).
+
+"Unable to connect to the database ... actively refused" means MySQL isn't running.
+
+Demo data: product and transaction data adapted from Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0.
+
 # Security settings for a real server
 The app reads these server environment variables (set them in Apache with `SetEnv`, or in your hosting panel). Without them it falls back to the local XAMPP defaults.
 
