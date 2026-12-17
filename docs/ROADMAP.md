@@ -4,13 +4,15 @@
 
 **Owner's choices (Dec 16):** CI4 port first, done in two days; then .NET; week 4 pairs each cloud with an AI service. See ADR `20261216-four-week-timeline.md`.
 
+**Status (Dec 17, 2026):** Stages 01 and 02 are **done**. The CodeIgniter 4 app is on `master` (PR #70) and released as **v2.0.0**. Next: Stage 03.
+
 **Stage loop:** read `proposal.md` + `tasks.md` → branch `stage-NN-<name>` → code → push → review → update docs, diagrams, ADR, CHANGELOG → merge.
 
 ## Week 1 (Dec 17–23): CodeIgniter 4 sprint, then .NET foundations
 | # | When | Stage | Topics |
 |---|---|---|---|
-| 01 | Dec 17 | **CI4 port, day 1:** setup next to CI3, Brands as the pattern, login + permission filters, Categories, Stores, Attributes | Composer, `.env`, `public/`, namespaces, query builder, routes, filters, CSRF |
-| 02 | Dec 18 | **CI4 port, day 2:** Products (upload), Orders + invoice + Reports, Users, Groups, Company, **demo data seeder** ([DEMO_DATA.md](DEMO_DATA.md)), delete CI3 | Uploads, transactions, seeders, Faker, data licensing |
+| 01 ✅ | Dec 17 | **CI4 port, day 1:** setup next to CI3, Brands as the pattern, login + permission filters, Categories, Stores, Attributes | Composer, `.env`, `public/`, namespaces, query builder, routes, filters, CSRF |
+| 02 ✅ | Dec 18 | **CI4 port, day 2:** Products (upload), Orders + invoice + Reports, Users, Groups, Company, **demo data seeder** ([DEMO_DATA.md](DEMO_DATA.md)), delete CI3 | Uploads, transactions, seeders, Faker, data licensing |
 | 03 | Dec 19 | .NET 10 solution (`Core`, `Api`, `Tests`), `GET /health` | `Program.cs`, middleware, DI lifetimes |
 | 04 | Dec 20 | EF Core on the `stock` DB, `GET /api/products` | DbContext, value converters, LINQ, async, DTOs |
 | 05 | Dec 21–22 | Brands CRUD + first tests | REST design, validation, ProblemDetails, xUnit, `WebApplicationFactory` |

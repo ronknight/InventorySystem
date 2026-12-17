@@ -1,7 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-17
+The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
+
 ### Added
+- README rewritten: what's new, features, run it locally, contributing, roadmap, and licence and credits. `CONTRIBUTING.md` for this project (replaces CodeIgniter's own guide), `SECURITY.md`, and `THIRD_PARTY_NOTICES.md` crediting the original CodersFolder app, CodeIgniter, AdminLTE, every bundled library, the UCI demo data and AI-assisted work.
+- Roadmaps and PRD show Stages 01–02 as done.
 - Reports: Print button (or "Save as PDF" from the print dialog) and a CSV download for Excel (#6); months shown by name, and the old "Total Parking" title fixed (#19).
 - Planning docs: `PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/adr/`, `openspec/` specs, changes and mermaid diagrams.
 - 4-week roadmap (18 stages), multi-cloud free-tier plan (`docs/CLOUD.md`), demo data plan (`docs/DEMO_DATA.md`), gap analysis (`docs/GAP_ANALYSIS.md`).

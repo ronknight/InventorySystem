@@ -1,7 +1,7 @@
 # Product Requirements Document (PRD): InventorySystem modernization
 
 ## 1. Executive Summary
-InventorySystem is a small inventory, ordering and reporting web app for a single company with one or more stores. It runs today on **CodeIgniter 3.1.13** (PHP) with MySQL and an AdminLTE 2 interface.
+InventorySystem is a small inventory, ordering and reporting web app for a single company with one or more stores. It runs on **CodeIgniter 4.7** (PHP 8.2+) with MySQL and an AdminLTE 2 interface. It was ported from CodeIgniter 3.1.13 in Stages 01–02 (Dec 2026, release v2.0.0).
 
 This project modernizes it in **small stages**, and each stage is also a programming exercise for the owner. **Timeline: 4 weeks, Dec 17, 2026 to Jan 13, 2027.** The plan runs: CI4 upgrade (weeks 1–2), ASP.NET Core API (week 3), Docker plus Azure, Google Cloud and AWS with an AI service each (week 4). See [docs/ROADMAP.md](docs/ROADMAP.md).
 
