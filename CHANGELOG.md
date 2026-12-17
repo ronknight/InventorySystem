@@ -1,0 +1,23 @@
+# Changelog
+
+## [Unreleased]
+### Added
+- Planning docs: `PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/adr/`, `openspec/` specs, changes and mermaid diagrams.
+- 4-week roadmap (18 stages), multi-cloud free-tier plan (`docs/CLOUD.md`), demo data plan (`docs/DEMO_DATA.md`), gap analysis (`docs/GAP_ANALYSIS.md`).
+- Two-week condensed roadmap (`docs/ROADMAP-2-WEEK.md`), same stage numbers, cloud and AI as stretch lines.
+- OpenSpec changes for Stage 01 (CI4 port, day 1), 03 (.NET setup) and 04 (EF Core products).
+- ADRs: CI4 in place, staged learning, API and MCP before MVC, shared MySQL schema, new features in .NET only, four-week timeline, multi-cloud free-tier deployment.
+- AI on the clouds plan (`docs/AI_CLOUD.md`) and ADR for Microsoft.Extensions.AI provider abstraction.
+- Agents plan: shared read-only `IInventoryTools`, stretch stage 13c (local stock agent), restock and order-entry agents, agent cost traps; ADR for one shared tool set.
+- Stage 01 (CI4 port): CodeIgniter 4.7 starter next to CI3 (`app/`, `public/`, `writable/`), `.env` config, global CSRF, AdminLTE layout and Dashboard.
+- Stage 01 (CI4 port): login and logout, `AuthFilter`, `PermissionFilter` (`permission:<key>` on a route; redirect, or 403 JSON for AJAX), sidebar driven by the user's group; ADR for loading permissions on every request.
+- Stage 01 (CI4 port): Brands screen (list, add, edit, remove) with one `permission:` filter per route; the pattern for Category, Stores and Attributes. Fixed on the way: AJAX URLs no longer depend on a trailing slash, and the edit button needs `updateBrand` instead of `viewBrand`.
+- Stage 01 (CI4 port): Category, Stores and Attributes (with the values sub-page) on the Brands pattern; shared `can()` and `fieldErrors()` in `BaseController`. Fixed on the way: Attributes buttons and modals now follow the user's permissions (CI3 showed them to everyone), the Action column is only sent when its header is shown (no DataTables column warning for view-only users), labels point at their inputs, and a new attribute value must belong to an existing attribute.
+- Stage 02 (CI4 port): Groups (permission grid built from one list; posted keys filtered against it), Users with profile and setting (unique username and email, admin account protected, no self-delete), Company settings.
+- Stage 02 (CI4 port): Products with image upload (image type, size and content checked, random file name).
+- Stage 02 (CI4 port): Orders with a printable invoice view; line prices come from the database, stock changes and order rows commit in one transaction, discount capped at the total. `PermissionFilter` accepts several keys (any of them). Line rates are stored with two decimals, like the amounts.
+- Stage 02 (CI4 port): Reports (paid totals per month; only offered years accepted); Dashboard counts through the models.
+- Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
+- Stage 02: the XSS fix from PR #69 carried into CI4: JSON responses use `JSON_HEX_*` encoding, and the `secureheaders` filter adds `X-Content-Type-Options: nosniff` to every response.
+### Removed
+- Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.

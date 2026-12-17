@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  InventorySystem: inventory, orders and reports for one company with stores.
+  Today: CodeIgniter 3.1.13, PHP, MySQL (database `stock`), AdminLTE 2, jQuery.
+  Part A target: CodeIgniter 4.7 (PHP 8.2+), same schema, URLs and screens.
+  Part B target: ASP.NET Core (Web API + MCP server first, MVC pages last), EF Core on the same MySQL schema.
+  Part C: comprehensive inventory features in .NET only (see docs/GAP_ANALYSIS.md).
+  Learning project: the owner writes the code; specs, diagrams and ADRs guide each stage.
+
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - One stage fits in one evening (about 2-3 hours)
+    - Each task names the file, why, and what to change, plus a "Check" line the owner can verify by hand
+    - End with a "Learn" list of the concepts the stage practises

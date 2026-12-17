@@ -21,8 +21,9 @@ RedirectMatch 404 /\.(git|github|vscode|eraser)(/|$)
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
+# CodeIgniter 4: the web root is public/. Forward everything there, so
+# nothing outside public/ (app/, writable/, .env, vendor/) is served.
 RewriteEngine on
-RewriteCond $1 !^(index\.php|resources|robots\.txt)
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+RewriteRule ^$ public/ [L]
+RewriteCond %{REQUEST_URI} !/public/
+RewriteRule ^(.*)$ public/$1 [L,QSA]

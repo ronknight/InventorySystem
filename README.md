@@ -27,6 +27,11 @@
 
 ---
 
+# Modernization plan (2026–2027)
+This app is being upgraded to CodeIgniter 4 and rebuilt in ASP.NET Core, in small hands-on stages, with deployments to Azure, Google Cloud and AWS free tiers and AI features. Start with [PRD.md](PRD.md) and [docs/ROADMAP.md](docs/ROADMAP.md). Decisions are in [docs/adr/](docs/adr/), specs and diagrams in [openspec/](openspec/).
+
+---
+
 # Screenshots
 ![Login Page](https://github.com/ronknight/InventorySystem/blob/master/assets/images/screenshots/login.PNG "")
 
@@ -78,25 +83,33 @@ Change this password right after your first login (Setting page). Anyone who has
 database name: stock
 
 # Requirements
-PHP 7.4 or newer is required (PHP 8.x recommended).
+PHP 8.2 or newer with `intl`, `mbstring` and `mysqli`, Composer, and MySQL or MariaDB (XAMPP works). The app is CodeIgniter 4.7; the CodeIgniter 3 version was removed in Stage 02 (it is in git history).
 
-```
-It should work on 5.3.7 as well, but we strongly advise you NOT to run
-such old versions of PHP, because of potential security and performance
-issues, as well as missing features.
-```
-Application Server
-
-```
-You can choose to install any of the following Application Server: LAMP, MAMP, XAMMP.
-```
 # Installation
-1. Clone or download files. Add them to your Root folder if you are using XAMMP the location is "C:\xampp\htdocs\InventorySystem".
-2. Open PhpMyAdmin from your local Application Server.
-3. Create new database and name it as "stock"
-4. Import stock.sql to your stock database.
-5. Turn On Apache and MySQL on your Application Server Control Panel.
-6. Your system show be found on [﻿http://localhost/InventorySystem/](http://localhost/InventorySystem/) 
+See "Run the CodeIgniter 4 version (Windows)" below. With XAMPP's Apache instead of `php spark serve`, clone into `C:\xampp\htdocs\InventorySystem`, set `app.baseURL = 'http://localhost/InventorySystem/'` in `.env`, and open that URL: the root `.htaccess` forwards requests into `public/`.
+
+# Run the CodeIgniter 4 version (Windows)
+The CI4 app lives in `app/` with `public/` as the web root. These steps match the setup used during the port.
+
+1. **PHP 8.2+ and Composer.** `winget install PHP.PHP.8.4`, then in `php.ini` enable `intl`, `mbstring`, `mysqli`, `fileinfo`, `openssl`, `curl` and `zip`. Install Composer from https://getcomposer.org. Check with `php -v` and `php -m`.
+2. **MySQL.** Start MySQL from the XAMPP Control Panel. Create the `stock` database in phpMyAdmin and import `stock.sql`.
+3. **Install.** In the repo folder: `composer install`, then `copy env .env` and set:
+   ```
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
+   database.default.hostname = localhost
+   database.default.database = stock
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   ```
+4. **Assets.** `public/assets` must point at the root `assets/` folder. In PowerShell: `New-Item -ItemType Junction -Path public\assets -Target assets`.
+5. **Run.** `php spark serve`, then open http://localhost:8080 and sign in with the credential above.
+6. **Demo data (optional).** `php spark db:seed DemoSeeder` loads 500 products and 2,000 orders from 2011 into an empty database. It stops without changing anything if you already have products or orders. See [docs/DEMO_DATA.md](docs/DEMO_DATA.md).
+
+"Unable to connect to the database ... actively refused" means MySQL isn't running.
+
+Demo data: product and transaction data adapted from Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0.
 
 # Security settings for a real server
 The app reads these server environment variables (set them in Apache with `SetEnv`, or in your hosting panel). Without them it falls back to the local XAMPP defaults.
