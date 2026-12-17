@@ -83,7 +83,7 @@ class Products extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}	
 
     /*
@@ -313,7 +313,7 @@ class Products extends Admin_Controller
             $response['messages'] = "Refersh the page again!!";
         }
 
-        echo json_encode($response);
+        $this->json_response($response);
 	}
 
 }

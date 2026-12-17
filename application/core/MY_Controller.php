@@ -60,6 +60,21 @@ class Admin_Controller extends MY_Controller
 	}
 
 	/*
+		Sends data as JSON. The application/json content type and nosniff header stop browsers
+		from rendering the response as HTML, and the JSON_HEX_* flags encode <, >, &, ' and "
+		so stored values (e.g. a store name) cannot break out into markup.
+	*/
+	protected function json_response($data)
+	{
+		if(!headers_sent()) {
+			header('Content-Type: application/json; charset=utf-8');
+			header('X-Content-Type-Options: nosniff');
+		}
+
+		echo json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+	}
+
+	/*
 		Returns TRUE when the signed-in user belongs to the built-in administrator group (id 1).
 	*/
 	protected function is_super_admin()

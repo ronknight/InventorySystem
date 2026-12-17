@@ -65,7 +65,7 @@ class Brands extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}
 
 	/*
@@ -80,7 +80,7 @@ class Brands extends Admin_Controller
 
 		if($id) {
 			$data = $this->model_brands->getBrandData($id);
-			echo json_encode($data);
+			$this->json_response($data);
 		}
 
 		return false;
@@ -128,7 +128,7 @@ class Brands extends Admin_Controller
         	}
         }
 
-        echo json_encode($response);
+        $this->json_response($response);
 
 	}
 
@@ -179,7 +179,7 @@ class Brands extends Admin_Controller
     		$response['messages'] = 'Error please refresh the page again!!';
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 	/*
@@ -211,7 +211,7 @@ class Brands extends Admin_Controller
 			$response['messages'] = "Refersh the page again!!";
 		}
 
-		echo json_encode($response);
+		$this->json_response($response);
 	}
 
 }

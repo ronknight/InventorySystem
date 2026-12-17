@@ -84,7 +84,7 @@ class Orders extends Admin_Controller
 			);
 		} // /foreach
 
-		echo json_encode($result);
+		$this->json_response($result);
 	}
 
 	/*
@@ -143,7 +143,7 @@ class Orders extends Admin_Controller
 		$product_id = $this->input->post('product_id');
 		if($product_id) {
 			$product_data = $this->model_products->getProductData($product_id);
-			echo json_encode($product_data);
+			$this->json_response($product_data);
 		}
 	}
 
@@ -159,7 +159,7 @@ class Orders extends Admin_Controller
 		}
 
 		$products = $this->model_products->getActiveProductData();
-		echo json_encode($products);
+		$this->json_response($products);
 	}
 
 	/*
@@ -249,7 +249,7 @@ class Orders extends Admin_Controller
             $response['messages'] = "Refersh the page again!!";
         }
 
-        echo json_encode($response); 
+        $this->json_response($response);
 	}
 
 	/*
