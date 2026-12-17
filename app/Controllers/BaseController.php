@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Model_company;
 use App\Models\Model_groups;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
@@ -62,12 +63,15 @@ abstract class BaseController extends Controller
     }
 
     /**
-     * Renders a page inside layouts/main with the data every page needs (CI3 render_template()).
+     * Renders a page inside layouts/main with the data every page needs (CI3 render_template()):
+     * user_permission for the sidebar and company_data for the footer.
      * The view itself must call $this->extend('layouts/main').
      */
     protected function render(string $view, array $data = []): string
     {
         $data['user_permission'] = $this->permissions;
+        // The footer shows the company name on every page.
+        $data['company_data'] ??= (new Model_company())->getCompanyData(1) ?? [];
 
         return view($view, $data);
     }
@@ -78,6 +82,22 @@ abstract class BaseController extends Controller
     protected function can(string $permission): bool
     {
         return in_array($permission, $this->permissions, true);
+    }
+
+    /**
+     * TRUE when the signed-in user is in the built-in administrator group (id 1).
+     * CI3 Admin_Controller::is_super_admin().
+     */
+    protected function isSuperAdmin(): bool
+    {
+        $userId = session()->get('id');
+        if (! $userId) {
+            return false;
+        }
+
+        $group = (new Model_groups())->getUserGroupByUserId((int) $userId);
+
+        return isset($group['group_id']) && (int) $group['group_id'] === 1;
     }
 
     /**

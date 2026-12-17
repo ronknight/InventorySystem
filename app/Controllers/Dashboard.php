@@ -25,11 +25,9 @@ class Dashboard extends BaseController
             'total_stores'      => (new \App\Models\Model_stores())->countTotalStores(),
             // CI3 rule: user id 1 is the admin.
             'is_admin'          => (int) session()->get('id') === 1,
-            // TODO day 2: Model_company->getCompanyData(1).
-            'company_data'      => [],
         ];
 
-        // render() adds user_permission for the sidebar.
+        // render() adds user_permission (sidebar) and company_data (footer).
         return $this->render('dashboard', $data);
     }
 }

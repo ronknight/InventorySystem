@@ -23,6 +23,26 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->post('remove', 'Brands::remove', ['filter' => 'permission:deleteBrand']);
     });
 
+    // Groups: classic forms that post back to the same URL, so GET and POST share a route.
+    $routes->group('groups', static function ($routes) {
+        $routes->get('/', 'Groups::index', ['filter' => 'permission:viewGroup']);
+        $routes->match(['GET', 'POST'], 'create', 'Groups::create', ['filter' => 'permission:createGroup']);
+        $routes->match(['GET', 'POST'], 'edit/(:num)', 'Groups::edit/$1', ['filter' => 'permission:updateGroup']);
+        $routes->match(['GET', 'POST'], 'delete/(:num)', 'Groups::delete/$1', ['filter' => 'permission:deleteGroup']);
+    });
+
+    $routes->group('users', static function ($routes) {
+        $routes->get('/', 'Users::index', ['filter' => 'permission:viewUser']);
+        $routes->match(['GET', 'POST'], 'create', 'Users::create', ['filter' => 'permission:createUser']);
+        $routes->match(['GET', 'POST'], 'edit/(:num)', 'Users::edit/$1', ['filter' => 'permission:updateUser']);
+        $routes->match(['GET', 'POST'], 'delete/(:num)', 'Users::delete/$1', ['filter' => 'permission:deleteUser']);
+        // The signed-in user's own pages
+        $routes->get('profile', 'Users::profile', ['filter' => 'permission:viewProfile']);
+        $routes->match(['GET', 'POST'], 'setting', 'Users::setting', ['filter' => 'permission:updateSetting']);
+    });
+
+    $routes->match(['GET', 'POST'], 'company', 'Company::index', ['filter' => 'permission:updateCompany']);
+
     $routes->group('category', static function ($routes) {
         $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);
         $routes->get('fetchCategoryData', 'Category::fetchCategoryData', ['filter' => 'permission:viewCategory']);
