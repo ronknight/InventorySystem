@@ -65,6 +65,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
 
     // The year picker posts back to the same page.
     $routes->match(['GET', 'POST'], 'reports', 'Reports::index', ['filter' => 'permission:viewReports']);
+    $routes->get('reports/export', 'Reports::export', ['filter' => 'permission:viewReports']);
 
     $routes->group('category', static function ($routes) {
         $routes->get('/', 'Category::index', ['filter' => 'permission:viewCategory']);

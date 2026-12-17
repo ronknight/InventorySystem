@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Added
+- Reports: Print button (or "Save as PDF" from the print dialog) and a CSV download for Excel (#6); months shown by name, and the old "Total Parking" title fixed (#19).
 - Planning docs: `PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/adr/`, `openspec/` specs, changes and mermaid diagrams.
 - 4-week roadmap (18 stages), multi-cloud free-tier plan (`docs/CLOUD.md`), demo data plan (`docs/DEMO_DATA.md`), gap analysis (`docs/GAP_ANALYSIS.md`).
 - Two-week condensed roadmap (`docs/ROADMAP-2-WEEK.md`), same stage numbers, cloud and AI as stretch lines.
@@ -20,4 +21,5 @@
 - Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
 - Stage 02: the XSS fix from PR #69 carried into CI4: JSON responses use `JSON_HEX_*` encoding, and the `secureheaders` filter adds `X-Content-Type-Options: nosniff` to every response.
 ### Removed
+- Unused jVectorMap (AGPL-3.0 or paid commercial licence) and the AdminLTE demo `dashboard.js`.
 - Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.
