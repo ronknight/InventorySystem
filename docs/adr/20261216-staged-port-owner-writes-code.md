@@ -25,10 +25,10 @@
 - A stage stalls on an unfamiliar concept → *Mitigation*: ask for a hint or a worked example of one method, not the whole feature.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/staged-port-owner-writes-code

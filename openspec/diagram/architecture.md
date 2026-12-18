@@ -41,7 +41,7 @@ graph LR
 
 ```mermaid
 graph TD
-    Dev["Ron's MacBook<br/>git push"] --> GH["GitHub Actions<br/>build + test + docker build"]
+    Dev["Developer laptop<br/>git push"] --> GH["GitHub Actions<br/>build + test + docker build"]
     GH -->|push image| GHCR[("ghcr.io<br/>inventory-api image")]
     GH -->|"OIDC federated credential"| AZ["Azure App Service F1<br/>container from ghcr.io"]
     GH -->|"Workload Identity Federation"| GCR["Google Cloud Run<br/>image copied to Artifact Registry"]

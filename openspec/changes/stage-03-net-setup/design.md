@@ -7,7 +7,7 @@ The repo is a PHP app at the root. The .NET code goes in `dotnet/` so the two ne
 **Goals:**
 - `dotnet run --project dotnet/src/Inventory.Api` serves `/health`
 - `dotnet test dotnet` passes
-- Ron can explain: what `Program.cs` does, what `builder.Services.Add...` means, and why `Core` doesn't reference `Api`
+- The owner can explain: what `Program.cs` does, what `builder.Services.Add...` means, and why `Core` doesn't reference `Api`
 
 **Non-Goals:**
 - Controllers vs minimal APIs debate: use **minimal APIs** now (less ceremony); controllers appear with the MVC pages after Jan 13

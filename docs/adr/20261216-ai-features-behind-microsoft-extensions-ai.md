@@ -27,10 +27,10 @@
 - Model retirements break a stage → *Mitigation*: model ids live in config, not code.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/ai-features-behind-microsoft-extensions-ai

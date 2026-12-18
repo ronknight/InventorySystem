@@ -25,10 +25,10 @@
 - MCP tools allowing writes to live stock → *Mitigation*: read-only by default; the write tool is off unless enabled, and goes through the same validation as the API.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/api-and-mcp-before-mvc

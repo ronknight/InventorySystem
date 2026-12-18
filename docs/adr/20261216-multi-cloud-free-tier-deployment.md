@@ -28,10 +28,10 @@
 - Free-tier terms change → *Mitigation*: check the estimated cost on every create screen.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/multi-cloud-free-tier-deployment
