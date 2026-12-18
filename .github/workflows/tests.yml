@@ -1,0 +1,80 @@
+# Runs the PHPUnit suite (tests/) on every push to master and every pull request.
+# Each job gets its own empty database server; the tests load stock.sql into stock_test themselves.
+# See tests/README.md and docs/adr/20261217-phpunit-against-a-separate-mysql-test-database.md.
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }} / ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Lowest supported PHP (composer.json) and the one the app is developed on.
+        php: ['8.2', '8.4']
+        # MySQL 8 as on a typical server; MariaDB as in XAMPP.
+        db: ['mysql:8.0', 'mariadb:10.11']
+
+    services:
+      database:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+          MYSQL_DATABASE: stock_test
+          MARIADB_DATABASE: stock_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 || mariadb-admin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring, mysqli, fileinfo, curl
+          coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ matrix.php }}-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # "localhost" would make mysqli look for a local socket; the service listens on TCP.
+      - name: Point the tests at the service database
+        run: |
+          cp env .env
+          printf '%s\n' \
+            'database.tests.hostname = 127.0.0.1' \
+            'database.tests.database = stock_test' \
+            'database.tests.username = root' \
+            'database.tests.password =' \
+            'database.tests.port = 3306' >> .env
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit --no-coverage --colors=always

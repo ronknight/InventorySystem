@@ -46,7 +46,7 @@ class Users extends BaseController
      */
     public function create()
     {
-        $data = ['page_title' => 'Users', 'group_data' => $this->groups->getGroupData()];
+        $data = ['page_title' => 'Users', 'group_data' => $this->assignableGroups()];
 
         if (! $this->request->is('post')) {
             return $this->render('users/create', $data);
@@ -63,7 +63,7 @@ class Users extends BaseController
         }
 
         $groupId = (int) $this->request->getPost('groups');
-        if ($blocked = $this->guardAdminAccount(null, $groupId)) {
+        if ($blocked = $this->guardUserChange(null, $groupId)) {
             return $blocked;
         }
 
@@ -94,8 +94,15 @@ class Users extends BaseController
             return redirect()->to('users');
         }
 
+        // Your own account is changed on the Setting page, where you can't change your group.
+        if ($id === (int) session()->get('id') && ! $this->isSuperAdmin()) {
+            session()->setFlashdata('error', 'Use the Setting page to change your own account.');
+
+            return redirect()->to('users');
+        }
+
         $groupId = $this->request->is('post') ? (int) $this->request->getPost('groups') : null;
-        if ($blocked = $this->guardAdminAccount($id, $groupId)) {
+        if ($blocked = $this->guardUserChange($id, $groupId)) {
             return $blocked;
         }
 
@@ -103,7 +110,7 @@ class Users extends BaseController
             'page_title' => 'Users',
             'user_data'  => $user,
             'user_group' => $this->users->getUserGroup($id),
-            'group_data' => $this->groups->getGroupData(),
+            'group_data' => $this->assignableGroups(),
         ];
 
         if (! $this->request->is('post')) {
@@ -144,7 +151,7 @@ class Users extends BaseController
     {
         $id = (int) $id;
 
-        if ($blocked = $this->guardAdminAccount($id)) {
+        if ($blocked = $this->guardUserChange($id)) {
             return $blocked;
         }
 
@@ -229,19 +236,49 @@ class Users extends BaseController
      * Only members of the built-in administrator group may touch the main admin account (id 1)
      * or put anyone into the administrator group (id 1). Returns a redirect when blocked.
      */
-    private function guardAdminAccount(?int $userId = null, ?int $groupId = null)
+    /**
+     * Stops privilege escalation. A non-administrator can't change user 1, can't
+     * change a user whose group has permissions they lack, and can't put anyone in
+     * a group with permissions they lack (that includes the Administrator group).
+     */
+    private function guardUserChange(?int $userId = null, ?int $groupId = null)
     {
         if ($this->isSuperAdmin()) {
             return null;
         }
 
-        if ($userId === 1 || $groupId === 1) {
-            session()->setFlashdata('error', 'Only an administrator can change administrator accounts.');
-
-            return redirect()->to('users');
+        $error = null;
+        if ($userId === 1) {
+            $error = 'Only an administrator can change administrator accounts.';
+        } elseif ($userId !== null) {
+            $current = $this->users->getUserGroup($userId);
+            if ($current && ((int) $current['id'] === 1 || ! $this->canGrant(Model_groups::decodePermissions($current['permission'])))) {
+                $error = "This user has permissions you don't have, so you can't change them.";
+            }
+        }
+        if ($error === null && $groupId !== null && ($groupId === 1 || ! $this->canGrant($this->groupPermissions($groupId)))) {
+            $error = "You can't put a user in a group with permissions you don't have yourself.";
         }
 
-        return null;
+        if ($error === null) {
+            return null;
+        }
+        session()->setFlashdata('error', $error);
+
+        return redirect()->to('users');
+    }
+
+    /** Groups the signed-in user may assign: all of them for an administrator, otherwise only groups within their own rights. */
+    private function assignableGroups(): array
+    {
+        if ($this->isSuperAdmin()) {
+            return db_connect()->table('groups')->get()->getResultArray();
+        }
+
+        return array_values(array_filter(
+            $this->groups->getGroupData(),
+            fn (array $g) => $this->canGrant(Model_groups::decodePermissions($g['permission']))
+        ));
     }
 
     private function profileRules(): array

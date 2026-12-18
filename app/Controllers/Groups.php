@@ -51,9 +51,17 @@ class Groups extends BaseController
             return $this->render('groups/create', $data);
         }
 
+        $permissions = Model_groups::cleanPermissions($this->request->getPost('permission'));
+        if (! $this->canGrant($permissions)) {
+            session()->setFlashdata('error', "You can't give a group permissions you don't have yourself.");
+            $data['checked'] = $permissions;
+
+            return $this->render('groups/create', $data);
+        }
+
         $created = $this->groups->create([
             'group_name' => trim((string) $this->request->getPost('group_name')),
-            'permission' => serialize(Model_groups::cleanPermissions($this->request->getPost('permission'))),
+            'permission' => serialize($permissions),
         ]);
 
         if (! $created) {
@@ -84,6 +92,10 @@ class Groups extends BaseController
             return redirect()->to('groups');
         }
 
+        if ($blocked = $this->guardGroup($id, Model_groups::decodePermissions($group['permission']))) {
+            return $blocked;
+        }
+
         $data = [
             'page_title' => 'Groups',
             'group_data' => $group,
@@ -100,9 +112,17 @@ class Groups extends BaseController
             return $this->render('groups/edit', $data);
         }
 
+        $permissions = Model_groups::cleanPermissions($this->request->getPost('permission'));
+        if (! $this->canGrant($permissions)) {
+            session()->setFlashdata('error', "You can't give a group permissions you don't have yourself.");
+            $data['checked'] = $permissions;
+
+            return $this->render('groups/edit', $data);
+        }
+
         $updated = $this->groups->edit([
             'group_name' => trim((string) $this->request->getPost('group_name')),
-            'permission' => serialize(Model_groups::cleanPermissions($this->request->getPost('permission'))),
+            'permission' => serialize($permissions),
         ], $id);
 
         if (! $updated) {
@@ -127,6 +147,10 @@ class Groups extends BaseController
             return redirect()->to('groups');
         }
 
+        if ($blocked = $this->guardGroup($id, $this->groupPermissions($id))) {
+            return $blocked;
+        }
+
         if (! $this->request->is('post') || ! $this->request->getPost('confirm')) {
             return $this->render('groups/delete', ['page_title' => 'Groups', 'id' => $id]);
         }
@@ -146,5 +170,30 @@ class Groups extends BaseController
         session()->setFlashdata('success', 'Successfully removed');
 
         return redirect()->to('groups');
+    }
+
+    /**
+     * Non-administrators can't change their own group, or a group that holds
+     * permissions they don't have (both would let them raise their own rights).
+     */
+    private function guardGroup(int $id, array $currentPermissions)
+    {
+        if ($this->isSuperAdmin()) {
+            return null;
+        }
+
+        if ($id === $this->ownGroupId()) {
+            session()->setFlashdata('error', "You can't change your own group. Ask an administrator.");
+
+            return redirect()->to('groups');
+        }
+
+        if (! $this->canGrant($currentPermissions)) {
+            session()->setFlashdata('error', "This group has permissions you don't have, so you can't change it.");
+
+            return redirect()->to('groups');
+        }
+
+        return null;
     }
 }

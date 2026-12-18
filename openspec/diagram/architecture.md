@@ -1,33 +1,22 @@
-## Current architecture (CodeIgniter 3.1.13)
+## Current architecture (CodeIgniter 4.7, v2.0)
 
 ```mermaid
 graph TD
-    Browser["Browser<br/>AdminLTE 2 + jQuery + DataTables"] -->|"page GET / form POST<br/>AJAX fetch*Data, create, update, remove"| Index["index.php<br/>(repo root)"]
-    Index --> Router["CI3 auto routing<br/>/controller/method/arg"]
-    Router --> Ctrl["Controllers<br/>extend Admin_Controller"]
-    Ctrl -->|"constructor: load group permissions,<br/>not_logged_in() → redirect + exit"| Session[("PHP session<br/>files")]
-    Ctrl --> Models["Model_* classes<br/>SQL via $this->db"]
-    Models --> DB[("MySQL `stock`")]
-    Ctrl -->|"render_template()"| Views["Views<br/>header, menu, sidebar, page, footer"]
-    Ctrl -->|"upload_image()"| Files["assets/images/product_image/"]
-```
-
-## Part A target (CodeIgniter 4.7)
-
-```mermaid
-graph TD
-    Browser["Browser<br/>same AdminLTE pages"] --> Public["public/index.php<br/>(web root)"]
+    Browser["Browser<br/>AdminLTE 2 + jQuery + DataTables + Chart.js"] -->|"page GET / form POST<br/>AJAX fetch*Data, create, update, remove"| Public["public/index.php<br/>(the only web root)"]
     Public --> Routes["app/Config/Routes.php<br/>explicit routes only;<br/>each route names its filters"]
-    Routes --> Filters{"Filters<br/>csrf → auth → permission:key"}
+    Routes --> Filters{"Filters<br/>csrf → auth → permission:key[,key]"}
     Filters -->|"not signed in"| Login["redirect /auth/login"]
     Filters -->|"no permission"| Dash["redirect /dashboard<br/>(JSON 403 for AJAX)"]
-    Filters -->|ok| Base["BaseController::initController<br/>loads the user's permission keys<br/>(Model_groups, every request)"]
-    Base --> Ctrl["App\\Controllers\\*<br/>return responses"]
-    Ctrl --> Models["App\\Models\\*<br/>query builder"]
-    Models --> DB[("MySQL `stock`<br/>unchanged")]
-    Ctrl -->|"render(): adds user_permission"| Views["app/Views/*<br/>layouts/main + sections;<br/>sidebar shows allowed menus"]
-    Ctrl --> Files["public/assets/images/product_image/"]
+    Filters -->|ok| Base["BaseController<br/>loads the user's permission keys every request;<br/>render(), can(), canGrant()"]
+    Base --> Ctrl["App\\Controllers\\*<br/>return responses (HTML, JSON, CSV)"]
+    Ctrl --> Models["App\\Models\\Model_*<br/>query builder, transactions"]
+    Models --> DB[("MySQL / MariaDB `stock`<br/>schema unchanged since v1")]
+    Ctrl -->|"render(): adds user_permission, company_data"| Views["app/Views/*<br/>layouts/main + sections"]
+    Ctrl -->|"image upload: checked, random name"| Files["assets/images/product_image/<br/>(served through public/assets)"]
+    Ctrl -.->|"after every response"| Headers["secureheaders filter<br/>nosniff, frame options"]
 ```
+
+The CodeIgniter 3 version (root `index.php`, `application/`, auto routing, checks in controller constructors) was retired in v2.0; it is in the `v1` tag.
 
 ## Part B/C target (ASP.NET Core)
 

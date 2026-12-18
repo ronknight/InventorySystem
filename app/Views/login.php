@@ -51,11 +51,7 @@
       </div>
       <div class="row">
         <div class="col-xs-8">
-          <div class="checkbox icheck">
-            <label>
-              <input type="checkbox"> Remember Me
-            </label>
-          </div>
+          <?php /* The template's "Remember Me" checkbox was removed: it had no name and nothing read it. */ ?>
         </div>
         <!-- /.col -->
         <div class="col-xs-4">

@@ -6,10 +6,12 @@ A condensed version of [ROADMAP.md](ROADMAP.md). Stage numbers match the full pl
 
 ## Core
 
+**Status (Dec 17, 2026):** Stages 01 and 02 are **done**. The CodeIgniter 4 app is on `master` (PR #70) and released as **v2.0.0**. Next: Stage 03.
+
 | # | Day | Stage | Topics |
 |---|---|---|---|
-| 01 | Dec 17 | **CI4 port, day 1:** setup next to CI3, layout, login and permission filters, Brands as the pattern, then Categories, Stores, Attributes | namespaces, query builder, routes, filters, CSRF |
-| 02 | Dec 18 | **CI4 port, day 2:** Products (upload), Orders, Reports, Users, Groups, Company; demo data seeder; remove CI3 | uploads, transactions, seeders |
+| 01 ✅ | Dec 17 | **CI4 port, day 1:** setup next to CI3, layout, login and permission filters, Brands as the pattern, then Categories, Stores, Attributes | namespaces, query builder, routes, filters, CSRF |
+| 02 ✅ | Dec 18 | **CI4 port, day 2:** Products (upload), Orders, Reports, Users, Groups, Company; demo data seeder; remove CI3 | uploads, transactions, seeders |
 | 03 | Dec 19 | .NET 10 solution (`Core`, `Api`, `Tests`), `/health` | `Program.cs`, DI lifetimes |
 | 04 | Dec 20 | EF Core on the `stock` DB, `GET /api/products` | DbContext, value converters, LINQ, DTOs |
 | 05 | Dec 21 | Brands CRUD + first tests | REST design, validation, xUnit |

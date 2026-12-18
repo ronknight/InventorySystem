@@ -20,7 +20,7 @@
       <div class="row">
 
         <div class="col-md-12 col-xs-12">
-          <form class="form-inline" action="<?= base_url('reports') ?>" method="POST">
+          <form class="form-inline no-print" action="<?= base_url('reports') ?>" method="POST">
 <?= csrf_field() ?>
             <div class="form-group">
               <label for="date">Year</label>
@@ -31,6 +31,9 @@
               </select>
             </div>
             <button type="submit" class="btn btn-default">Submit</button>
+            <!-- Issue #6: print (or "Save as PDF" in the print dialog) and CSV for Excel -->
+            <button type="button" class="btn btn-default" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+            <a class="btn btn-default" href="<?= base_url('reports/export?year=' . (int) $selected_year) ?>"><i class="fa fa-download"></i> Download CSV</a>
           </form>
         </div>
 
@@ -53,7 +56,7 @@
 
           <div class="box">
             <div class="box-header">
-              <h3 class="box-title">Total Parking - Report</h3>
+              <h3 class="box-title">Paid sales by month, <?= esc($selected_year) ?></h3>
             </div>
             <!-- /.box-header -->
             <div class="box-body">
@@ -66,22 +69,22 @@
           <!-- /.box -->
           <div class="box">
             <div class="box-header">
-              <h3 class="box-title">Total Paid Orders - Report Data</h3>
+              <h3 class="box-title">Paid orders, <?= esc($selected_year) ?></h3>
             </div>
             <!-- /.box-header -->
             <div class="box-body">
               <table id="datatables" class="table table-bordered table-striped">
                 <thead>
                 <tr>
-                  <th>Month - Year</th>
-                  <th>Amount</th>
+                  <th>Month</th>
+                  <th>Gross amount</th>
                 </tr>
                 </thead>
                 <tbody>
 
                   <?php foreach ($results as $k => $v): ?>
                     <tr>
-                      <td><?= esc($k) ?></td>
+                      <td><?= esc(date('F Y', strtotime($k . '-01'))) ?></td>
                       <?php /* $company_currency is an HTML entity from Model_company::CURRENCY_SYMBOLS, so it is not escaped. */ ?>
                       <td><?= $company_currency . ' ' . esc(number_format((float) $v, 2)) ?></td>
                     </tr>
@@ -130,7 +133,7 @@
       labels  : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       datasets: [
         {
-          label               : 'Electronics',
+          label               : 'Paid sales',
           fillColor           : 'rgba(210, 214, 222, 1)',
           strokeColor         : 'rgba(210, 214, 222, 1)',
           pointColor          : 'rgba(210, 214, 222, 1)',

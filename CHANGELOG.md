@@ -1,7 +1,25 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-17
+The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
+
+### Security
+- Privilege escalation closed: a user can no longer edit their own group, edit a group or user that has permissions they lack, or grant permissions they don't hold (before, anyone with `updateGroup` or `updateUser` could give themselves every permission).
+- Logout is a POST with a CSRF token; login attempts are throttled (10 a minute per IP), and an unknown email takes as long to reject as a wrong password; `/` redirects to the dashboard instead of showing the CodeIgniter welcome page with the version.
+
+### Fixed
+- Orders: stock can no longer go negative ("Not enough stock for …"); new lines must use an active product; an order whose product was later deleted or made inactive can still be edited and marked paid; editing keeps who created the order.
+- Users: an administrator can edit members of the Administrator group (the group was missing from the dropdown).
+- The order edit page showed today's date and time instead of the order's; the second "Date:" label is now "Time:". The login page's "Remember Me" checkbox, which did nothing, was removed.
+
 ### Added
+- README rewritten: what's new, features, run it locally, contributing, roadmap, and licence and credits. `CONTRIBUTING.md` for this project (replaces CodeIgniter's own guide), `SECURITY.md`, and `THIRD_PARTY_NOTICES.md` crediting the original CodersFolder app, CodeIgniter, AdminLTE, every bundled library, the UCI demo data and AI-assisted work.
+- Roadmaps and PRD show Stages 01–02 as done.
+- New screenshots of every main screen with demo data (`docs/screenshots/`), and README sections for small businesses ("free, runs on a spare PC, know the limits") and for students ("Learn with it").
+- Diagrams are all Mermaid now (`openspec/diagram/`, with an index). New: C4 context and containers, data flow diagrams (levels 0 and 1), UML class, sequence (sign in, sign out, report export, AJAX lists), use case, state (order and stock lifecycles), swimlane sales workflow, user journey, deployment, and a roadmap Gantt chart. Architecture and order-flow diagrams updated for v2.0.
+- Reports: Print button (or "Save as PDF" from the print dialog) and a CSV download for Excel (#6); months shown by name, and the old "Total Parking" title fixed (#19).
 - Planning docs: `PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/adr/`, `openspec/` specs, changes and mermaid diagrams.
 - 4-week roadmap (18 stages), multi-cloud free-tier plan (`docs/CLOUD.md`), demo data plan (`docs/DEMO_DATA.md`), gap analysis (`docs/GAP_ANALYSIS.md`).
 - Two-week condensed roadmap (`docs/ROADMAP-2-WEEK.md`), same stage numbers, cloud and AI as stretch lines.
@@ -18,6 +36,9 @@
 - Stage 02 (CI4 port): Orders with a printable invoice view; line prices come from the database, stock changes and order rows commit in one transaction, discount capped at the total. `PermissionFilter` accepts several keys (any of them). Line rates are stored with two decimals, like the amounts.
 - Stage 02 (CI4 port): Reports (paid totals per month; only offered years accepted); Dashboard counts through the models.
 - Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
+- PHPUnit suite (83 tests) replacing the ad-hoc scripts: unit tests for order totals and permission keys; feature tests for sign-in and throttling, every page and the permission filter, group and user escalation, orders and stock, reports and CSV, and CSRF. They run against a separate `stock_test` database loaded from `stock.sql` and refuse any database whose name doesn't end in `_test`. CodeIgniter's example tests removed. ADR for the test database. GitHub Actions workflow (`.github/workflows/tests.yml`) runs the suite on every push to master and every pull request, on PHP 8.2 and 8.4 against MySQL 8.0 and MariaDB 10.11; README badge.
 - Stage 02: the XSS fix from PR #69 carried into CI4: JSON responses use `JSON_HEX_*` encoding, and the `secureheaders` filter adds `X-Content-Type-Options: nosniff` to every response.
 ### Removed
+- Eraser diagrams (`*.eraserdiagram`, `.eraser/`), replaced by Mermaid; the old screenshots (`assets/images/screenshots/`); the unused CodeIgniter welcome page and `Home` controller.
+- Unused jVectorMap (AGPL-3.0 or paid commercial licence) and the AdminLTE demo `dashboard.js`.
 - Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.

@@ -14,6 +14,9 @@ use App\Models\Model_auth;
  */
 class Auth extends BaseController
 {
+    /** A bcrypt hash of a random throwaway string; see login(). */
+    private const DUMMY_HASH = '$2y$12$hQWaFyOh5jrUvUuO2.yE4.Nn33MQAHurdHgzsLS133BxeYoUaxl7i';
+
     /**
      * GET shows the form; POST checks the credentials.
      * Route: $routes->match(['GET', 'POST'], 'auth/login', 'Auth::login')
@@ -39,11 +42,23 @@ class Auth extends BaseController
             return view('login');
         }
 
+        // At most 10 attempts per minute from one IP address.
+        if (! service('throttler')->check('login-' . md5((string) $this->request->getIPAddress()), 10, MINUTE)) {
+            return view('login', ['errors' => 'Too many sign-in attempts. Please wait a minute and try again.']);
+        }
+
         $email    = trim((string) $this->request->getPost('email'));
         $password = (string) $this->request->getPost('password');
 
         $auth = new Model_auth();
-        $user = $auth->check_email($email) ? $auth->login($email, $password) : false;
+        if ($auth->check_email($email)) {
+            $user = $auth->login($email, $password);
+        } else {
+            // Check against a dummy hash anyway, so an unknown email takes as long
+            // as a wrong password and the timing doesn't reveal which emails exist.
+            password_verify($password, self::DUMMY_HASH);
+            $user = false;
+        }
 
         if (! $user) {
             // One message for an unknown email and a wrong password,

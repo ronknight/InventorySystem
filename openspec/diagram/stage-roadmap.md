@@ -22,6 +22,42 @@ graph LR
     S00["00 Anytime: 3 cloud accounts + budget alerts"] -.-> S14
     Later["After Jan 13: stock ledger, gap-analysis features, MVC pages, order-entry assistant"]
     S18 -.-> Later
+    classDef done fill:#d4edda,stroke:#28a745,color:#155724
+    class S01,S02 done
+```
+
+Green = done (Stages 01–02, released as v2.0.0).
+
+## Timeline (Gantt)
+
+```mermaid
+gantt
+    title InventorySystem modernization, Dec 2026 to Jan 2027
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    section Part A: CodeIgniter 4
+    01 CI4 port day 1            :done, s01, 2026-12-17, 1d
+    02 CI4 port day 2 + demo data :done, s02, 2026-12-18, 1d
+    v2.0.0 release               :milestone, rel2, 2026-12-18, 0d
+    section Part B: .NET API
+    03 .NET setup                :active, s03, 2026-12-19, 1d
+    04 EF Core + products        :s04, 2026-12-20, 1d
+    05 Brands CRUD + tests       :s05, 2026-12-21, 2d
+    06 Order totals (TDD)        :s06, 2026-12-24, 2d
+    07 Order endpoints + stock   :s07, after s06, 2d
+    08 Paging + OpenAPI          :s08, after s07, 2d
+    section Security, quality, containers
+    09 JWT login                 :s09, 2026-12-31, 1d
+    10 Permission policies       :s10, after s09, 1d
+    11 Errors, logging, config   :s11, after s10, 1d
+    12 GitHub Actions CI         :s12, after s11, 1d
+    13 Docker + local AI search  :s13, after s12, 2d
+    section Clouds + AI
+    14 Azure + AI Search         :s14, 2027-01-07, 1d
+    15 Google Cloud + Gemini RAG :s15, after s14, 2d
+    16 AWS + Bedrock agent       :s16, after s15, 2d
+    17 MCP server                :s17, after s16, 1d
+    18 Review and demo           :milestone, s18, 2027-01-13, 0d
 ```
 
 ## Each stage
