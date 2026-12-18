@@ -14,7 +14,7 @@ The app codes against **`Microsoft.Extensions.AI`** (`IEmbeddingGenerator<string
 
 | Where | Model host ("contained model") | Vector store | Cost |
 |---|---|---|---|
-| **Local (MacBook)** | **Ollama** in a container or app: `nomic-embed-text` for embeddings, a small chat model (e.g. Llama or Gemma, 3–8B) | In-memory, then MySQL table of float arrays | Free |
+| **Local (laptop)** | **Ollama** in a container or app: `nomic-embed-text` for embeddings, a small chat model (e.g. Llama or Gemma, 3–8B) | In-memory, then MySQL table of float arrays | Free |
 | **Azure** | **Azure OpenAI in Azure AI Foundry**: `text-embedding-3-small` + a small GPT model, Standard (pay-per-token) deployment | **Azure AI Search, Free tier** (1 per subscription, 50 MB, 3 indexes; vector fields work, semantic ranker isn't on Free) | AI Search free. **Foundry models have no free tier**: tokens are paid, covered by the $200 / 30-day credit. 500 products ≈ well under $0.10 to embed |
 | **Google Cloud** | **Gemini Developer API** (AI Studio key): Gemini embedding + a Flash / Flash-Lite model | Vectors in the API process (small catalog) or MySQL | **Free tier**, rate-limited (tens to hundreds of requests/day per model). Free-tier prompts may be used by Google and reviewed by humans: **demo data only**. Vertex AI is the paid/enterprise path on the $300 credit |
 | **AWS** | **Amazon Bedrock** Converse API with tool use (e.g. a Llama or Nova model) | Not needed for the agent | **No free tier.** Pay per token from the Free plan credits, if Bedrock is enabled on your plan (check the console; otherwise it needs the Paid plan) |

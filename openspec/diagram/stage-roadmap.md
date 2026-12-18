@@ -65,7 +65,7 @@ gantt
 ```mermaid
 graph TD
     P["Read proposal.md + tasks.md"] --> B["Branch stage-NN-name"]
-    B --> T["Ron codes the tasks<br/>(hints on request)"]
+    B --> T["Owner codes the tasks<br/>(hints on request)"]
     T --> Push["Push branch"]
     Push --> R{"Review<br/>against tasks + checks"}
     R -->|changes| T

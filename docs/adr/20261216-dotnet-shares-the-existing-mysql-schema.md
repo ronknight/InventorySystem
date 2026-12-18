@@ -25,10 +25,10 @@
 - Converters hide bad data (for example a non-numeric `qty`) → *Mitigation*: converters throw on bad values, and Stage 04 starts with a data check query.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/dotnet-shares-the-existing-mysql-schema

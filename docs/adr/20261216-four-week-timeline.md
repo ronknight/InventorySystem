@@ -28,10 +28,10 @@
 - Holiday week loses evenings → *Mitigation*: week 2 has only 3 stages.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/four-week-timeline

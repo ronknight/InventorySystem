@@ -2,17 +2,11 @@
 
 ## [Unreleased]
 
-## [2.0.1] - 2026-12-17
-Licence clarification only; the app itself is unchanged from 2.0.0.
-
-### Changed
-- Licence statements now say which parts are not MIT: the views and `stock.sql` still come from the original CodersFolder download, which has no open-source licence (README, `THIRD_PARTY_NOTICES.md`). The README no longer says the app can be used commercially under MIT, and no longer calls it open-source. `composer.json` gets this project's own name, description and links, and no longer declares the whole package MIT.
-
-### Removed
-- Unused files from the 2018 download: 12 sample product photos, the `__MACOSX/` and `.DS_Store` metadata, and AdminLTE's demo `pages/dashboard.js` and `dashboard2.js` (2.0.0 listed `dashboard.js` as removed, but the file was still in the repo). `.gitignore` now ignores macOS metadata and uploaded product images.
-
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
+
+### Licensing
+- Licence statements now say which parts are not MIT: the views and `stock.sql` still come from the original CodersFolder download, which has no open-source licence (README, `THIRD_PARTY_NOTICES.md`). The README no longer says the app can be used commercially under MIT, and no longer calls it open-source. `composer.json` gets this project's own name, description and links, and no longer declares the whole package MIT.
 
 ### Security
 - Privilege escalation closed: a user can no longer edit their own group, edit a group or user that has permissions they lack, or grant permissions they don't hold (before, anyone with `updateGroup` or `updateUser` could give themselves every permission).
@@ -49,5 +43,6 @@ The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in 
 - Stage 02: the XSS fix from PR #69 carried into CI4: JSON responses use `JSON_HEX_*` encoding, and the `secureheaders` filter adds `X-Content-Type-Options: nosniff` to every response.
 ### Removed
 - Eraser diagrams (`*.eraserdiagram`, `.eraser/`), replaced by Mermaid; the old screenshots (`assets/images/screenshots/`); the unused CodeIgniter welcome page and `Home` controller.
-- Unused jVectorMap (AGPL-3.0 or paid commercial licence) and the AdminLTE demo `dashboard.js`.
+- Unused jVectorMap (AGPL-3.0 or paid commercial licence) and the AdminLTE demo `pages/dashboard.js` and `dashboard2.js`.
+- Unused files from the 2018 download: 12 sample product photos and the `__MACOSX/` and `.DS_Store` metadata. `.gitignore` now ignores macOS metadata and uploaded product images.
 - Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.

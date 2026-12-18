@@ -25,10 +25,10 @@
 - Scope grows without end → *Mitigation*: the owner picks the features from `docs/GAP_ANALYSIS.md`; anything not picked stays listed but unplanned.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/new-inventory-features-in-dotnet-only

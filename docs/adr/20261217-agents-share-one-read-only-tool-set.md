@@ -29,10 +29,10 @@
 - An agent changes data → *Mitigation*: all tools read-only except `DraftOrder`, which never commits.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/agents-share-one-read-only-tool-set

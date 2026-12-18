@@ -29,10 +29,10 @@
 - MySQL 8 rejects unquoted `groups` → *Mitigation*: rule in `AGENTS.md`; always quote it.
 
 ## Decision Owner
-Ron (project owner)
+Project owner
 
 ## Implemented By
-Ron
+Project owner
 
 ## Git Tag
 adr/upgrade-to-codeigniter-4-in-place
