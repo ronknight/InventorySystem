@@ -1,11 +1,21 @@
 # Third-party notices and credits
 
-InventorySystem is maintained by [ronknight](https://github.com/ronknight) and [contributors](https://github.com/ronknight/InventorySystem/graphs/contributors). It is built on, and includes, work by other people. This file credits that work. The [MIT License](LICENSE) in this repository covers the code written for this project. It does not replace the licences of the third-party work listed below: each one keeps its own licence and copyright. The licence files ship next to the code in `assets/` and `vendor/`.
+InventorySystem is maintained by [ronknight](https://github.com/ronknight) and [contributors](https://github.com/ronknight/InventorySystem/graphs/contributors). It is built on, and includes, work by other people. This file credits that work. The [MIT License](LICENSE) in this repository covers only the code written for this project. It does not cover the CodersFolder material listed under [Where the app came from](#where-the-app-came-from), and it does not replace the licences of the third-party work listed below: each one keeps its own licence and copyright. The licence files ship next to the code in `assets/` and `vendor/`.
 
 Names such as CodeIgniter, AdminLTE, Bootstrap, jQuery and Font Awesome are trademarks or names of their owners. This project is not affiliated with or endorsed by them.
 
 ## Where the app came from
-This project started in 2018 from **"Online Inventory Management Software – V2 – PHP" (Stock Management System v2)**, published as a free download by [CodersFolder](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/). The original page offers the software for free download but states no open-source licence, and that work remains its authors'. Since then the code has been reworked: security fixes, the upgrade to CodeIgniter 4, the invoice, report export and the demo data. If you are the original author and want the credit or terms changed, please [open an issue](https://github.com/ronknight/InventorySystem/issues).
+This project started in 2018 from **"Online Inventory Management Software – V2 – PHP" (Stock Management System v2)**, published as a free download by [CodersFolder](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/). The original page offers the software for free download but states no open-source licence, and that work remains its authors'. **It is not covered by this repository's MIT License.**
+
+What is still CodersFolder material (compared with the 2018 import, commit `79bd1da`):
+
+| Path | State in v2.0 |
+|---|---|
+| `stock.sql` (schema and sample rows, including the default `admin@admin.com` login and the "ABC Inc." company) | Unchanged since 2018 |
+| `app/Views/` except `app/Views/errors/` (CodeIgniter's) | Ported to CodeIgniter 4 with small changes; most lines are the same as the original views. `orders/invoice.php` and `groups/_permissions.php` are new but reuse markup from the original. |
+| `app/Controllers/` and `app/Models/` (the `Model_*` classes) | Rewritten for CodeIgniter 4, but with the original's class names, actions, routes and permission keys |
+
+The parts in this table will be replaced with code written for this project. Already written for this project, and MIT: the security fixes, the filters (`app/Filters/`), the order-total, stock and permission checks, the invoice and report export, the demo data seeder, the tests, and the docs. If you are the original author and want the credit or terms changed, please [open an issue](https://github.com/ronknight/InventorySystem/issues).
 
 ## Framework and PHP packages (installed by Composer into `vendor/`)
 | Package | Licence | Copyright |

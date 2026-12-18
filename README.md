@@ -1,12 +1,12 @@
 <h1 align="center"><a href="https://github.com/ronknight/InventorySystem">Inventory System</a></h1>
-<h4 align="center">Free, open-source inventory, orders, invoices and sales reports for small businesses, and a real-world PHP project for students to learn from.<br/>PHP 8 · CodeIgniter 4 · MySQL · AdminLTE</h4>
+<h4 align="center">Free inventory, orders, invoices and sales reports for small businesses, and a real-world PHP project for students to learn from.<br/>PHP 8 · CodeIgniter 4 · MySQL · AdminLTE</h4>
 
 <p align="center">
 <a href="https://github.com/ronknight/InventorySystem/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ronknight/InventorySystem/actions/workflows/tests.yml/badge.svg"></a>
 <a href="https://github.com/ronknight/InventorySystem/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ronknight/InventorySystem"></a>
 <img alt="PHP 8.2+" src="https://img.shields.io/badge/PHP-8.2%2B-777bb4?logo=php&logoColor=white">
 <img alt="CodeIgniter 4.7" src="https://img.shields.io/badge/CodeIgniter-4.7-ee4323?logo=codeigniter&logoColor=white">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+<a href="#license-and-credits"><img alt="License: MIT, with exceptions" src="https://img.shields.io/badge/License-MIT%2C%20with%20exceptions-yellow.svg"></a>
 <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 <a href="https://github.com/ronknight/InventorySystem/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/ronknight/InventorySystem/good%20first%20issue?label=good%20first%20issues&color=7057ff"></a>
 <a href="https://github.com/ronknight/InventorySystem/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ronknight/InventorySystem?logo=github"></a>
@@ -62,7 +62,9 @@ See the [CHANGELOG](CHANGELOG.md) for details.
 | **Your account** | Profile page and a settings page to change your details and password |
 
 ## For small businesses
-No budget for inventory software? InventorySystem is **free**: no licence fee, no subscription, no per-user price, and you can use it commercially (MIT License).
+No budget for inventory software? InventorySystem is **free to download**: no licence fee, no subscription, no per-user price.
+
+> **Before you use it in a business:** the screens (`app/Views/`) and the database schema (`stock.sql`) still come from the original CodersFolder download, which has no open-source licence. They are being replaced with code written for this project. Until then, only the code written for this project is MIT (see [License and credits](#license-and-credits)). Check with a lawyer before using the app commercially.
 
 - **Runs on what you already have.** A spare Windows PC with [XAMPP](https://www.apachefriends.org) is enough for one shop. For several people or stores, a basic PHP + MySQL web host also works.
 - **Covers the daily basics:**
@@ -169,7 +171,8 @@ Plans and decisions are public: [PRD.md](PRD.md), [docs/ROADMAP.md](docs/ROADMAP
 
 ## License and credits
 - **License:** the code written for this project is released under the [MIT License](LICENSE). You may use, change and share it, including commercially, as long as you keep the copyright notice. It comes **without warranty**.
+- **Not covered by the MIT License:** the views in `app/Views/` (apart from `app/Views/errors/`, which come from CodeIgniter) and the schema and sample data in `stock.sql`. They come from the original CodersFolder download below, are still largely unchanged, and are not ours to license. They are being replaced. The exact list is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#where-the-app-came-from).
 - **Third-party work:** this project is built on other people's work, which keeps its own licence: CodeIgniter 4 (MIT), AdminLTE 2 (MIT), Bootstrap, jQuery, DataTables, Chart.js, Font Awesome (SIL OFL 1.1 / MIT) and others. The full list with licences and copyright holders is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Their names and logos are trademarks of their owners, and this project isn't affiliated with or endorsed by them.
-- **Origin:** this project started in 2018 from the free "Stock Management System v2" download by [CodersFolder](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/). That original work remains its authors'.
+- **Origin:** this project started in 2018 from the free "Stock Management System v2" download by [CodersFolder](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/). That original work remains its authors'. The controllers and models were rewritten for CodeIgniter 4 but keep the original's structure.
 - **Demo data:** adapted from Chen, D. (2012), *Online Retail II*, UCI Machine Learning Repository, https://doi.org/10.24432/C5CG6D, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Names and addresses in the demo data are generated by Faker and are not real people.
 - **Made by** [ronknight](https://github.com/ronknight) and [contributors](https://github.com/ronknight/InventorySystem/graphs/contributors), with help from AI coding tools (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

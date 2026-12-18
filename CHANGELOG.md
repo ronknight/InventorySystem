@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- Licence statements now say which parts are not MIT: the views and `stock.sql` still come from the original CodersFolder download, which has no open-source licence (README, `THIRD_PARTY_NOTICES.md`). The README no longer says the app can be used commercially under MIT, and no longer calls it open-source. `composer.json` gets this project's own name, description and links, and no longer declares the whole package MIT.
+
+### Removed
+- Unused files from the 2018 download: 12 sample product photos, the `__MACOSX/` and `.DS_Store` metadata, and AdminLTE's demo `pages/dashboard.js` and `dashboard2.js` (2.0.0 listed `dashboard.js` as removed, but the file was still in the repo). `.gitignore` now ignores macOS metadata and uploaded product images.
+
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
 
