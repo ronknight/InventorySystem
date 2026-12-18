@@ -35,3 +35,11 @@ public/assets
 
 # PHPUnit cache and logs (phpunit.dist.xml)
 build/
+
+# macOS metadata
+.DS_Store
+__MACOSX/
+
+# Uploaded product images (keep the folder's .htaccess)
+assets/images/product_image/*
+!assets/images/product_image/.htaccess
