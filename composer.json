@@ -1,13 +1,11 @@
 {
-    "name": "codeigniter4/appstarter",
-    "description": "CodeIgniter4 starter app",
-    "license": "MIT",
+    "name": "ronknight/inventorysystem",
+    "description": "Inventory, orders, invoices and sales reports for small businesses (CodeIgniter 4). Licensing is mixed: see LICENSE and THIRD_PARTY_NOTICES.md.",
     "type": "project",
-    "homepage": "https://codeigniter.com",
+    "homepage": "https://github.com/ronknight/InventorySystem",
     "support": {
-        "forum": "https://forum.codeigniter.com/",
-        "source": "https://github.com/codeigniter4/CodeIgniter4",
-        "slack": "https://codeigniterchat.slack.com"
+        "issues": "https://github.com/ronknight/InventorySystem/issues",
+        "source": "https://github.com/ronknight/InventorySystem"
     },
     "require": {
         "php": "^8.2",
