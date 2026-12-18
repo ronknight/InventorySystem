@@ -21,7 +21,7 @@ Follow "Run it locally" in the [README](README.md). Load the demo data (`php spa
    - Add an explicit route in `app/Config/Routes.php` with a `permission:` filter; there is no auto routing.
    - Every form that POSTs needs `<?= csrf_field() ?>`. Escape output with `esc()`. Passwords only through `password_hash` / `password_verify`.
 4. Update what your change affects: `docs/`, the matching diagram in `openspec/diagram/`, and a line in [CHANGELOG.md](CHANGELOG.md) under "Unreleased". For a design decision, add an ADR in `docs/adr/`.
-5. Test it: run `php -l` on the files you changed, click through the screens you touched, and run `vendor/bin/phpunit` if you added tests.
+5. Test it: run `vendor/bin/phpunit` (one-time setup: an empty `stock_test` database, see [tests/README.md](tests/README.md)), add a test for what you changed when you can, and click through the screens you touched. GitHub Actions runs the same tests on your pull request (PHP 8.2 and 8.4, MySQL 8 and MariaDB); a red check means something broke.
 6. Open the pull request and say what you changed, why, and how you tested it. Link the issue (`Fixes #123`).
 
 ## Licensing of contributions

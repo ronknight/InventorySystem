@@ -2,6 +2,7 @@
 <h4 align="center">Free, open-source inventory, orders, invoices and sales reports for small businesses, and a real-world PHP project for students to learn from.<br/>PHP 8 · CodeIgniter 4 · MySQL · AdminLTE</h4>
 
 <p align="center">
+<a href="https://github.com/ronknight/InventorySystem/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ronknight/InventorySystem/actions/workflows/tests.yml/badge.svg"></a>
 <a href="https://github.com/ronknight/InventorySystem/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ronknight/InventorySystem"></a>
 <img alt="PHP 8.2+" src="https://img.shields.io/badge/PHP-8.2%2B-777bb4?logo=php&logoColor=white">
 <img alt="CodeIgniter 4.7" src="https://img.shields.io/badge/CodeIgniter-4.7-ee4323?logo=codeigniter&logoColor=white">
@@ -35,6 +36,7 @@
 Version 2.0 moves the whole app to **CodeIgniter 4.7 on PHP 8.2+**. The old CodeIgniter 3 code is gone; it is still in the git history and the `v1` tag.
 
 - **Up to date:** CodeIgniter 4.7, PHP 8.4 tested, and explicit routes in place of auto routing.
+- **Tested:** 83 PHPUnit tests cover sign-in, permissions and escalation, orders and stock, and reports.
 - **Safer:**
   - CSRF on every form, and a permission check on every route.
   - Order prices come from the database, not the browser.
@@ -113,6 +115,8 @@ Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). C
 
 **Using XAMPP's Apache instead:** clone into `C:\xampp\htdocs\InventorySystem` and set `app.baseURL = 'http://localhost/InventorySystem/'`. The root `.htaccess` forwards requests to `public/`.
 
+**Run the tests:** create an empty `stock_test` database, then `vendor/bin/phpunit` (83 tests, about 30 seconds). They load `stock.sql` into `stock_test` and never touch `stock`. GitHub runs them on every pull request too. See [tests/README.md](tests/README.md).
+
 **Troubleshooting:** "Unable to connect to the database … actively refused" means MySQL isn't running.
 
 ### Before you put it on a server
@@ -131,7 +135,7 @@ New to PHP or web apps? This project is small enough to read in an afternoon and
 - **See why, not just how.** Every design decision is written down as a short ADR in [`docs/adr/`](docs/adr/), and there are [diagrams](openspec/diagram/README.md) of the flows. The [roadmap](docs/ROADMAP.md) continues into ASP.NET Core, Docker, the cloud and AI, so you can follow along.
 - **Make your first open-source contribution.** Look for [good first issues](https://github.com/ronknight/InventorySystem/labels/good%20first%20issue), and read [CONTRIBUTING.md](CONTRIBUTING.md). Small fixes to docs are welcome too.
 
-**Ideas to try on your own:** add a "low stock" report, export products to CSV, add a search box to Reports, or write a PHPUnit test for `Model_orders::calculateTotals()`.
+**Ideas to try on your own:** add a "low stock" report, export products to CSV, add a search box to Reports, or add a PHPUnit test for Brands or Products next to the ones in [`tests/feature/`](tests/feature/).
 
 ## Diagrams
 All diagrams are [Mermaid](https://mermaid.js.org) text files in [`openspec/diagram/`](openspec/diagram/README.md), so GitHub draws them and you can edit them in a pull request. The set covers C4 context and containers, the request pipeline, data flow (DFD), the ER model, UML class, sequence, state and use-case diagrams, workflows, deployment and the roadmap Gantt chart.
