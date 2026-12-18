@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-17
+Licence clarification only; the app itself is unchanged from 2.0.0.
+
 ### Changed
 - Licence statements now say which parts are not MIT: the views and `stock.sql` still come from the original CodersFolder download, which has no open-source licence (README, `THIRD_PARTY_NOTICES.md`). The README no longer says the app can be used commercially under MIT, and no longer calls it open-source. `composer.json` gets this project's own name, description and links, and no longer declares the whole package MIT.
 
