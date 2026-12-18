@@ -59,7 +59,7 @@ Changes are listed in [app/Database/Seeds/data/NOTICE.md](app/Database/Seeds/dat
 
 ## Documents
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) 2.0 (CC BY 4.0).
-- Diagrams marked "Edit in Eraser" were made with [Eraser](https://www.eraser.io).
+- Diagrams are written in [Mermaid](https://mermaid.js.org) (MIT); the earlier Eraser diagrams were retired in 2.0.
 
 ## Help from tools and other contributors
 - Commits marked `Co-Authored-By: Claude` were written with [Claude Code](https://claude.com/claude-code) (Anthropic) under the maintainer's direction. Commits marked `copilot-swe-agent` were written with GitHub Copilot.

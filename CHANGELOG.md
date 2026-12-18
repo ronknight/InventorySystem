@@ -17,6 +17,8 @@ The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in 
 ### Added
 - README rewritten: what's new, features, run it locally, contributing, roadmap, and licence and credits. `CONTRIBUTING.md` for this project (replaces CodeIgniter's own guide), `SECURITY.md`, and `THIRD_PARTY_NOTICES.md` crediting the original CodersFolder app, CodeIgniter, AdminLTE, every bundled library, the UCI demo data and AI-assisted work.
 - Roadmaps and PRD show Stages 01–02 as done.
+- New screenshots of every main screen with demo data (`docs/screenshots/`), and README sections for small businesses ("free, runs on a spare PC, know the limits") and for students ("Learn with it").
+- Diagrams are all Mermaid now (`openspec/diagram/`, with an index). New: C4 context and containers, data flow diagrams (levels 0 and 1), UML class, sequence (sign in, sign out, report export, AJAX lists), use case, state (order and stock lifecycles), swimlane sales workflow, user journey, deployment, and a roadmap Gantt chart. Architecture and order-flow diagrams updated for v2.0.
 - Reports: Print button (or "Save as PDF" from the print dialog) and a CSV download for Excel (#6); months shown by name, and the old "Total Parking" title fixed (#19).
 - Planning docs: `PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/adr/`, `openspec/` specs, changes and mermaid diagrams.
 - 4-week roadmap (18 stages), multi-cloud free-tier plan (`docs/CLOUD.md`), demo data plan (`docs/DEMO_DATA.md`), gap analysis (`docs/GAP_ANALYSIS.md`).
@@ -36,5 +38,6 @@ The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in 
 - Stage 02: demo data seeder (`php spark db:seed DemoSeeder`) from a committed UCI Online Retail II subset (CC BY 4.0) and Faker (seed 2026); refuses a database that already has products or orders unless `DEMO_SEED_RESET=true`. ADR for that guard. OpenSpec change `stage-02-ci4-port-day-2`.
 - Stage 02: the XSS fix from PR #69 carried into CI4: JSON responses use `JSON_HEX_*` encoding, and the `secureheaders` filter adds `X-Content-Type-Options: nosniff` to every response.
 ### Removed
+- Eraser diagrams (`*.eraserdiagram`, `.eraser/`), replaced by Mermaid; the old screenshots (`assets/images/screenshots/`); the unused CodeIgniter welcome page and `Home` controller.
 - Unused jVectorMap (AGPL-3.0 or paid commercial licence) and the AdminLTE demo `dashboard.js`.
 - Stage 02: CodeIgniter 3 (`application/`, `system/`, root `index.php`). The root `.htaccess` now forwards into `public/`; README and `docs/ARCHITECTURE.md` describe the CI4 app.

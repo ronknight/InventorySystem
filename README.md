@@ -1,8 +1,5 @@
-<p><a target="_blank" href="https://app.eraser.io/workspace/m5slGlRfBf7Xmi5HwElp" id="edit-in-eraser-github-link"><img alt="Edit in Eraser" src="https://firebasestorage.googleapis.com/v0/b/second-petal-295822.appspot.com/o/images%2Fgithub%2FOpen%20in%20Eraser.svg?alt=media&amp;token=968381c8-a7e7-472a-8ed6-4a6626da5501"></a></p>
-
-
 <h1 align="center"><a href="https://github.com/ronknight/InventorySystem">Inventory System</a></h1>
-<h4 align="center">A free, open-source inventory, ordering and sales-report web app for small shops: PHP 8, CodeIgniter 4, MySQL and AdminLTE.</h4>
+<h4 align="center">Free, open-source inventory, orders, invoices and sales reports for small businesses, and a real-world PHP project for students to learn from.<br/>PHP 8 · CodeIgniter 4 · MySQL · AdminLTE</h4>
 
 <p align="center">
 <a href="https://github.com/ronknight/InventorySystem/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ronknight/InventorySystem"></a>
@@ -22,8 +19,11 @@
 <p align="center">
   <a href="#whats-new-in-20">What's new</a> •
   <a href="#features">Features</a> •
+  <a href="#for-small-businesses">For small businesses</a> •
   <a href="#screenshots">Screenshots</a> •
   <a href="#run-it-locally">Run it locally</a> •
+  <a href="#learn-with-it">Learn with it</a> •
+  <a href="#diagrams">Diagrams</a> •
   <a href="#contributing">Contributing</a> •
   <a href="#roadmap">Roadmap</a> •
   <a href="#license-and-credits">License and credits</a>
@@ -59,12 +59,35 @@ See the [CHANGELOG](CHANGELOG.md) for details.
 | **Company settings** | Name, address, phone, currency (150+ currencies), service charge and VAT rates, invoice message |
 | **Your account** | Profile page and a settings page to change your details and password |
 
+## For small businesses
+No budget for inventory software? InventorySystem is **free**: no licence fee, no subscription, no per-user price, and you can use it commercially (MIT License).
+
+- **Runs on what you already have.** A spare Windows PC with [XAMPP](https://www.apachefriends.org) is enough for one shop. For several people or stores, a basic PHP + MySQL web host also works.
+- **Covers the daily basics:**
+  - products and stock, with low-stock and out-of-stock flags;
+  - orders with VAT, service charge and discounts, plus printable invoices;
+  - monthly sales reports you can open in Excel;
+  - staff accounts with their own permissions.
+- **Your data stays yours.** It lives in your own MySQL database, and you can export reports as CSV whenever you like.
+- **Try it before you rely on it.** Load the demo data, click through a normal day, then start fresh with your own products.
+
+**Good to know before you switch:**
+- It is built for **one company** with one or more stores.
+- It has **no** accounting, barcode scanning, purchase orders or online-shop sync yet (see the [roadmap](#roadmap)).
+- It's a community project provided **as-is, without warranty or paid support**. Back up the database regularly (for example `mysqldump stock > backup.sql`).
+- If you put it online, follow the checklist in [SECURITY.md](SECURITY.md).
+
+Questions or ideas from shop owners are very welcome: [open an issue](https://github.com/ronknight/InventorySystem/issues/new/choose) and describe how you work.
+
 ## Screenshots
-![Login page](assets/images/screenshots/login.PNG)
+Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). Customer names are made up by Faker.
 
-![Dashboard](assets/images/screenshots/dashboard.PNG)
-
-![Database](assets/images/screenshots/database.PNG)
+| | |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png)<br/>**Dashboard:** totals at a glance | ![Products](docs/screenshots/products.png)<br/>**Products:** search, sort and page through 500 products |
+| ![Order edit](docs/screenshots/order-edit.png)<br/>**Orders:** pick products, and the totals and stock update | ![Invoice](docs/screenshots/invoice.png)<br/>**Invoice:** print it or save it as a PDF |
+| ![Reports](docs/screenshots/reports.png)<br/>**Reports:** paid sales per month, print or CSV | ![Permissions](docs/screenshots/permissions.png)<br/>**Groups:** tick exactly what each group may do |
+| ![Orders list](docs/screenshots/orders.png)<br/>**Order list:** paid and unpaid at a glance | ![Login](docs/screenshots/login.png)<br/>**Sign in** |
 
 ## Run it locally
 **You need:** PHP 8.2+ with `intl`, `mbstring`, `mysqli`, `fileinfo` and `curl`; [Composer](https://getcomposer.org); MySQL or MariaDB ([XAMPP](https://www.apachefriends.org) works).
@@ -95,6 +118,34 @@ See the [CHANGELOG](CHANGELOG.md) for details.
 ### Before you put it on a server
 This is a sample and learning project, provided as-is. If you deploy it, read [SECURITY.md](SECURITY.md) first: change the default login, use `CI_ENVIRONMENT = production`, HTTPS, and a real database user with a password, and serve only `public/`.
 
+## Learn with it
+New to PHP or web apps? This project is small enough to read in an afternoon and real enough to be worth it. It's a good next step after tutorials.
+
+- **See a whole app work end to end.** Each feature goes from a route (`app/Config/Routes.php`) to a controller (`app/Controllers`), a model (`app/Models`) and a view (`app/Views`). Pick a screen and follow it.
+- **Learn the things tutorials skip:**
+  - sign-in and sessions, and permissions per group;
+  - CSRF protection and safe file uploads;
+  - database transactions (an order and its stock change save together);
+  - printing and CSV export.
+- **Practice on real-looking data.** One command loads 500 products and 2,000 orders from a public retail dataset.
+- **See why, not just how.** Every design decision is written down as a short ADR in [`docs/adr/`](docs/adr/), and there are [diagrams](openspec/diagram/README.md) of the flows. The [roadmap](docs/ROADMAP.md) continues into ASP.NET Core, Docker, the cloud and AI, so you can follow along.
+- **Make your first open-source contribution.** Look for [good first issues](https://github.com/ronknight/InventorySystem/labels/good%20first%20issue), and read [CONTRIBUTING.md](CONTRIBUTING.md). Small fixes to docs are welcome too.
+
+**Ideas to try on your own:** add a "low stock" report, export products to CSV, add a search box to Reports, or write a PHPUnit test for `Model_orders::calculateTotals()`.
+
+## Diagrams
+All diagrams are [Mermaid](https://mermaid.js.org) text files in [`openspec/diagram/`](openspec/diagram/README.md), so GitHub draws them and you can edit them in a pull request. The set covers C4 context and containers, the request pipeline, data flow (DFD), the ER model, UML class, sequence, state and use-case diagrams, workflows, deployment and the roadmap Gantt chart.
+
+How a request moves through the app:
+
+```mermaid
+flowchart LR
+    B["Browser"] --> R["Routes<br/>(explicit)"] --> F{"Filters<br/>CSRF, signed in,<br/>permission"}
+    F -->|ok| C["Controller"] --> M["Model"] --> D[("MySQL<br/>stock")]
+    C --> V["View<br/>(AdminLTE)"] --> B
+    F -->|"no"| X["Login page /<br/>dashboard / 403"]
+```
+
 ## Contributing
 Everyone is welcome: beginners, students and experienced developers alike.
 
@@ -118,12 +169,3 @@ Plans and decisions are public: [PRD.md](PRD.md), [docs/ROADMAP.md](docs/ROADMAP
 - **Origin:** this project started in 2018 from the free "Stock Management System v2" download by [CodersFolder](https://codersfolder.com/2018/02/stock-management-system-v2-codeigniter/). That original work remains its authors'.
 - **Demo data:** adapted from Chen, D. (2012), *Online Retail II*, UCI Machine Learning Repository, https://doi.org/10.24432/C5CG6D, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Names and addresses in the demo data are generated by Faker and are not real people.
 - **Made by** [ronknight](https://github.com/ronknight) and [contributors](https://github.com/ronknight/InventorySystem/graphs/contributors), with help from AI coding tools (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-
-<!-- eraser-additional-content -->
-## Diagrams
-<!-- eraser-additional-files -->
-<a href="/README-Inventory System Architecture-1.eraserdiagram" data-element-id="AbcPsRGDY-UhIUl_iSekL"><img src="/.eraser/m5slGlRfBf7Xmi5HwElp___3Jivg2tjMecMlrHwbIVIBR8f7U03___---diagram----183155d7d2295f14751da1849205be06-Inventory-System-Architecture.png" alt="" data-element-id="AbcPsRGDY-UhIUl_iSekL" /></a>
-<a href="/README-Inventory System Process Flow-2.eraserdiagram" data-element-id="6wk2ZJlDbVDMNHFUYGpnA"><img src="/.eraser/m5slGlRfBf7Xmi5HwElp___3Jivg2tjMecMlrHwbIVIBR8f7U03___---diagram----403eabcbfe259f79a6f1d3bdc45a37fa-Inventory-System-Process-Flow.png" alt="" data-element-id="6wk2ZJlDbVDMNHFUYGpnA" /></a>
-<!-- end-eraser-additional-files -->
-<!-- end-eraser-additional-content -->
-<!--- Eraser file: https://app.eraser.io/workspace/m5slGlRfBf7Xmi5HwElp --->
