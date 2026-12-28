@@ -54,3 +54,11 @@ jobs:
         run: dotnet test dotnet --configuration Release --no-build
         env:
           TEST_DB: server=127.0.0.1;port=3306;database=stock_dotnet_test;user=root;password=
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t inventory-api dotnet

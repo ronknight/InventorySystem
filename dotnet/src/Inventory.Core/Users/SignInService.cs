@@ -14,7 +14,7 @@ public class SignInService(StockDbContext db)
     /// <returns>The user, or null when the email is unknown, shared by several users, or the password is wrong.</returns>
     public async Task<User?> CheckAsync(string email, string password, CancellationToken ct = default)
     {
-        var matches = await db.Users.AsNoTracking().Where(u => u.Email == email).Take(2).ToListAsync(ct);
+        var matches = await db.Users.AsNoTracking().Where(u => u.Email == email).OrderBy(u => u.Id).Take(2).ToListAsync(ct);
         var user = matches.Count == 1 ? matches[0] : null;
 
         return Verify(password, user?.PasswordHash ?? DummyHash) ? user : null;

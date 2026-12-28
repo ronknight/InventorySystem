@@ -1,0 +1,45 @@
+# The API with its own MySQL, loaded from stock.sql on the first start.
+#   cp .env.example .env      (then fill in the three values)
+#   docker compose up --build --wait
+#   curl http://localhost:8081/health
+# "docker compose down" keeps the data; "docker compose down --volumes" deletes it.
+name: inventory
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: stock
+      MYSQL_USER: inventory
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in dotnet/.env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in dotnet/.env}
+    volumes:
+      - data:/var/lib/mysql
+      - ../stock.sql:/docker-entrypoint-initdb.d/stock.sql:ro
+    healthcheck:
+      # Over TCP: while stock.sql is loading, MySQL only listens on its socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u inventory -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: inventory-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Stock: server=db;database=stock;user=inventory;password="${DB_PASSWORD}"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in dotnet/.env}
+    ports:
+      - "127.0.0.1:8081:8080" # this computer only; 8080 is the PHP app
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  data:

@@ -12,6 +12,8 @@
 - Stage 09 (sign-in): `POST /api/auth/login` returns a 60-minute JWT for the PHP app's users and passwords; every endpoint except `/health` and the login needs it; sign-in attempts are limited to 10 a minute per IP address; ADR.
 - Stage 10 (permissions): every API endpoint needs one of the PHP app's permission keys, read from the user's group on each request; ADR for reading PHP-serialized permissions instead of migrating the column.
 - Stage 12 (CI): GitHub Actions builds and tests the .NET API on MySQL 8.0 and 8.4 for every push to `master` and every pull request.
+- Stage 13 (containers): multi-stage `dotnet/Dockerfile` on a chiseled image, and `dotnet/compose.yaml` with the API and its own MySQL; CI builds the image too.
+- Stage 18 (demo): `docs/DEMO.md`, a 15-minute walkthrough of the architecture, a live run and the decisions.
 
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.

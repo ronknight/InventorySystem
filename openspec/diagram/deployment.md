@@ -28,6 +28,24 @@ flowchart TB
 The tests never connect to `stock`: in the testing environment the app's default database
 group becomes `tests`, and the test base class refuses a database whose name doesn't end in `_test`.
 
+## The .NET API with Docker Compose
+
+```mermaid
+flowchart LR
+    client["curl or another client<br/>on this computer"] -->|"http://localhost:8081"| api
+    subgraph compose["dotnet/compose.yaml"]
+        api["api<br/>chiseled ASP.NET Core image<br/>not root, read-only"]
+        db[("db: MySQL 8.4<br/>no port open to the computer")]
+        vol[["volume `data`"]]
+        api -->|"user `inventory`, not root"| db
+        db --- vol
+    end
+    env[["dotnet/.env<br/>passwords, JWT key<br/>(not in git)"]] -.-> compose
+    sql[["stock.sql"]] -.->|"first start only"| db
+```
+
+This database is separate from the PHP app's local `stock`. Run with `dotnet run`, the API uses `stock` itself.
+
 ## A small production server (if you deploy it)
 
 ```mermaid

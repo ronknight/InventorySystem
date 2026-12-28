@@ -23,10 +23,12 @@ graph LR
     Later["After Jan 13: stock ledger, gap-analysis features, MVC pages, order-entry assistant"]
     S18 -.-> Later
     classDef done fill:#d4edda,stroke:#28a745,color:#155724
+    classDef built fill:#fff3cd,stroke:#d39e00,color:#664d03
     class S01,S02 done
+    class S03,S04,S05,S06,S07,S08,S09,S10,S12,S13 built
 ```
 
-Green = done (Stages 01–02, released as v2.0.0).
+Green = done (Stages 01–02, released as v2.0.0). Yellow = built and tested, in review (for 13: the containers, not the local AI search).
 
 ## Timeline (Gantt)
 
@@ -40,7 +42,7 @@ gantt
     02 CI4 port day 2 + demo data :done, s02, 2026-12-18, 1d
     v2.0.0 release               :milestone, rel2, 2026-12-18, 0d
     section Part B: .NET API
-    03 .NET setup                :active, s03, 2026-12-19, 1d
+    03 .NET setup                :s03, 2026-12-19, 1d
     04 EF Core + products        :s04, 2026-12-20, 1d
     05 Brands CRUD + tests       :s05, 2026-12-21, 2d
     06 Order totals (TDD)        :s06, 2026-12-24, 2d
