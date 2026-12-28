@@ -129,6 +129,7 @@ It reads the same `stock` database as the PHP app. Tell it where that is once; u
 ```console
 cd dotnet/src/Inventory.Api
 dotnet user-secrets set "ConnectionStrings:Stock" "server=localhost;database=stock;user=root;password="
+dotnet user-secrets set "Jwt:Key" "$(openssl rand -base64 48)"
 ```
 
 Then, from the repo root:
@@ -138,6 +139,15 @@ dotnet build dotnet
 dotnet test dotnet                                # creates and uses its own database, stock_dotnet_test
 dotnet run --project dotnet/src/Inventory.Api     # then: curl http://localhost:5033/health
 ```
+
+Everything except `/health` and the login needs a token. Sign in with a user from the PHP app:
+
+```console
+curl -s localhost:5033/api/auth/login -H 'Content-Type: application/json' -d '{"email":"admin@admin.com","password":"password"}'
+curl -s localhost:5033/api/products -H "Authorization: Bearer <accessToken from above>"
+```
+
+In development, the API describes itself at http://localhost:5033/openapi/v1.json.
 
 ### Before you put it on a server
 This is a sample and learning project, provided as-is. If you deploy it, read [SECURITY.md](SECURITY.md) first: change the default login, use `CI_ENVIRONMENT = production`, HTTPS, and a real database user with a password, and serve only `public/`.

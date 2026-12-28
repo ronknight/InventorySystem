@@ -1,4 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup>  <UserSecretsId>074e71b8-e33f-40ea-8e0e-e556e67c655a</UserSecretsId>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>074e71b8-e33f-40ea-8e0e-e556e67c655a</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -6,6 +9,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <!-- Not used directly: JwtBearer brings in 10.0.2, which has CVE-2026-128145. Remove once it asks for 10.0.16 or later. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
   </ItemGroup>
 

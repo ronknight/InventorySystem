@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Inventory.Api.Auth;
 using Inventory.Core.Data;
 using Inventory.Core.Orders;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -7,9 +9,6 @@ namespace Inventory.Api.Orders;
 
 public static class OrderEndpoints
 {
-    // Until sign-in exists (Stage 09), orders belong to the built-in admin.
-    private const int AdminId = 1;
-
     public static void MapOrders(this IEndpointRouteBuilder app)
     {
         var orders = app.MapGroup("/api/orders").WithTags("Orders");
@@ -52,8 +51,8 @@ public static class OrderEndpoints
     }
 
     private static async Task<Results<Created<OrderDto>, ProblemHttpResult>> Create(
-        CreateOrderRequest request, OrderService orders, CancellationToken ct) =>
-        await orders.CreateAsync(request.ToDraft(), AdminId, ct) switch
+        CreateOrderRequest request, ClaimsPrincipal user, OrderService orders, CancellationToken ct) =>
+        await orders.CreateAsync(request.ToDraft(), user.Id(), ct) switch
         {
             OrderResult.Saved(var order) => TypedResults.Created($"/api/orders/{order.Id}", OrderDto.From(order)),
             var refused => Refuse(refused),

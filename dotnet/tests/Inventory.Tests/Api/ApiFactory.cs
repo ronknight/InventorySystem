@@ -1,5 +1,8 @@
+using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
+using Inventory.Api.Auth;
 using Inventory.Core.Data;
+using Inventory.Core.Entities;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -21,10 +24,14 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     private static readonly string StockSql = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "stock.sql"));
 
+    public const string JwtKey = "only-for-tests-only-for-tests-only-for-tests";
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing"); // not Development, so user secrets are never read
         builder.UseSetting("ConnectionStrings:Stock", ConnectionString);
+        builder.UseSetting("Jwt:Key", JwtKey);
+        builder.UseSetting("Auth:LoginAttemptsPerMinute", "1000");
     }
 
     public async Task InitializeAsync()
@@ -52,6 +59,15 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         string[] tables = ["attributes", "attribute_value", "brands", "categories", "company", "groups", "orders", "orders_item", "products", "stores", "users", "user_group"];
         await Run(connection, string.Concat(tables.Select(t => $"DELETE FROM `{t}`;")));
         await Run(connection, string.Concat(Regex.Matches(StockSql, @"^INSERT INTO.*?\);\s*?$", RegexOptions.Multiline | RegexOptions.Singleline).Select(m => m.Value)));
+    }
+
+    /// <summary>A client that sends a valid token for this user, without going through the login.</summary>
+    public HttpClient ClientFor(int userId)
+    {
+        var token = Services.GetRequiredService<TokenService>().Create(new User { Id = userId, Username = "test", Email = "", PasswordHash = "" });
+        var client = CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token.Value);
+        return client;
     }
 
     /// <summary>Runs code against the database, outside the API.</summary>
@@ -87,7 +103,9 @@ public class ApiCollection : ICollectionFixture<ApiFactory>;
 public abstract class ApiTest(ApiFactory factory) : IAsyncLifetime
 {
     protected ApiFactory Factory { get; } = factory;
-    protected HttpClient Client { get; } = factory.CreateClient();
+
+    /// <summary>Signed in as the admin from stock.sql (user 1).</summary>
+    protected HttpClient Client { get; } = factory.ClientFor(1);
 
     public virtual Task InitializeAsync() => Factory.ResetAsync();
     public Task DisposeAsync() => Task.CompletedTask;
@@ -95,7 +113,7 @@ public abstract class ApiTest(ApiFactory factory) : IAsyncLifetime
     protected Task<int> AddProduct(string name, decimal price, int qty, bool available = true, int storeId = 1, string brandIds = "[\"4\"]") =>
         Factory.Db(async db =>
         {
-            var product = new Inventory.Core.Entities.Product
+            var product = new Product
             {
                 Name = name, Sku = name.ToUpperInvariant(), Price = price, Qty = qty,
                 Available = available, StoreId = storeId, BrandIds = brandIds, CategoryIds = "[\"4\"]",

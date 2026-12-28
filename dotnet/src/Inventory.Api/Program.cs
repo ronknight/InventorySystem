@@ -1,3 +1,4 @@
+using Inventory.Api.Auth;
 using Inventory.Api.Brands;
 using Inventory.Api.Orders;
 using Inventory.Api.Products;
@@ -14,6 +15,7 @@ builder.Services.AddDbContext<StockDbContext>(options =>
         ?? throw new InvalidOperationException("Set ConnectionStrings:Stock (see README, \"Run the .NET API\").")));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<OrderService>();
+builder.AddInventoryAuth();
 builder.Services.AddValidation();     // checks the attributes on request records; failures are a 400
 builder.Services.AddProblemDetails(); // errors are application/problem+json
 builder.Services.AddOpenApi();
@@ -21,13 +23,17 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 app.UseStatusCodePages(); // gives empty 4xx responses (such as 404) a problem+json body too
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi(); // /openapi/v1.json
+    app.MapOpenApi().AllowAnonymous(); // /openapi/v1.json
 }
 
-app.MapGet("/health", (ISystemInfo info) => Results.Ok(new { status = "ok", version = info.Version }));
+app.MapGet("/health", (ISystemInfo info) => Results.Ok(new { status = "ok", version = info.Version })).AllowAnonymous();
+app.MapAuth();
 app.MapBrands();
 app.MapProducts();
 app.MapOrders();

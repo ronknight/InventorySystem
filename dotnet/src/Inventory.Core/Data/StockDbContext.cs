@@ -13,6 +13,7 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
     public DbSet<Company> Companies => Set<Company>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -93,6 +94,15 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
             e.Property(i => i.Qty).HasColumnName("qty").HasConversion(Converters.WholeNumber);
             e.Property(i => i.Rate).HasColumnName("rate").HasConversion(Converters.Money);
             e.Property(i => i.Amount).HasColumnName("amount").HasConversion(Converters.Money);
+        });
+
+        modelBuilder.Entity<User>(e =>
+        {
+            e.ToTable("users");
+            e.Property(u => u.Id).HasColumnName("id");
+            e.Property(u => u.Username).HasColumnName("username");
+            e.Property(u => u.Email).HasColumnName("email");
+            e.Property(u => u.PasswordHash).HasColumnName("password");
         });
     }
 }
