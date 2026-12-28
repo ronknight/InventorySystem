@@ -117,7 +117,7 @@ Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). C
 
 **Using XAMPP's Apache instead:** clone into `C:\xampp\htdocs\InventorySystem` and set `app.baseURL = 'http://localhost/InventorySystem/'`. The root `.htaccess` forwards requests to `public/`.
 
-**Run the tests:** create an empty `stock_test` database, then `vendor/bin/phpunit` (83 tests, about 30 seconds). They load `stock.sql` into `stock_test` and never touch `stock`. GitHub runs them on every pull request too. See [tests/README.md](tests/README.md).
+**Run the tests:** create an empty `stock_test` database, then `vendor/bin/phpunit` (89 tests, about 30 seconds). They load `stock.sql` into `stock_test` and never touch `stock`. GitHub runs them on every pull request too. See [tests/README.md](tests/README.md).
 
 **Troubleshooting:** "Unable to connect to the database … actively refused" means MySQL isn't running.
 

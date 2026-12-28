@@ -2,6 +2,7 @@
 
 namespace App\Database\Seeds;
 
+use App\Libraries\Money;
 use App\Models\Model_groups;
 use CodeIgniter\CLI\CLI;
 use CodeIgniter\Database\Seeder;
@@ -231,13 +232,13 @@ class DemoSeeder extends Seeder
 
             $gross = 0.0;
             foreach ($items as &$item) {
-                $item['amount'] = round((int) $item['qty'] * (float) $item['price'], 2);
+                $item['amount'] = Money::line($item['price'], (int) $item['qty']);
                 $gross += $item['amount'];
             }
             unset($item);
 
-            $service = round($gross * $serviceRate / 100, 2);
-            $vat     = round($gross * $vatRate / 100, 2);
+            $service = Money::percent($gross, $serviceRate);
+            $vat     = Money::percent($gross, $vatRate);
             $time    = strtotime($order['invoice_date']);
 
             $this->db->table('orders')->insert([
