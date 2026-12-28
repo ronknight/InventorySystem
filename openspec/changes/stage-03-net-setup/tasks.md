@@ -1,10 +1,10 @@
 ## Completion Status
 
-- [ ] Task 1: Install the SDK and editor
-- [ ] Task 2: Create the solution and projects
-- [ ] Task 3: Add the `ISystemInfo` service and `/health`
-- [ ] Task 4: Write the first test
-- [ ] Task 5: README, CHANGELOG, push
+- [x] Task 1: Install the SDK and editor
+- [x] Task 2: Create the solution and projects
+- [x] Task 3: Add the `ISystemInfo` service and `/health`
+- [x] Task 4: Write the first test
+- [x] Task 5: README, CHANGELOG, push
 
 ## Tasks
 

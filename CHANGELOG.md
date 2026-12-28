@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Stage 03 (.NET setup): .NET 10 solution in `dotnet/` (`Inventory.Core`, `Inventory.Api`, `Inventory.Tests`), nullable and warnings-as-errors for every project, `GET /health` with the version from a DI service.
+
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.
 

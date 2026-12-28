@@ -121,6 +121,15 @@ Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). C
 
 **Troubleshooting:** "Unable to connect to the database … actively refused" means MySQL isn't running.
 
+### Run the .NET API
+The ASP.NET Core API in [`dotnet/`](dotnet/) is Part B of the [roadmap](docs/ROADMAP.md). You need the .NET 10 SDK (macOS: `brew install dotnet@10` and follow its PATH note, or the installer from [dot.net](https://dot.net)).
+
+```console
+dotnet build dotnet
+dotnet test dotnet
+dotnet run --project dotnet/src/Inventory.Api     # then: curl http://localhost:5033/health
+```
+
 ### Before you put it on a server
 This is a sample and learning project, provided as-is. If you deploy it, read [SECURITY.md](SECURITY.md) first: change the default login, use `CI_ENVIRONMENT = production`, HTTPS, and a real database user with a password, and serve only `public/`.
 
