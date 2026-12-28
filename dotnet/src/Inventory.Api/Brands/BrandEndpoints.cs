@@ -11,11 +11,11 @@ public static class BrandEndpoints
     {
         var brands = app.MapGroup("/api/brands").WithTags("Brands");
 
-        brands.MapGet("/", List);
-        brands.MapGet("/{id:int}", Get);
-        brands.MapPost("/", Create);
-        brands.MapPut("/{id:int}", Update);
-        brands.MapDelete("/{id:int}", Delete);
+        brands.MapGet("/", List).WithSummary("List brands, by name");
+        brands.MapGet("/{id:int}", Get).WithSummary("Get one brand");
+        brands.MapPost("/", Create).WithSummary("Create a brand").ProducesValidationProblem();
+        brands.MapPut("/{id:int}", Update).WithSummary("Replace a brand").ProducesValidationProblem();
+        brands.MapDelete("/{id:int}", Delete).WithSummary("Delete a brand");
     }
 
     private static async Task<Ok<List<BrandDto>>> List(StockDbContext db, CancellationToken ct) =>

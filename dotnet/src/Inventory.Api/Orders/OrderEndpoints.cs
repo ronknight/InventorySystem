@@ -14,9 +14,34 @@ public static class OrderEndpoints
     {
         var orders = app.MapGroup("/api/orders").WithTags("Orders");
 
-        orders.MapGet("/{id:int}", Get);
-        orders.MapPost("/", Create);
-        orders.MapPut("/{id:int}", Update);
+        orders.MapGet("/", List).WithSummary("List orders, newest first").ProducesValidationProblem();
+        orders.MapGet("/{id:int}", Get).WithSummary("Get one order with its lines");
+        orders.MapPost("/", Create).WithSummary("Create an order and take its lines out of stock").ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status409Conflict);
+        orders.MapPut("/{id:int}", Update).WithSummary("Replace an order's customer and lines, and adjust stock").ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+    }
+
+    private static async Task<Ok<PagedResult<OrderSummaryDto>>> List([AsParameters] OrderQuery query, StockDbContext db, CancellationToken ct)
+    {
+        var orders = db.Orders.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var search = query.Search.Trim();
+            orders = orders.Where(o => o.BillNo.Contains(search) || o.CustomerName.Contains(search));
+        }
+
+        if (query.Paid is { } paid)
+        {
+            orders = orders.Where(o => o.Paid == paid);
+        }
+
+        return TypedResults.Ok(await orders
+            .OrderByDescending(o => o.Id)
+            .Select(o => new OrderSummaryDto(o.Id, o.BillNo, o.Date, o.CustomerName, o.Items.Count, o.Net, o.Paid))
+            .ToPageAsync(query, ct));
     }
 
     private static async Task<Results<Ok<OrderDto>, NotFound>> Get(int id, StockDbContext db, CancellationToken ct)

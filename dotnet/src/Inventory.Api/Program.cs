@@ -16,10 +16,16 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddValidation();     // checks the attributes on request records; failures are a 400
 builder.Services.AddProblemDetails(); // errors are application/problem+json
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
 app.UseStatusCodePages(); // gives empty 4xx responses (such as 404) a problem+json body too
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi(); // /openapi/v1.json
+}
 
 app.MapGet("/health", (ISystemInfo info) => Results.Ok(new { status = "ok", version = info.Version }));
 app.MapBrands();

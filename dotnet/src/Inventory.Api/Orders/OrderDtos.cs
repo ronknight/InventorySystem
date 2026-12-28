@@ -49,3 +49,14 @@ public record OrderDto(
         o.Gross, o.ServiceRate, o.ServiceCharge, o.VatRate, o.VatCharge, o.Discount, o.Net,
         o.Paid, o.UserId, [.. o.Items.OrderBy(i => i.Id).Select(i => new OrderLineDto(i.ProductId, i.Qty, i.Rate, i.Amount))]);
 }
+
+public record OrderSummaryDto(int Id, string BillNo, DateTimeOffset Date, string CustomerName, int LineCount, decimal Net, bool Paid);
+
+public record OrderQuery : PageQuery
+{
+    /// <summary>Part of the bill number or customer name.</summary>
+    [StringLength(255)]
+    public string? Search { get; init; }
+
+    public bool? Paid { get; init; }
+}

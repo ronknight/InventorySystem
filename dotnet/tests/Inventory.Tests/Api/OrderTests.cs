@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using Inventory.Api;
 using Inventory.Api.Orders;
-using Inventory.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Inventory.Tests.Api;
@@ -167,5 +167,25 @@ public class OrderTests(ApiFactory factory) : ApiTest(factory)
     {
         Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync("/api/orders/999")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await Client.PutAsJsonAsync("/api/orders/999", new { items = new[] { new { productId = 1, qty = 1 } } })).StatusCode);
+    }
+
+    [Fact]
+    public async Task List_is_newest_first_with_filters()
+    {
+        var mug = await AddProduct("Mug", 12m, 10);
+        var line = new[] { new { productId = mug, qty = 1 } };
+        var ana = await Create(new { customerName = "Ana", items = line });
+        var ben = await Create(new { customerName = "Ben", items = line });
+        await Client.PutAsJsonAsync($"/api/orders/{ana.Id}", new { customerName = "Ana", paid = true, items = line });
+
+        async Task<int[]> Ids(string query) =>
+            [.. (await Client.GetFromJsonAsync<PagedResult<OrderSummaryDto>>($"/api/orders?{query}"))!.Items.Select(o => o.Id)];
+
+        Assert.Equal([ben.Id, ana.Id], await Ids(""));
+        Assert.Equal([ana.Id], await Ids("paid=true"));
+        Assert.Equal([ben.Id], await Ids("paid=false"));
+        Assert.Equal([ben.Id], await Ids("search=ben"));
+        Assert.Equal([ana.Id], await Ids($"search={ana.BillNo}&paid=true"));
+        Assert.Equal([ana.Id], await Ids("page=2&pageSize=1"));
     }
 }

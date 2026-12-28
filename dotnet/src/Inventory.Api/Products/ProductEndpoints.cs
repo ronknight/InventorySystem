@@ -10,15 +10,42 @@ public static class ProductEndpoints
     {
         var products = app.MapGroup("/api/products").WithTags("Products");
 
-        products.MapGet("/", List);
-        products.MapGet("/{id:int}", Get);
+        products.MapGet("/", List).WithSummary("List products, by name").ProducesValidationProblem();
+        products.MapGet("/{id:int}", Get).WithSummary("Get one product");
     }
 
-    private static async Task<Ok<List<ProductDto>>> List(StockDbContext db, CancellationToken ct) =>
-        TypedResults.Ok(await db.Products.AsNoTracking()
-            .OrderBy(p => p.Id)
+    private static async Task<Ok<PagedResult<ProductDto>>> List([AsParameters] ProductQuery query, StockDbContext db, CancellationToken ct)
+    {
+        var products = db.Products.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var search = query.Search.Trim();
+            products = products.Where(p => p.Name.Contains(search) || p.Sku.Contains(search));
+        }
+
+        if (query.StoreId is { } storeId)
+        {
+            products = products.Where(p => p.StoreId == storeId);
+        }
+
+        if (query.BrandId is { } brandId)
+        {
+            // brand_id is a JSON array of text ids, e.g. ["4","12"]; with the quotes, 4 can't match 14.
+            var quoted = $"\"{brandId}\"";
+            products = products.Where(p => p.BrandIds.Contains(quoted));
+        }
+
+        if (query.Available is { } available)
+        {
+            products = products.Where(p => p.Available == available);
+        }
+
+        return TypedResults.Ok(await products
+            .OrderBy(p => p.Name).ThenBy(p => p.Id)
             .Select(p => new ProductDto(p.Id, p.Sku, p.Name, p.Price, p.Qty, p.Available))
-            .ToListAsync(ct));
+            .ToPageAsync(query, ct));
+    }
 
     private static async Task<Results<Ok<ProductDto>, NotFound>> Get(int id, StockDbContext db, CancellationToken ct)
     {
