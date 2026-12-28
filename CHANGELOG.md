@@ -16,6 +16,7 @@
 - Stage 10 (permissions): every API endpoint needs one of the PHP app's permission keys, read from the user's group on each request; ADR for reading PHP-serialized permissions instead of migrating the column.
 - Stage 12 (CI): GitHub Actions builds and tests the .NET API on MySQL 8.0 and 8.4 for every push to `master` and every pull request.
 - Stage 13 (containers): multi-stage `dotnet/Dockerfile` on a chiseled image, and `dotnet/compose.yaml` with the API and its own MySQL; CI builds the image too.
+- Stage 13b (search by meaning): `GET /api/products/search?q=` ranks products by meaning with a local model (Ollama, `nomic-embed-text`) through `Microsoft.Extensions.AI`; 30 requests a minute per user; 503 when no model is set up, without affecting the rest; ADR on keeping the vectors in memory.
 - Stage 18 (demo): `docs/DEMO.md`, a 15-minute walkthrough of the architecture, a live run and the decisions.
 
 ## [2.0.0] - 2026-12-17

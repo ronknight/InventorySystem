@@ -122,3 +122,29 @@ sequenceDiagram
         A-->>C: 200
     end
 ```
+
+## Product search by meaning (.NET)
+
+```mermaid
+sequenceDiagram
+    participant C as API client
+    participant A as Inventory.Api
+    participant I as ProductIndex (memory)
+    participant D as MySQL `stock`
+    participant M as Embedding model (Ollama)
+    C->>A: GET /api/products/search?q=present for a baby
+    A->>A: signed in (401), viewProduct (403), 30 a minute per user (429)
+    A->>D: name, description and categories of every product
+    A->>I: rank these texts for this question
+    I->>M: the question
+    opt new or changed texts (all of them after a start)
+        I->>M: those texts, 100 at a time
+    end
+    alt no provider, or no answer
+        A-->>C: 503, the rest of the API still works
+    else
+        I-->>A: closest ids and scores
+        A->>D: those products
+        A-->>C: 200, best match first
+    end
+```

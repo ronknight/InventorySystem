@@ -1,3 +1,4 @@
+using Inventory.Api.Ai;
 using Inventory.Api.Auth;
 using Inventory.Api.Brands;
 using Inventory.Api.Orders;
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<StockDbContext>(options =>
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<OrderService>();
 builder.AddInventoryAuth();
+builder.AddInventoryAi();
 builder.Services.AddValidation();     // checks the attributes on request records; failures are a 400
 builder.Services.AddProblemDetails(); // errors are application/problem+json
 builder.Services.AddOpenApi();
@@ -23,9 +25,9 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 app.UseStatusCodePages(); // gives empty 4xx responses (such as 404) a problem+json body too
-app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter(); // after sign-in, because the AI limit counts per user
 
 if (app.Environment.IsDevelopment())
 {

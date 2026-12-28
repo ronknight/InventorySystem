@@ -4,7 +4,7 @@
 
 **Owner's choices (Dec 16):** CI4 port first, done in two days; then .NET; week 4 pairs each cloud with an AI service. See ADR `20261216-four-week-timeline.md`.
 
-**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and the container part of 13 are **done** and merged to `master` (PR #72). Left: Stage 18, the owner's code review and the demo ([DEMO.md](DEMO.md)).
+**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and the container part of 13 are **done** and merged to `master` (PR #72). The local AI search of 13 is **done**. Left: Stage 18, the owner's code review and the demo ([DEMO.md](DEMO.md)).
 
 **Stage loop:** read `proposal.md` + `tasks.md` → branch `stage-NN-<name>` → code → push → review → update docs, diagrams, ADR, CHANGELOG → merge.
 
@@ -31,7 +31,7 @@
 | 10 ✅ | Permission policies from group keys | Authorization policies and handlers |
 | 11 | Error handling, logging, health checks, config | Middleware, `ILogger`, options pattern, 12-factor config |
 | 12 ✅ | GitHub Actions CI (build + test) | CI |
-| 13 | Dockerfile + Compose; **local AI**: semantic product search with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md)). If time: **13c local stock agent** over read-only `IInventoryTools` | Containers, embeddings, provider abstraction, function calling |
+| 13 ✅ | Dockerfile + Compose; **local AI**: semantic product search with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md)). If time: **13c local stock agent** over read-only `IInventoryTools` | Containers, embeddings, provider abstraction, function calling |
 
 ## Week 4 (Jan 7–13): three clouds with AI, MCP, practice (longer evenings)
 | # | Stage | Topics |

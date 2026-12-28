@@ -6,7 +6,7 @@ A condensed version of [ROADMAP.md](ROADMAP.md). Stage numbers match the full pl
 
 ## Core
 
-**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and 13 are **done** and merged to `master` (PR #72). Left: Stage 18, the owner's code review and the demo ([DEMO.md](DEMO.md)).
+**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and 13 are **done** and merged to `master` (PR #72). Stretch stage 13b is **done**. Left: Stage 18, the owner's code review and the demo ([DEMO.md](DEMO.md)).
 
 | # | Day | Stage | Topics |
 |---|---|---|---|
@@ -26,7 +26,7 @@ A condensed version of [ROADMAP.md](ROADMAP.md). Stage numbers match the full pl
 
 ## Stretch (one line each, after the core)
 - **11:** error handling, logging and health checks; options pattern for config
-- **13b:** semantic product search locally with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md))
+- **13b ✅:** semantic product search locally with `Microsoft.Extensions.AI` + Ollama ([AI_CLOUD.md](AI_CLOUD.md))
 - **13c:** local stock agent: read-only `IInventoryTools` in `Core` + `POST /api/agent/ask` using `IChatClient` function calling on Ollama ([AI_CLOUD.md](AI_CLOUD.md#agents))
 - **14:** Azure: App Service F1 + MySQL B1ms + Azure AI Search Free ([CLOUD.md](CLOUD.md)); the 13c agent on Azure OpenAI, optionally one Foundry prompt agent over the OpenAPI spec
 - **15:** Google Cloud: Cloud Run + Gemini RAG over the catalog

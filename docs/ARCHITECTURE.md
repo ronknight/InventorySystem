@@ -24,12 +24,12 @@ See [diagram: current architecture](../openspec/diagram/architecture.md).
 ## Part B target (ASP.NET Core)
 One solution with a shared core and three front doors:
 
-Built (Stages 03–13), in `dotnet/`:
-- `Inventory.Core`: entities, EF Core `DbContext` with converters for the text columns, `OrderCalculator`, `OrderService`, sign-in and permission reading. It knows nothing about HTTP.
+Built (Stages 03–13b), in `dotnet/`:
+- `Inventory.Core`: entities, EF Core `DbContext` with converters for the text columns, `OrderCalculator`, `OrderService`, sign-in and permission reading, and product search by meaning (`Search/`). It knows nothing about HTTP, or about which AI provider is used.
 - `Inventory.Api`: minimal API endpoints for brands, products and orders, validation, JWT sign-in, one policy per permission key, OpenAPI in development
 - `Inventory.Tests`: xUnit unit tests, and API tests against a real MySQL database (`stock_dotnet_test`)
 
-A request passes: status code pages (problem+json) → rate limiter (login only) → JWT authentication → permission policy → validation → endpoint → service → EF Core.
+A request passes: status code pages (problem+json) → JWT authentication → permission policy → rate limiter (login per IP address, AI per user) → validation → endpoint → service → EF Core.
 
 Planned:
 - `Inventory.Mcp`: MCP server calling the same services

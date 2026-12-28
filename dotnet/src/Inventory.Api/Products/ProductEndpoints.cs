@@ -1,4 +1,6 @@
+using Inventory.Api.Ai;
 using Inventory.Core.Data;
+using Inventory.Core.Search;
 using Inventory.Core.Users;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +14,8 @@ public static class ProductEndpoints
         var products = app.MapGroup("/api/products").WithTags("Products");
 
         products.MapGet("/", List).RequireAuthorization(Permissions.ViewProduct).WithSummary("List products, by name").ProducesValidationProblem();
+        products.MapGet("/search", Search).RequireAuthorization(Permissions.ViewProduct).RequireRateLimiting(AiSetup.AiLimit)
+            .WithSummary("Find products by meaning, best match first").ProducesValidationProblem().ProducesProblem(StatusCodes.Status503ServiceUnavailable);
         products.MapGet("/{id:int}", Get).RequireAuthorization(Permissions.ViewProduct).WithSummary("Get one product");
     }
 
@@ -46,6 +50,25 @@ public static class ProductEndpoints
             .OrderBy(p => p.Name).ThenBy(p => p.Id)
             .Select(p => new ProductDto(p.Id, p.Sku, p.Name, p.Price, p.Qty, p.Available))
             .ToPageAsync(query, ct));
+    }
+
+    private static async Task<Results<Ok<IReadOnlyList<ProductMatchDto>>, ProblemHttpResult>> Search(
+        [AsParameters] ProductSearchQuery query, ProductSearch search, ILogger<ProductSearch> log, CancellationToken ct)
+    {
+        try
+        {
+            var matches = await search.FindAsync(query.Q.Trim(), query.Limit ?? 10, ct);
+            return TypedResults.Ok<IReadOnlyList<ProductMatchDto>>([.. matches.Select(m => new ProductMatchDto(
+                new ProductDto(m.Product.Id, m.Product.Sku, m.Product.Name, m.Product.Price, m.Product.Qty, m.Product.Available),
+                MathF.Round(m.Score, 3)))]);
+        }
+        catch (AiUnavailableException e)
+        {
+            // The rest of the API works without the model, so say what is missing and keep the cause in the log.
+            log.LogWarning(e, "Product search is unavailable");
+            return TypedResults.Problem("Search by meaning is not available right now. GET /api/products?search= still works.",
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
     }
 
     private static async Task<Results<Ok<ProductDto>, NotFound>> Get(int id, StockDbContext db, CancellationToken ct)

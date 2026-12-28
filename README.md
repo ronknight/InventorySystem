@@ -149,6 +149,12 @@ curl -s localhost:5033/api/products -H "Authorization: Bearer <accessToken from 
 
 In development, the API describes itself at http://localhost:5033/openapi/v1.json.
 
+**Search by meaning (optional):** `GET /api/products/search?q=present for a baby` uses a small AI model on your own computer; nothing is sent to the internet. Install [Ollama](https://ollama.com) (macOS: `brew install ollama`, then `brew services run ollama`) and get the model once with `ollama pull nomic-embed-text` (274 MB). The first search takes a few seconds, because every product goes through the model once. Without Ollama this one address answers 503 and the rest works.
+
+```console
+curl -s -G localhost:5033/api/products/search --data-urlencode "q=present for a baby" -H "Authorization: Bearer <accessToken>"
+```
+
 **With Docker instead:** `dotnet/compose.yaml` runs the API with its own MySQL, separate from your `stock` database. Copy `dotnet/.env.example` to `dotnet/.env`, fill in the three values, and run `docker compose up --build --wait` in `dotnet/`. The API is then at http://localhost:8081. [docs/DEMO.md](docs/DEMO.md) is a guided tour.
 
 ### Before you put it on a server

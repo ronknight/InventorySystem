@@ -26,7 +26,7 @@ graph LR
     class S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S12,S13 done
 ```
 
-Green = done: Stages 01–02 (released as v2.0.0), 03–10, 12 and 13 (for 13: the containers, not the local AI search).
+Green = done: Stages 01–02 (released as v2.0.0), 03–10, 12 and 13.
 
 ## Timeline (Gantt)
 
