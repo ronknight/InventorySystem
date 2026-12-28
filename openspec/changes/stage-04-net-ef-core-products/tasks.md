@@ -1,10 +1,10 @@
 ## Completion Status
 
-- [ ] Task 1: Check the data first
-- [ ] Task 2: Add EF Core and the connection string
-- [ ] Task 3: Map the entities by hand
-- [ ] Task 4: Endpoints with DTOs
-- [ ] Task 5: README, CHANGELOG, push
+- [x] Task 1: Check the data first
+- [x] Task 2: Add EF Core and the connection string
+- [x] Task 3: Map the entities by hand
+- [x] Task 4: Endpoints with DTOs
+- [x] Task 5: README, CHANGELOG, push
 
 ## Tasks
 

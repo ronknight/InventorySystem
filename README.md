@@ -124,9 +124,18 @@ Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). C
 ### Run the .NET API
 The ASP.NET Core API in [`dotnet/`](dotnet/) is Part B of the [roadmap](docs/ROADMAP.md). You need the .NET 10 SDK (macOS: `brew install dotnet@10` and follow its PATH note, or the installer from [dot.net](https://dot.net)).
 
+It reads the same `stock` database as the PHP app. Tell it where that is once; user secrets are kept outside the repo, so the password is never committed:
+
+```console
+cd dotnet/src/Inventory.Api
+dotnet user-secrets set "ConnectionStrings:Stock" "server=localhost;database=stock;user=root;password="
+```
+
+Then, from the repo root:
+
 ```console
 dotnet build dotnet
-dotnet test dotnet
+dotnet test dotnet                                # creates and uses its own database, stock_dotnet_test
 dotnet run --project dotnet/src/Inventory.Api     # then: curl http://localhost:5033/health
 ```
 
