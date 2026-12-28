@@ -6,22 +6,22 @@ A condensed version of [ROADMAP.md](ROADMAP.md). Stage numbers match the full pl
 
 ## Core
 
-**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and 13 are **built and tested** on local `stage-*` branches (🔎), waiting for the owner's review, a push and a first run on GitHub. For Stage 18 the walkthrough is ready ([DEMO.md](DEMO.md)); the review and the demo itself are left.
+**Status (Dec 27, 2026):** Stages 01 and 02 are **done** and released as **v2.0.0** (PR #70). Stages 03–10, 12 and 13 are **done** and merged to `master` (PR #72). Left: Stage 18, the owner's code review and the demo ([DEMO.md](DEMO.md)).
 
 | # | Day | Stage | Topics |
 |---|---|---|---|
 | 01 ✅ | Dec 17 | **CI4 port, day 1:** setup next to CI3, layout, login and permission filters, Brands as the pattern, then Categories, Stores, Attributes | namespaces, query builder, routes, filters, CSRF |
 | 02 ✅ | Dec 18 | **CI4 port, day 2:** Products (upload), Orders, Reports, Users, Groups, Company; demo data seeder; remove CI3 | uploads, transactions, seeders |
-| 03 🔎 | Dec 19 | .NET 10 solution (`Core`, `Api`, `Tests`), `/health` | `Program.cs`, DI lifetimes |
-| 04 🔎 | Dec 20 | EF Core on the `stock` DB, `GET /api/products` | DbContext, value converters, LINQ, DTOs |
-| 05 🔎 | Dec 21 | Brands CRUD + first tests | REST design, validation, xUnit |
-| 06 🔎 | Dec 22 | Order totals service, test-first | TDD, decimal money math |
-| 07 🔎 | Dec 23 | Create/update order endpoints with stock changes | transactions |
-| 08 🔎 | Dec 24 (half day) | Paging, filtering, OpenAPI | API design, OpenAPI |
-| 09 🔎 | Dec 26 | Login with JWT against the `users` table | authentication, claims |
-| 10 🔎 | Dec 27 | Permission policies from group keys | authorization policies |
-| 12 🔎 | Dec 28 | GitHub Actions CI: build + test on push | CI |
-| 13 🔎 | Dec 29 | Dockerfile + Compose (API + MySQL) | containers |
+| 03 ✅ | Dec 19 | .NET 10 solution (`Core`, `Api`, `Tests`), `/health` | `Program.cs`, DI lifetimes |
+| 04 ✅ | Dec 20 | EF Core on the `stock` DB, `GET /api/products` | DbContext, value converters, LINQ, DTOs |
+| 05 ✅ | Dec 21 | Brands CRUD + first tests | REST design, validation, xUnit |
+| 06 ✅ | Dec 22 | Order totals service, test-first | TDD, decimal money math |
+| 07 ✅ | Dec 23 | Create/update order endpoints with stock changes | transactions |
+| 08 ✅ | Dec 24 (half day) | Paging, filtering, OpenAPI | API design, OpenAPI |
+| 09 ✅ | Dec 26 | Login with JWT against the `users` table | authentication, claims |
+| 10 ✅ | Dec 27 | Permission policies from group keys | authorization policies |
+| 12 ✅ | Dec 28 | GitHub Actions CI: build + test on push | CI |
+| 13 ✅ | Dec 29 | Dockerfile + Compose (API + MySQL) | containers |
 | 18 | Dec 30 | Review and demo: walk through the ADRs, the architecture and a live run | communicating design decisions |
 
 ## Stretch (one line each, after the core)

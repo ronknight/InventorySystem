@@ -23,12 +23,10 @@ graph LR
     Later["After Jan 13: stock ledger, gap-analysis features, MVC pages, order-entry assistant"]
     S18 -.-> Later
     classDef done fill:#d4edda,stroke:#28a745,color:#155724
-    classDef built fill:#fff3cd,stroke:#d39e00,color:#664d03
-    class S01,S02 done
-    class S03,S04,S05,S06,S07,S08,S09,S10,S12,S13 built
+    class S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S12,S13 done
 ```
 
-Green = done (Stages 01–02, released as v2.0.0). Yellow = built and tested, in review (for 13: the containers, not the local AI search).
+Green = done: Stages 01–02 (released as v2.0.0), 03–10, 12 and 13 (for 13: the containers, not the local AI search).
 
 ## Timeline (Gantt)
 

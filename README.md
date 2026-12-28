@@ -195,7 +195,7 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). If this project helps y
 ## Roadmap
 The app is being rebuilt step by step as an open learning project:
 - **Done:** the CodeIgniter 4 port, demo data, and report export (v2.0).
-- **Built, in review:** an ASP.NET Core 10 API that shares the same database: brands, products and orders, sign-in and permissions, tests, CI and Docker ([demo](docs/DEMO.md)).
+- **Done since v2.0:** an ASP.NET Core 10 API that shares the same database: brands, products and orders, sign-in and permissions, tests, CI and Docker ([demo](docs/DEMO.md)).
 - **Next:** deployments to free cloud tiers, and AI features.
 
 Plans and decisions are public: [PRD.md](PRD.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/adr/](docs/adr/) and [openspec/](openspec/). Ideas and help are welcome on any stage.
