@@ -95,3 +95,30 @@ sequenceDiagram
     end
     B-->>U: table with search, sort, paging
 ```
+
+## API sign-in and an authorized request (.NET)
+
+```mermaid
+sequenceDiagram
+    participant C as API client
+    participant A as Inventory.Api
+    participant D as MySQL `stock`
+    C->>A: POST /api/auth/login {email, password}
+    A->>A: more than 10 attempts a minute from this IP? 429
+    A->>D: user by email
+    A->>A: bcrypt check (a dummy hash if the email is unknown)
+    alt no match
+        A-->>C: 401 "Incorrect username/password combination"
+    else match
+        A-->>C: 200 {accessToken, expiresAt}
+    end
+    C->>A: GET /api/brands, Authorization: Bearer <token>
+    A->>A: signature, issuer, audience, expiry (401)
+    A->>D: permission keys of the user's group
+    alt viewBrand is not one of them
+        A-->>C: 403
+    else
+        A->>D: SELECT brands
+        A-->>C: 200
+    end
+```

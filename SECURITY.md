@@ -19,3 +19,4 @@ This is a sample and learning project and comes with no warranty (see [LICENSE](
 - Change the default `admin@admin.com` / `password` login at once, and remove the demo users (`staff`, `viewer`) if you loaded demo data.
 - Set `CI_ENVIRONMENT = production`, use HTTPS, and use a database user other than `root`, with a password.
 - Serve only the `public/` folder.
+- For the .NET API: use its own random `Jwt__Key`, HTTPS in front of it, and don't run it in the `Development` environment, which publishes the OpenAPI document and detailed errors.

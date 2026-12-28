@@ -121,6 +121,36 @@ Taken from the app with the demo data loaded (`php spark db:seed DemoSeeder`). C
 
 **Troubleshooting:** "Unable to connect to the database … actively refused" means MySQL isn't running.
 
+### Run the .NET API
+The ASP.NET Core API in [`dotnet/`](dotnet/) is Part B of the [roadmap](docs/ROADMAP.md). You need the .NET 10 SDK (macOS: `brew install dotnet@10` and follow its PATH note, or the installer from [dot.net](https://dot.net)).
+
+It reads the same `stock` database as the PHP app. Tell it where that is once; user secrets are kept outside the repo, so the password is never committed:
+
+```console
+cd dotnet/src/Inventory.Api
+dotnet user-secrets set "ConnectionStrings:Stock" "server=localhost;database=stock;user=root;password="
+dotnet user-secrets set "Jwt:Key" "$(openssl rand -base64 48)"
+```
+
+Then, from the repo root:
+
+```console
+dotnet build dotnet
+dotnet test dotnet                                # creates and uses its own database, stock_dotnet_test
+dotnet run --project dotnet/src/Inventory.Api     # then: curl http://localhost:5033/health
+```
+
+Everything except `/health` and the login needs a token. Sign in with a user from the PHP app:
+
+```console
+curl -s localhost:5033/api/auth/login -H 'Content-Type: application/json' -d '{"email":"admin@admin.com","password":"password"}'
+curl -s localhost:5033/api/products -H "Authorization: Bearer <accessToken from above>"
+```
+
+In development, the API describes itself at http://localhost:5033/openapi/v1.json.
+
+**With Docker instead:** `dotnet/compose.yaml` runs the API with its own MySQL, separate from your `stock` database. Copy `dotnet/.env.example` to `dotnet/.env`, fill in the three values, and run `docker compose up --build --wait` in `dotnet/`. The API is then at http://localhost:8081. [docs/DEMO.md](docs/DEMO.md) is a guided tour.
+
 ### Before you put it on a server
 This is a sample and learning project, provided as-is. If you deploy it, read [SECURITY.md](SECURITY.md) first: change the default login, use `CI_ENVIRONMENT = production`, HTTPS, and a real database user with a password, and serve only `public/`.
 
@@ -165,7 +195,8 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). If this project helps y
 ## Roadmap
 The app is being rebuilt step by step as an open learning project:
 - **Done:** the CodeIgniter 4 port, demo data, and report export (v2.0).
-- **Next:** an ASP.NET Core 10 API that shares the same database, then tests, Docker, deployments to free cloud tiers, and AI features.
+- **Built, in review:** an ASP.NET Core 10 API that shares the same database: brands, products and orders, sign-in and permissions, tests, CI and Docker ([demo](docs/DEMO.md)).
+- **Next:** deployments to free cloud tiers, and AI features.
 
 Plans and decisions are public: [PRD.md](PRD.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/adr/](docs/adr/) and [openspec/](openspec/). Ideas and help are welcome on any stage.
 

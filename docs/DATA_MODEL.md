@@ -17,6 +17,6 @@ Source: [`stock.sql`](../stock.sql), MySQL, database `stock`. Part A changes not
 ## Quirks to plan for
 - **No foreign keys** and many numbers stored as `varchar`. Keep this in Part A. In Part B, EF Core maps them with value conversions (see ADR `20261216-dotnet-shares-the-existing-mysql-schema.md`).
 - **JSON-in-text** for product brand, category and attributes. Part B reads them with a converter. A later normalization would be a separate, ADR-backed change.
-- **PHP-serialized permissions.** C# can't read `serialize()` output natively. Part B needs a small parser or a one-time migration to JSON (decided in Stage 10).
+- **PHP-serialized permissions.** C# can't read `serialize()` output natively. Part B reads them with a small parser and never writes them (ADR `20261227-read-php-permissions-in-dotnet.md`).
 
 See [diagram: ER](../openspec/diagram/data-model.md).
