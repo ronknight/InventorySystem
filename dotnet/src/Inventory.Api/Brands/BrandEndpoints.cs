@@ -1,5 +1,6 @@
 using Inventory.Core.Data;
 using Inventory.Core.Entities;
+using Inventory.Core.Users;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,11 +12,11 @@ public static class BrandEndpoints
     {
         var brands = app.MapGroup("/api/brands").WithTags("Brands");
 
-        brands.MapGet("/", List).WithSummary("List brands, by name");
-        brands.MapGet("/{id:int}", Get).WithSummary("Get one brand");
-        brands.MapPost("/", Create).WithSummary("Create a brand").ProducesValidationProblem();
-        brands.MapPut("/{id:int}", Update).WithSummary("Replace a brand").ProducesValidationProblem();
-        brands.MapDelete("/{id:int}", Delete).WithSummary("Delete a brand");
+        brands.MapGet("/", List).RequireAuthorization(Permissions.ViewBrand).WithSummary("List brands, by name");
+        brands.MapGet("/{id:int}", Get).RequireAuthorization(Permissions.ViewBrand).WithSummary("Get one brand");
+        brands.MapPost("/", Create).RequireAuthorization(Permissions.CreateBrand).WithSummary("Create a brand").ProducesValidationProblem();
+        brands.MapPut("/{id:int}", Update).RequireAuthorization(Permissions.UpdateBrand).WithSummary("Replace a brand").ProducesValidationProblem();
+        brands.MapDelete("/{id:int}", Delete).RequireAuthorization(Permissions.DeleteBrand).WithSummary("Delete a brand");
     }
 
     private static async Task<Ok<List<BrandDto>>> List(StockDbContext db, CancellationToken ct) =>

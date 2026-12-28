@@ -10,6 +10,7 @@
 - Stage 07 (orders): `GET /api/orders/{id}`, `POST /api/orders` and `PUT /api/orders/{id}`; prices from the database, order and stock in one transaction, 409 when there isn't enough stock, safe with simultaneous sales and edits.
 - Stage 08 (lists): paging and filters on `GET /api/products`, new `GET /api/orders`, and an OpenAPI document at `/openapi/v1.json` in development.
 - Stage 09 (sign-in): `POST /api/auth/login` returns a 60-minute JWT for the PHP app's users and passwords; every endpoint except `/health` and the login needs it; sign-in attempts are limited to 10 a minute per IP address; ADR.
+- Stage 10 (permissions): every API endpoint needs one of the PHP app's permission keys, read from the user's group on each request; ADR for reading PHP-serialized permissions instead of migrating the column.
 
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.

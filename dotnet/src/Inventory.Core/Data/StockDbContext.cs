@@ -14,6 +14,8 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<Group> Groups => Set<Group>();
+    public DbSet<UserGroup> UserGroups => Set<UserGroup>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -103,6 +105,21 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
             e.Property(u => u.Username).HasColumnName("username");
             e.Property(u => u.Email).HasColumnName("email");
             e.Property(u => u.PasswordHash).HasColumnName("password");
+        });
+
+        modelBuilder.Entity<Group>(e =>
+        {
+            e.ToTable("groups"); // a reserved word in MySQL 8; the provider quotes every name
+            e.Property(g => g.Id).HasColumnName("id");
+            e.Property(g => g.Name).HasColumnName("group_name");
+            e.Property(g => g.Permission).HasColumnName("permission");
+        });
+        modelBuilder.Entity<UserGroup>(e =>
+        {
+            e.ToTable("user_group");
+            e.Property(m => m.Id).HasColumnName("id");
+            e.Property(m => m.UserId).HasColumnName("user_id");
+            e.Property(m => m.GroupId).HasColumnName("group_id");
         });
     }
 }

@@ -37,8 +37,16 @@ public static class AuthSetup
             });
 
         // Fail closed: an endpoint that says nothing about access needs a signed-in user.
-        builder.Services.AddAuthorizationBuilder()
+        var authorization = builder.Services.AddAuthorizationBuilder()
             .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+        // One policy per permission key, named after it: .RequireAuthorization(Permissions.ViewBrand).
+        builder.Services.AddScoped<PermissionReader>();
+        builder.Services.AddScoped<IAuthorizationHandler, PermissionHandler>();
+        foreach (var key in Permissions.All)
+        {
+            authorization.AddPolicy(key, policy => policy.RequireAuthenticatedUser().AddRequirements(new PermissionRequirement(key)));
+        }
 
         // As in the PHP app: at most 10 sign-in attempts a minute from one IP address.
         builder.Services.AddRateLimiter(limiter =>

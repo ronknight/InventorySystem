@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Inventory.Api.Auth;
 using Inventory.Core.Data;
 using Inventory.Core.Orders;
+using Inventory.Core.Users;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,11 +14,11 @@ public static class OrderEndpoints
     {
         var orders = app.MapGroup("/api/orders").WithTags("Orders");
 
-        orders.MapGet("/", List).WithSummary("List orders, newest first").ProducesValidationProblem();
-        orders.MapGet("/{id:int}", Get).WithSummary("Get one order with its lines");
-        orders.MapPost("/", Create).WithSummary("Create an order and take its lines out of stock").ProducesValidationProblem()
+        orders.MapGet("/", List).RequireAuthorization(Permissions.ViewOrder).WithSummary("List orders, newest first").ProducesValidationProblem();
+        orders.MapGet("/{id:int}", Get).RequireAuthorization(Permissions.ViewOrder).WithSummary("Get one order with its lines");
+        orders.MapPost("/", Create).RequireAuthorization(Permissions.CreateOrder).WithSummary("Create an order and take its lines out of stock").ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
-        orders.MapPut("/{id:int}", Update).WithSummary("Replace an order's customer and lines, and adjust stock").ProducesValidationProblem()
+        orders.MapPut("/{id:int}", Update).RequireAuthorization(Permissions.UpdateOrder).WithSummary("Replace an order's customer and lines, and adjust stock").ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
     }

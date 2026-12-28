@@ -1,4 +1,5 @@
 using Inventory.Core.Data;
+using Inventory.Core.Users;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,8 +11,8 @@ public static class ProductEndpoints
     {
         var products = app.MapGroup("/api/products").WithTags("Products");
 
-        products.MapGet("/", List).WithSummary("List products, by name").ProducesValidationProblem();
-        products.MapGet("/{id:int}", Get).WithSummary("Get one product");
+        products.MapGet("/", List).RequireAuthorization(Permissions.ViewProduct).WithSummary("List products, by name").ProducesValidationProblem();
+        products.MapGet("/{id:int}", Get).RequireAuthorization(Permissions.ViewProduct).WithSummary("Get one product");
     }
 
     private static async Task<Ok<PagedResult<ProductDto>>> List([AsParameters] ProductQuery query, StockDbContext db, CancellationToken ct)
