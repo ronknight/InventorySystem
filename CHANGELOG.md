@@ -6,7 +6,8 @@
 - Stage 03 (.NET setup): .NET 10 solution in `dotnet/` (`Inventory.Core`, `Inventory.Api`, `Inventory.Tests`), nullable and warnings-as-errors for every project, `GET /health` with the version from a DI service.
 - Stage 04 (EF Core): `StockDbContext` on the existing `stock` tables with converters for numbers stored as text and 1/2 flags; `GET /api/products` and `GET /api/products/{id}` returning DTOs. API tests run the real app against their own database, `stock_dotnet_test`, reset from `stock.sql`.
 - Stage 05 (Brands CRUD): `/api/brands` with list, get, create, replace and delete; request validation; errors as `application/problem+json`.
-- Stage 06 (order totals): `OrderCalculator` in `Inventory.Core`, in `decimal`, with the same rules, rounding and test cases as the PHP app.
+- Stage 06 (order totals): `OrderCalculator` in `Inventory.Core`, in `decimal`, with the same rules and test cases as the PHP app; ADR on why it is exact where PHP floats can be a cent off.
+- Stage 07 (orders): `GET /api/orders/{id}`, `POST /api/orders` and `PUT /api/orders/{id}`; prices from the database, order and stock in one transaction, 409 when there isn't enough stock, safe with simultaneous sales and edits.
 
 ## [2.0.0] - 2026-12-17
 The app now runs on CodeIgniter 4.7 (PHP 8.2+). The CodeIgniter 3 version is in the `v1` tag.

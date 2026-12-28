@@ -24,6 +24,11 @@ public static class Converters
         v => v.ToString(CultureInfo.InvariantCulture),
         v => int.Parse(v, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture));
 
+    /// <summary>Dates stored as Unix seconds in a text column.</summary>
+    public static readonly ValueConverter<DateTimeOffset, string> UnixTime = new(
+        v => v.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture),
+        v => DateTimeOffset.FromUnixTimeSeconds(long.Parse(v, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture)));
+
     /// <summary>The schema's flags: 1 = yes, 2 = no (active, availability, paid_status).</summary>
     public static readonly ValueConverter<bool, int> OneTwo = new(v => v ? 1 : 2, v => v == 1);
 

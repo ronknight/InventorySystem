@@ -14,7 +14,7 @@ public record OrderTotals(
 
 /// <summary>
 /// The money rules for an order, the same as Model_orders::calculateTotals in the PHP app.
-/// Every step is rounded to cents, halves away from zero (PHP's round(); .NET's default is to even).
+/// Every step is rounded to cents, halves away from zero (.NET's default is to even).
 /// </summary>
 public static class OrderCalculator
 {

@@ -30,3 +30,38 @@ sequenceDiagram
 ```
 
 On **update**, the old lines' quantities go back into stock first, existing lines keep the price they were sold at (even if the product was since deleted or made inactive), and new lines take the current price of an active product. The order keeps the user who created it. In Part C the `UPDATE products.qty` steps become `INSERT stock_movements` rows.
+
+## The same order through the .NET API
+
+```mermaid
+sequenceDiagram
+    participant C as API client
+    participant E as OrderEndpoints
+    participant S as OrderService
+    participant D as MySQL `stock`
+    C->>E: POST /api/orders {items: [{productId, qty}], discount}
+    E->>E: validate (400 names the fields)
+    E->>S: CreateAsync(draft, userId)
+    S->>D: BEGIN
+    S->>D: prices of the available products
+    alt a product is missing or inactive
+        S-->>E: ProductUnavailable
+        E-->>C: 400 problem+json
+    end
+    S->>S: OrderCalculator.Totals (decimal)
+    S->>D: INSERT orders, orders_item
+    loop each product, in id order
+        S->>D: UPDATE products SET qty = qty - n WHERE qty >= n
+    end
+    alt not enough stock
+        S->>D: ROLLBACK
+        S-->>E: NotEnoughStock
+        E-->>C: 409 problem+json
+    else
+        S->>D: COMMIT
+        S-->>E: Saved
+        E-->>C: 201 + Location
+    end
+```
+
+An edit (`PUT /api/orders/{id}`) first locks the order row with `SELECT … FOR UPDATE`, then changes each product's stock by the difference between the old and new lines.

@@ -10,7 +10,7 @@ Order totals are the rule that must never differ between the PHP and .NET apps. 
 ## Design
 
 - **`decimal`, never `double`:** 0.1 has no exact `double` value.
-- **Halves round away from zero.** That is what PHP's `round()` does. `Math.Round` alone rounds halves to even, which would be a cent off on some orders.
+- **Halves round away from zero**, as PHP's `round()` does. `Math.Round` alone rounds halves to even. PHP's floats can still drift a cent on exact halves: see ADR `20261227-order-money-in-decimal.md`.
 - **Static and pure:** no interface or DI registration, because there is nothing to swap out in a test.
 
 ## Non-goals

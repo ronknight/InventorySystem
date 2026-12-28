@@ -10,6 +10,9 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
     public DbSet<Brand> Brands => Set<Brand>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Store> Stores => Set<Store>();
+    public DbSet<Company> Companies => Set<Company>();
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -50,6 +53,46 @@ public class StockDbContext(DbContextOptions<StockDbContext> options) : DbContex
             e.Property(s => s.Id).HasColumnName("id");
             e.Property(s => s.Name).HasColumnName("name");
             e.Property(s => s.Active).HasColumnName("active").HasConversion(Converters.OneTwo);
+        });
+
+        modelBuilder.Entity<Company>(e =>
+        {
+            e.ToTable("company");
+            e.Property(c => c.Id).HasColumnName("id");
+            e.Property(c => c.ServiceRate).HasColumnName("service_charge_value").HasConversion(Converters.Rate);
+            e.Property(c => c.VatRate).HasColumnName("vat_charge_value").HasConversion(Converters.Rate);
+        });
+
+        modelBuilder.Entity<Order>(e =>
+        {
+            e.ToTable("orders");
+            e.Property(o => o.Id).HasColumnName("id");
+            e.Property(o => o.BillNo).HasColumnName("bill_no");
+            e.Property(o => o.CustomerName).HasColumnName("customer_name");
+            e.Property(o => o.CustomerAddress).HasColumnName("customer_address");
+            e.Property(o => o.CustomerPhone).HasColumnName("customer_phone");
+            e.Property(o => o.Date).HasColumnName("date_time").HasConversion(Converters.UnixTime);
+            e.Property(o => o.Gross).HasColumnName("gross_amount").HasConversion(Converters.Money);
+            e.Property(o => o.ServiceRate).HasColumnName("service_charge_rate").HasConversion(Converters.Rate);
+            e.Property(o => o.ServiceCharge).HasColumnName("service_charge").HasConversion(Converters.Money);
+            e.Property(o => o.VatRate).HasColumnName("vat_charge_rate").HasConversion(Converters.Rate);
+            e.Property(o => o.VatCharge).HasColumnName("vat_charge").HasConversion(Converters.Money);
+            e.Property(o => o.Net).HasColumnName("net_amount").HasConversion(Converters.Money);
+            e.Property(o => o.Discount).HasColumnName("discount").HasConversion(Converters.Money);
+            e.Property(o => o.Paid).HasColumnName("paid_status").HasConversion(Converters.OneTwo);
+            e.Property(o => o.UserId).HasColumnName("user_id");
+            // The database has no foreign keys; this only tells EF how the tables join.
+            e.HasMany(o => o.Items).WithOne().HasForeignKey(i => i.OrderId);
+        });
+        modelBuilder.Entity<OrderItem>(e =>
+        {
+            e.ToTable("orders_item");
+            e.Property(i => i.Id).HasColumnName("id");
+            e.Property(i => i.OrderId).HasColumnName("order_id");
+            e.Property(i => i.ProductId).HasColumnName("product_id");
+            e.Property(i => i.Qty).HasColumnName("qty").HasConversion(Converters.WholeNumber);
+            e.Property(i => i.Rate).HasColumnName("rate").HasConversion(Converters.Money);
+            e.Property(i => i.Amount).HasColumnName("amount").HasConversion(Converters.Money);
         });
     }
 }

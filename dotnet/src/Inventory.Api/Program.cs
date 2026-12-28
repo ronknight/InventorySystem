@@ -1,7 +1,9 @@
 using Inventory.Api.Brands;
+using Inventory.Api.Orders;
 using Inventory.Api.Products;
 using Inventory.Core;
 using Inventory.Core.Data;
+using Inventory.Core.Orders;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +12,8 @@ builder.Services.AddSingleton<ISystemInfo, SystemInfo>();
 builder.Services.AddDbContext<StockDbContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("Stock")
         ?? throw new InvalidOperationException("Set ConnectionStrings:Stock (see README, \"Run the .NET API\").")));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<OrderService>();
 builder.Services.AddValidation();     // checks the attributes on request records; failures are a 400
 builder.Services.AddProblemDetails(); // errors are application/problem+json
 
@@ -20,6 +24,7 @@ app.UseStatusCodePages(); // gives empty 4xx responses (such as 404) a problem+j
 app.MapGet("/health", (ISystemInfo info) => Results.Ok(new { status = "ok", version = info.Version }));
 app.MapBrands();
 app.MapProducts();
+app.MapOrders();
 
 app.Run();
 
