@@ -5,7 +5,7 @@
 ## What we build, in inventory terms
 | Feature | Example | Pattern |
 |---|---|---|
-| **Semantic product search** | "something to keep tea warm" finds *TEA COSY* and *CERAMIC TEAPOT* even with no shared words | Embeddings + vector search |
+| **Semantic product search** | "present for a baby" finds *Circus Parade Baby Gift Set* and "write a letter" finds *Polkadot Pen*, with few or no shared words | Embeddings + vector search |
 | **Ask the inventory (RAG)** | "Which kitchen items are low on stock and sold well last December?" | Retrieve rows and products → give them to a model → grounded answer with product ids |
 | **Stock agent** | "Draft a restock list for items under 10 and explain why" | A model that calls our API (or MCP tools) in a loop: list low stock → sales history → propose quantities. Read-only |
 
@@ -30,7 +30,7 @@ The app codes against **`Microsoft.Extensions.AI`** (`IEmbeddingGenerator<string
 ## Stages (Stage 13 local, then one cloud + one AI service per evening in week 4)
 | # | Stage | Topics |
 |---|---|---|
-| 13 | Docker + **local AI**: `Microsoft.Extensions.AI` + Ollama; embed product names/descriptions; `GET /api/products/search?q=` ranks by cosine similarity | Embeddings, vector similarity, provider abstraction |
+| 13 ✅ | Docker + **local AI**: `Microsoft.Extensions.AI` + Ollama; embed product names/descriptions; `GET /api/products/search?q=` ranks by cosine similarity | Embeddings, vector similarity, provider abstraction |
 | 13c | **Local stock agent** (stretch): `IInventoryTools` in `Core`; `POST /api/agent/ask` with `IChatClient` + `UseFunctionInvocation()` on a tool-capable Ollama model; log each tool call | Agent loop, function calling, tool design |
 | 14 | **Azure**: deploy; swap to Azure OpenAI embeddings; push vectors to an Azure AI Search Free index; hybrid (keyword + vector) query | Managed vector search, hybrid search, Foundry deployments |
 | 15 | **Google Cloud**: deploy to Cloud Run; "Ask the inventory" RAG endpoint with the Gemini free tier, answers cite product ids | RAG, grounding, prompt design, serverless containers |

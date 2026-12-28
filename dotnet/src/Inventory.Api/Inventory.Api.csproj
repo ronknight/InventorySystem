@@ -13,6 +13,7 @@
     <!-- Not used directly: JwtBearer brings in 10.0.2, which has CVE-2026-128145. Remove once it asks for 10.0.16 or later. -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="OllamaSharp" Version="5.5.7" />
   </ItemGroup>
 
 </Project>
