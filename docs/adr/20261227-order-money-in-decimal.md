@@ -14,6 +14,8 @@
 
 All 26,196 line amounts matched.
 
+**Update (2026-12-27, same day):** the PHP app and the seeder now calculate in whole numbers too (`app/Libraries/Money.php`). The table shows them before that fix.
+
 ## Decision
 1. `OrderCalculator` uses `decimal` and rounds each step to cents, halves away from zero. It does not copy the float behaviour.
 2. Totals already stored are shown as they are. An order is only recalculated when it is edited.
@@ -24,10 +26,10 @@ All 26,196 line amounts matched.
 - The result is exact and doesn't depend on the runtime version.
 
 **Tradeoffs**:
-- On PHP 8.4, the two apps can differ by one cent on the same order until the PHP formula works in exact cents too.
+- Orders saved by the PHP app before its fix can be a cent off, and stay so (decision 2).
 
 **Risks**:
-- Editing an old order in the API can change its total by a cent → *Mitigation*: fix the PHP formula and the seeder (separate task).
+- Editing one of those orders can change its total by a cent → *Mitigation*: the edited total is the right one.
 
 ## Decision Owner
 Project owner

@@ -37,6 +37,7 @@ database name ends in `_test`, so a wrong setting can't wipe `stock`.
 | File | What it checks |
 | --- | --- |
 | `unit/OrderTotalsTest.php` | Order totals: service charge, VAT, discount capping, bad discounts |
+| `unit/MoneyTest.php` | Line amounts and percentages, exact to the cent on every PHP version |
 | `unit/PermissionKeysTest.php` | The permission allow-list and the safe unserialize |
 | `unit/HealthTest.php` | CodeIgniter's own sanity checks (paths, baseURL) |
 | `feature/AuthTest.php` | Sign in, one message for bad email or password, throttling, logout is POST only |

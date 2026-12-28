@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Libraries\Money;
+
 /**
  * Port of CI3 application/models/Model_orders.php.
  *
@@ -99,7 +101,7 @@ class Model_orders
                 'product_id' => (int) $productId,
                 'qty'        => (int) $qty,
                 'rate'       => sprintf('%.2f', $rate),
-                'amount'     => sprintf('%.2f', round($rate * (int) $qty, 2)),
+                'amount'     => sprintf('%.2f', Money::line($rate, (int) $qty)),
             ];
         }
 
@@ -118,8 +120,8 @@ class Model_orders
 
         $gross = round(array_sum(array_map(static fn ($i) => (float) $i['amount'], $items)), 2);
 
-        $service = round(($gross / 100) * $serviceRate, 2);
-        $vat     = round(($gross / 100) * $vatRate, 2);
+        $service = Money::percent($gross, $serviceRate);
+        $vat     = Money::percent($gross, $vatRate);
 
         $discount = trim((string) $discount);
         if ($discount === '') {

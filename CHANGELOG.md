@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Orders: on PHP 8.4, service charge and VAT could be one cent too low when they came to an exact half cent (10% of 147.15). `App\Libraries\Money` now calculates in whole numbers, with the same result on every PHP version and as the .NET API. The demo data seeder had the same problem. Saved orders are not changed.
+
 ### Added
 - Stage 03 (.NET setup): .NET 10 solution in `dotnet/` (`Inventory.Core`, `Inventory.Api`, `Inventory.Tests`), nullable and warnings-as-errors for every project, `GET /health` with the version from a DI service.
 - Stage 04 (EF Core): `StockDbContext` on the existing `stock` tables with converters for numbers stored as text and 1/2 flags; `GET /api/products` and `GET /api/products/{id}` returning DTOs. API tests run the real app against their own database, `stock_dotnet_test`, reset from `stock.sql`.
