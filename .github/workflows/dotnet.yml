@@ -1,0 +1,56 @@
+# Builds the .NET API and runs its tests (dotnet/) on every push to master and every pull request.
+# The tests create their own database, stock_dotnet_test, from stock.sql.
+name: .NET
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dotnet-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: .NET 10 / ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        db: ['mysql:8.0', 'mysql:8.4']
+
+    services:
+      database:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # Warnings are errors, including NuGet's warnings about packages with known vulnerabilities.
+      - name: Build
+        run: dotnet build dotnet --configuration Release
+
+      - name: Test
+        run: dotnet test dotnet --configuration Release --no-build
+        env:
+          TEST_DB: server=127.0.0.1;port=3306;database=stock_dotnet_test;user=root;password=
